@@ -1,0 +1,301 @@
+if (typeof supabaseClient === 'undefined') {
+  console.warn('supabaseClient não carregado');
+}
+
+async function initDashboardFuncionario() {
+  if (typeof supabaseClient === 'undefined') {
+    console.error('Supabase client não carregado.');
+    return;
+  }
+
+  try {
+    const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+    if (authError || !user) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const { data: profile, error: profError } = await supabaseClient
+      .from('profiles')
+      .select('nome, email, role, periodo_letivo, url_foto')
+      .eq('id', user.id)
+      .single();
+
+    if (profError || !profile || (profile.role !== 'funcionario' && profile.role !== 'superusuario')) {
+      alert('Acesso restrito a funcionários.');
+      window.location.href = 'login.html';
+      return;
+    }
+
+    document.getElementById('sidebar-nome').textContent = profile.nome || 'Funcionário';
+    atualizarSidebarAvatar(profile);
+    document.getElementById('sidebar-email').textContent = profile.email || user.email;
+    document.getElementById('banner-saudacao').textContent = `Olá, ${profile.nome || 'Funcionário'}!`;
+    document.getElementById('periodo-texto').textContent = profile.periodo_letivo || '2026/1';
+
+    // Montar sidebar para funcionário
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = `
+      <a href="dashboard-funcionario.html" class="sidebar__link sidebar__link--ativo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Início
+      </a>
+      <a href="gestao-cursos.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Gestão de Cursos
+      </a>
+      <a href="gestao-disciplinas.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Gestão de Disciplinas
+      </a>
+      <a href="reporte-matricula.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Relatórios BI
+      </a>
+      <a href="superusuario-observacoes.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+        Observações
+      </a>
+      <a href="perfil.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Meu Perfil
+      </a>
+    `;
+
+    initSidebar();
+    carregarKPIsEListas();
+    configurarBuscaUsuarios();
+    configurarRematricula();
+  } catch (err) {
+    console.error('Erro ao inicializar dashboard funcionário:', err);
+  }
+}
+
+initDashboardFuncionario().catch(err => console.error('Erro ao inicializar dashboard funcionário:', err));
+
+async function carregarKPIsEListas() {
+  try {
+    // Alunos ativos
+    const { count: totalAlunos } = await supabaseClient
+      .from('profiles')
+      .select('*', { count: 'exact', head: true })
+      .eq('role', 'aluno');
+    document.getElementById('val-total-alunos').textContent = totalAlunos || 0;
+
+    // Professores
+    const { count: totalProf } = await supabaseClient
+      .from('profiles')
+      .select('*', { count: 'exact', head: true })
+      .eq('role', 'professor');
+    document.getElementById('val-total-professores').textContent = totalProf || 0;
+
+    // Matrículas pendentes
+    const { count: matPendentes } = await supabaseClient
+      .from('matriculas')
+      .select('*', { count: 'exact', head: true })
+      .eq('status', 'pendente');
+    document.getElementById('val-matriculas-pendentes').textContent = matPendentes || 0;
+
+    // Atestados pendentes (documentos médicos)
+    const { data: documentos, error: docError } = await supabaseClient
+      .from('documentos_medicos')
+      .select('*')
+      .eq('status', 'analise');
+
+    const totalAtestados = documentos ? documentos.length : 0;
+    document.getElementById('val-pendentes-atestado').textContent = totalAtestados;
+
+    // Renderizar tabela de atestados
+    renderizarAtestados(documentos || []);
+
+    // Renderizar matrículas pendentes na sidebar
+    carregarMatriculasPendentesSidebar();
+
+    // Carregar notificações para funcionário / superusuário
+    carregarNotificacoes(profile?.role === 'superusuario' ? 'superusuario' : 'funcionario');
+  } catch (err) {
+    console.error('Erro ao carregar KPIs:', err);
+  }
+}
+
+function renderizarAtestados(documentos) {
+  const tbody = document.getElementById('tabela-atestados');
+  if (!documentos.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="tabela__vazio">Nenhum atestado pendente no momento.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = documentos.map(d => `
+    <tr>
+      <td><strong>${d.aluno_nome || 'Aluno'}</strong></td>
+      <td>${d.aluno_matricula || '—'}</td>
+      <td>${d.tipo_documento || 'Atestado Médico'}</td>
+      <td>${new Date(d.criado_em || Date.now()).toLocaleDateString('pt-BR')}</td>
+      <td><span class="badge badge--analise">Em Análise</span></td>
+      <td style="text-align: right;">
+        <button class="btn btn--pequeno btn--primario" onclick="avaliarAtestado('${d.id}', 'aprovado')">Aprovar</button>
+        <button class="btn btn--pequeno btn--outline" onclick="avaliarAtestado('${d.id}', 'rejeitado')">Rejeitar</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+window.avaliarAtestado = async function(id, novoStatus) {
+  try {
+    const { error } = await supabaseClient
+      .from('documentos_medicos')
+      .update({ status: novoStatus })
+      .eq('id', id);
+
+    if (error) throw error;
+    alert(`Documento ${novoStatus} com sucesso!`);
+    carregarKPIsEListas();
+  } catch (err) {
+    alert('Erro ao atualizar documento: ' + err.message);
+  }
+};
+
+async function carregarMatriculasPendentesSidebar() {
+  const container = document.getElementById('matriculas-pendentes');
+  try {
+    const { data: matriculas } = await supabaseClient
+      .from('matriculas')
+      .select('*, profiles(nome, matricula), disciplinas(nome)')
+      .eq('status', 'pendente')
+      .limit(5);
+
+    if (!matriculas || !matriculas.length) {
+      container.innerHTML = `<p class="tabela__vazio">Nenhuma matrícula pendente.</p>`;
+      return;
+    }
+
+    container.innerHTML = matriculas.map(m => `
+      <div style="padding: 0.75rem 0; border-bottom: 1px solid var(--cor-borda);">
+        <p style="font-weight:600; font-size:0.9rem;">${m.profiles?.nome || 'Aluno'}</p>
+        <p style="font-size:0.8rem; color:var(--cor-texto-secundario);">Disciplina: ${m.disciplinas?.nome || '—'}</p>
+        <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+          <button class="btn btn--pequeno btn--primario" onclick="aprovarMatricula('${m.id}')">Aprovar</button>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    container.innerHTML = `<p class="tabela__vazio">Erro ao carregar matrículas.</p>`;
+  }
+}
+
+window.aprovarMatricula = async function(id) {
+  try {
+    const { error } = await supabaseClient
+      .from('matriculas')
+      .update({ status: 'confirmada' })
+      .eq('id', id);
+
+    if (error) throw error;
+    alert('Matrícula confirmada!');
+    carregarKPIsEListas();
+  } catch (err) {
+    alert('Erro: ' + err.message);
+  }
+};
+
+async function carregarNotificacoes(role) {
+  const container = document.getElementById('notificacoes-lista');
+  try {
+    const { data: notif } = await supabaseClient
+      .from('notificacoes')
+      .select('*')
+      .or(`para_role.eq.${role},para_role.eq.todos`)
+      .order('criado_em', { ascending: false })
+      .limit(10);
+
+    if (!notif || !notif.length) {
+      container.innerHTML = `<p class="tabela__vazio">Nenhuma notificação recente.</p>`;
+      return;
+    }
+
+    container.innerHTML = notif.map(n => `
+      <div style="padding: 0.75rem 0; border-bottom: 1px solid var(--cor-borda); font-size: 0.85rem;">
+        <p style="font-weight:600; color:var(--cor-primaria);">${n.tipo.replace('_', ' ').toUpperCase()}</p>
+        <p>${n.mensagem}</p>
+        <span style="font-size:0.75rem; color:var(--cor-texto-secundario);">${new Date(n.criado_em).toLocaleString('pt-BR')}</span>
+      </div>
+    `).join('');
+  } catch (err) {
+    container.innerHTML = `<p class="tabela__vazio">Sem notificações.</p>`;
+  }
+}
+
+function configurarBuscaUsuarios() {
+  const input = document.getElementById('busca-nome');
+  const selectRole = document.getElementById('busca-role');
+  const tbody = document.getElementById('tabela-busca-resultado');
+
+  const executarBusca = async () => {
+    const termo = input.value.trim();
+    const roleFiltro = selectRole.value;
+
+    let query = supabaseClient.from('profiles').select('*').limit(20);
+    if (termo) query = query.ilike('nome', `%${termo}%`);
+    if (roleFiltro) query = query.eq('role', roleFiltro);
+
+    const { data: usuarios, error } = await query;
+    if (error || !usuarios || !usuarios.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="tabela__vazio">Nenhum usuário encontrado</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = usuarios.map(u => `
+      <tr>
+        <td><strong>${u.nome || '—'}</strong></td>
+        <td>${u.matricula || '—'}</td>
+        <td><span class="badge">${u.role || 'aluno'}</span></td>
+        <td>${u.status_conta || 'Ativo'}</td>
+        <td style="text-align: right;">
+          <button class="btn btn--pequeno btn--outline" onclick="verDetalhesUsuario('${u.id}')">Detalhes</button>
+        </td>
+      </tr>
+    `).join('');
+  };
+
+  input?.addEventListener('input', executarBusca);
+  selectRole?.addEventListener('change', executarBusca);
+}
+
+window.verDetalhesUsuario = function(id) {
+  alert('Visualizando detalhes do ID: ' + id);
+};
+
+function configurarRematricula() {
+  const form = document.getElementById('form-periodo-rematricula');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const inicio = document.getElementById('rematricula-inicio').value;
+    const fim = document.getElementById('rematricula-fim').value;
+
+    if (!inicio || !fim) {
+      exibirFeedback('msg-periodo-rematricula', 'Preencha as datas de início e fim.', 'erro');
+      return;
+    }
+
+    try {
+      // Salvar configuração de período na tabela de parâmetros ou config global
+      const { error } = await supabaseClient.from('configuracoes').upsert({
+        chave: 'periodo_rematricula',
+        valor: { inicio, fim }
+      });
+
+      // Disparar notificação para todos os alunos sobre abertura de rematrícula
+      await supabaseClient.from('notificacoes').insert({
+        para_role: 'aluno',
+        tipo: 'rematricula_aberta',
+        mensagem: `O período de rematrícula foi aberto de ${new Date(inicio).toLocaleDateString('pt-BR')} até ${new Date(fim).toLocaleDateString('pt-BR')}.`,
+        lido: false
+      });
+
+      exibirFeedback('msg-periodo-rematricula', 'Período de rematrícula salvo e alunos notificados!', 'sucesso');
+      setTimeout(() => fecharModal('modal-periodo-rematricula'), 1500);
+    } catch (err) {
+      exibirFeedback('msg-periodo-rematricula', 'Erro ao salvar: ' + err.message, 'erro');
+    }
+  });
+}

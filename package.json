@@ -1,8 +1,24 @@
 {
+  "name": "sistema-matriculas",
+  "version": "1.0.0",
+  "description": "Sistema de matrículas online para terceira idade em cursos não profissionalizantes",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:dump": "supabase db dump",
+    "lint": "eslint assets/js/**/*.js --fix",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0"
   },
   "devDependencies": {
-    "supabase": "^2.122.0"
-  }
+    "supabase": "^2.122.0",
+    "vite": "^5.4.0",
+    "eslint": "^9.0.0"
+  },
+  "type": "module"
 }

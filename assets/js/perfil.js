@@ -1,523 +1,484 @@
 /* ── perfil.js ── */
-initSidebar();
+const avisosContainer = document.getElementById('lista-avisos');
+const avisosFallback = `\
+  <div class="aviso" role="status">
+    <div class="aviso__icone">?</div>
+    <div>
+      <p class="aviso__titulo">Aviso Administrativo</p>
+      <p class="aviso__texto">Nenhum aviso no momento.</p>
+    </div>
+  </div>
+`;
 
-/**
- * Gerenciador de persistência local para perfil
- * Em produção, substituir por API calls reais
- * Chave isolada por tipo de usuário para evitar sobrescrita
- */
-const PerfilStorage = {
-  KEY_BASE: 'portal-vivencia-perfil',
+async function carregarPerfil() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) {
+    window.location.href = 'login.html';
+    return;
+  }
 
-  _getKey(tipo) {
-    return `${this.KEY_BASE}-${tipo}`;
-  },
+  try {
+    const { data: profile, error: profileError } = await supabaseClient
+      .from('profiles')
+      .select('nome, email, telefone, role, matricula, curso_id, turma, periodo_letivo, status_conta, criado_em, url_foto')
+      .eq('id', user.id)
+      .single();
 
-  carregar(tipo) {
-    try {
-      const raw = localStorage.getItem(this._getKey(tipo));
-      if (!raw) return null;
-      return JSON.parse(raw);
-    } catch (e) {
-      console.error('Erro ao carregar perfil:', e);
-      return null;
+    if (profileError) throw profileError;
+
+    const tipo = profile.role === 'admin' ? 'admin' : profile.role === 'superusuario' ? 'superusuario' : 'aluno';
+
+    // Renderizar dados do perfil (apenas se elementos existirem)
+    const perfilNome = document.getElementById('perfil-nome');
+    if (perfilNome) perfilNome.textContent = profile.nome || 'Usuário';
+
+    const perfilEmail = document.getElementById('perfil-email');
+    if (perfilEmail) perfilEmail.textContent = profile.email || '';
+
+    const badge = document.getElementById('perfil-tipo-badge');
+    if (badge) {
+      if (tipo === 'admin') {
+        badge.textContent = 'Administrador';
+        badge.className = 'badge badge--roxo';
+      } else if (tipo === 'superusuario') {
+        badge.textContent = 'Superusuário';
+        badge.className = 'badge badge--vermelho';
+      } else {
+        badge.textContent = 'Aluno';
+        badge.className = 'badge badge--azul';
+      }
     }
-  },
 
-  salvar(tipo, dados) {
-    try {
-      localStorage.setItem(this._getKey(tipo), JSON.stringify(dados));
-      return true;
-    } catch (e) {
-      console.error('Erro ao salvar perfil:', e);
-      return false;
+    if (profile.status_conta) {
+      const statusEl = document.getElementById('perfil-status');
+      if (statusEl) {
+        statusEl.textContent = profile.status_conta === 'ativo' ? 'Conta ativa' : 'Conta inativa';
+        statusEl.className = 'perfil-cabecalho__status perfil-cabecalho__status--' + profile.status_conta;
+      }
     }
-  },
 
-  limpar(tipo) {
-    localStorage.removeItem(this._getKey(tipo));
+    if (profile.criado_em) {
+      const cadastroEl = document.getElementById('perfil-cadastro');
+      if (cadastroEl) {
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+        cadastroEl.innerHTML = svg + ' Membro desde ' + new Date(profile.criado_em).toLocaleDateString('pt-BR');
+      }
+    }
+
+    const sidebarNome = document.getElementById('sidebar-nome');
+    if (sidebarNome) sidebarNome.textContent = profile.nome?.split(' ')[0] || 'Usuário';
+
+    const sidebarEmail = document.getElementById('sidebar-email');
+    if (sidebarEmail) sidebarEmail.textContent = profile.email || '';
+
+    const sidebarBadge = document.getElementById('sidebar-badge');
+    if (sidebarBadge) {
+      if (tipo === 'admin') {
+        sidebarBadge.textContent = 'Admin';
+        sidebarBadge.className = 'sidebar__badge sidebar__badge--admin';
+      } else if (tipo === 'superusuario') {
+        sidebarBadge.textContent = 'Super';
+        sidebarBadge.className = 'sidebar__badge';
+      } else {
+        sidebarBadge.textContent = 'Aluno';
+        sidebarBadge.className = 'sidebar__badge';
+      }
+    }
+
+    const iniciales = (profile.nome || 'U').split(' ').map(p => p[0]).join('').toUpperCase().substring(0, 2);
+
+    // Display avatar - photo or initials (perfil page)
+    const avatarEl = document.getElementById('perfil-avatar');
+    if (avatarEl) {
+      // Pequena alteração: verificar localStorage como fallback
+      const storedAvatarUrl = localStorage.getItem('dashboard_avatar_url');
+      const avatarUrl = profile.url_foto || storedAvatarUrl;
+
+      if (avatarUrl) {
+        avatarEl.innerHTML = `<img src="${avatarUrl}?t=${Date.now()}" alt="Foto de perfil" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+      } else {
+        avatarEl.textContent = iniciales;
+      }
+    }
+
+    // Update sidebar avatar using shared function
+    atualizarSidebarAvatar(profile);
+
+    // View mode elements (perfil page)
+    const viewNome = document.getElementById('view-nome');
+    if (viewNome) viewNome.textContent = profile.nome || '';
+
+    const viewEmail = document.getElementById('view-email');
+    if (viewEmail) viewEmail.textContent = profile.email || '';
+
+    const viewTelefone = document.getElementById('view-telefone');
+    if (viewTelefone) viewTelefone.textContent = profile.telefone || 'Não informado';
+
+    // Mostrar/esconder dados extras baseado no tipo (perfil page)
+    if (tipo === 'aluno') {
+      const show = (id) => { const el = document.getElementById(id); if (el) el.closest('.dado-perfil')?.classList.remove('oculto'); };
+      show('dado-matricula');
+      show('dado-curso');
+      show('dado-turma');
+      show('dado-periodo');
+
+      const viewMat = document.getElementById('view-matricula');
+      const editMat = document.getElementById('edit-matricula');
+      if (viewMat && profile.matricula) { viewMat.textContent = profile.matricula; }
+      if (editMat) { editMat.value = profile.matricula || ''; }
+
+      // Buscar nome do curso separadamente com tratamento de erro próprio
+      let cursoNome = 'Não informado';
+      if (profile.curso_id) {
+        try {
+          const { data: curso, error: cursoError } = await supabaseClient
+            .from('cursos')
+            .select('nome')
+            .eq('id', profile.curso_id)
+            .maybeSingle();
+          if (!cursoError && curso) {
+            cursoNome = curso.nome || 'Não informado';
+          }
+        } catch (cursoErr) {
+          console.warn('Erro ao buscar curso:', cursoErr);
+        }
+      }
+
+      const viewCur = document.getElementById('view-curso');
+      const editCur = document.getElementById('edit-curso');
+      if (viewCur) { viewCur.textContent = cursoNome; }
+      if (editCur) { editCur.value = cursoNome; }
+
+      const viewTur = document.getElementById('view-turma');
+      const editTur = document.getElementById('edit-turma');
+      if (viewTur && profile.turma) { viewTur.textContent = profile.turma; }
+      if (editTur) { editTur.value = profile.turma || ''; }
+
+      const viewPer = document.getElementById('view-periodo');
+      const editPer = document.getElementById('edit-periodo');
+      if (viewPer && profile.periodo_letivo) { viewPer.textContent = profile.periodo_letivo; }
+      if (editPer) { editPer.value = profile.periodo_letivo || ''; }
+    } else if (tipo === 'superusuario') {
+      const hide = (id) => { const el = document.getElementById(id); if (el) el.closest('.dado-perfil')?.classList.add('oculto'); };
+      hide('dado-matricula');
+      hide('dado-curso');
+      hide('dado-turma');
+      hide('dado-periodo');
+    }
+
+    // Renderizar navegação e inicializar sidebar
+    // Only render navigation on perfil.html; other pages handle their own nav
+    const isPerfilPage = window.location.pathname.includes('perfil.html');
+    if (isPerfilPage) {
+      renderizarNavegacao(tipo);
+    }
+    initSidebar();
+  } catch (err) {
+    console.error('Erro ao carregar perfil:', err);
+    // Em caso de erro, ainda assim tenta mostrar dados básicos
+    const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    setText('perfil-nome', 'Erro ao carregar');
+    setText('perfil-email', 'Tente novamente');
+    setText('perfil-status', 'Erro');
+    setText('perfil-tipo-badge', 'Erro');
+    setText('view-nome', 'Erro');
+    setText('view-email', 'Erro');
+    setText('view-telefone', 'Erro');
+    setText('sidebar-nome', 'Erro');
+    setText('sidebar-email', 'Erro');
+    setText('sidebar-badge', 'Erro');
+    setText('perfil-avatar', 'E');
+    setText('sidebar-avatar', 'E');
   }
-};
+}
 
-/**
- * Dados mock para demonstração
- * Reutiliza estrutura existente do projeto
- * ATENÇÃO: Dados fictícios apenas para demonstração visual
- */
-function dadosMock(tipoUsuario) {
-  const base = {
-    nome: 'Estudante Teste (Demo)',
-    email: 'estudante@teste.edu.br',
-    telefone: '(11) 99999-9999',
-    dataCadastro: '2024-01-15',
-    statusConta: 'ativa',
-    ultimoAcesso: new Date().toISOString()
-  };
+// Avatar upload
+async function handleAvatarUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
 
-  if (tipoUsuario === 'admin') {
-    return {
-      ...base,
-      nome: 'Administrador (Demo)',
-      email: 'admin@universidade.edu.br',
-      telefone: '(11) 98888-8888',
-      dataCadastro: '2023-06-01',
-      cargo: 'Administrador',
-      departamento: 'TI Acadêmica'
-    };
+  // Validate file
+  const maxSize = 5 * 1024 * 1024; // 5MB
+  if (file.size > maxSize) {
+    alert('Arquivo muito grande. Tamanho máximo: 5MB');
+    event.target.value = '';
+    return;
   }
 
-  // Aluno padrão
-  return {
-    ...base,
-    matricula: '2024001234',
-    curso: 'Ciência da Computação',
-    turma: 'CC-01',
-    periodoLetivo: '2025 / 1º Semestre',
-    // Dados acadêmicos existentes
-    cursosAprovados: 18,
-    cursosEmAndamento: 5,
-    cargaHoraria: 360
-  };
-}
-
-/**
- * Detecta tipo de usuário baseado no contexto da página
- * MODO DE DEMONSTRAÇÃO: sem autenticação real integrada
- * Futuro: substituir por getCurrentUser() que consome API de sessão
- */
-function detectarTipoUsuario() {
-  // 1. Tentar ler de localStorage (perfil já salvo)
-  const perfilSalvo = PerfilStorage.carregar('aluno') || PerfilStorage.carregar('admin');
-  if (perfilSalvo?.tipo) {
-    return perfilSalvo.tipo;
+  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  if (!allowedTypes.includes(file.type)) {
+    alert('Tipo de arquivo não suportado. Use: JPG, PNG, WebP ou GIF');
+    event.target.value = '';
+    return;
   }
 
-  // 2. Verificar URL atual (mais confiável que referrer)
-  // document.referrer pode ser vazio/bloqueado por políticas de privacidade
-  const url = window.location.href;
-  if (url.includes('admin') || url.includes('dashboard-admin')) {
-    return 'admin';
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return;
+
+  // Pequena alteração: obter perfil atual para deletar foto antiga do storage
+  let currentProfile = null;
+  try {
+    const { data: profile } = await supabaseClient
+      .from('profiles')
+      .select('url_foto')
+      .eq('id', user.id)
+      .single();
+    currentProfile = profile;
+  } catch (err) {
+    console.warn('Não foi possível carregar perfil antigo para deleção:', err);
   }
 
-  // 3. Default para aluno (padrão do projeto)
-  return 'aluno';
+  // Delete foto antiga do bucket, se existir
+  if (currentProfile && currentProfile.url_foto) {
+    const oldFileName = currentProfile.url_foto.includes('/') 
+      ? currentProfile.url_foto.split('/').pop() 
+      : currentProfile.url_foto;
+    try {
+      await supabaseClient.storage.from('avatars').remove([oldFileName]);
+      console.log('Foto antiga deletada do storage:', oldFileName);
+    } catch (delErr) {
+      console.warn('Não foi possível deletar foto antiga do storage:', delErr);
+    }
+  }
+
+  const fileExt = file.name.split('.').pop();
+  const fileName = `${user.id}/${Date.now()}.${fileExt}`;
+
+  try {
+    // Show loading state
+    const avatarEl = document.getElementById('perfil-avatar');
+    const originalContent = avatarEl.innerHTML;
+    avatarEl.innerHTML = '<div class="spinner" style="width:24px;height:24px;border:3px solid var(--cor-borda);border-top-color:var(--azul-medio);border-radius:50%;animation:spin 1s linear infinite"></div>';
+
+    // Upload to storage
+    const { error: uploadError } = await supabaseClient.storage
+      .from('avatars')
+      .upload(fileName, file, { upsert: true });
+
+    if (uploadError) throw uploadError;
+
+    // Get public URL
+    const { data } = supabaseClient.storage.from('avatars').getPublicUrl(fileName);
+    const publicUrl = data.publicUrl;
+
+    // Update profile with photo URL
+    const { error: profileError } = await supabaseClient
+      .from('profiles')
+      .update({ url_foto: publicUrl })
+      .eq('id', user.id);
+
+    if (profileError) throw profileError;
+
+    // Update UI
+    avatarEl.innerHTML = `<img src="${publicUrl}?t=${Date.now()}" alt="Foto de perfil" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+
+    // Reload profile to get updated url_foto and update sidebar
+    const { data: updatedProfile } = await supabaseClient
+      .from('profiles')
+      .select('nome, url_foto')
+      .eq('id', user.id)
+      .single();
+    if (updatedProfile) {
+      atualizarSidebarAvatar(updatedProfile);
+      // Armazena a URL do avatar em localStorage para ser lido pelo dashboard-aluno
+      localStorage.setItem('dashboard_avatar_url', publicUrl);
+    }
+
+    alert('Foto de perfil atualizada com sucesso!');
+  } catch (err) {
+    console.error('Erro ao upload avatar:', err);
+    alert('Erro ao atualizar foto: ' + err.message);
+    // Restore original
+    const iniciales = (document.getElementById('perfil-nome').textContent || 'U').split(' ').map(p => p[0]).join('').toUpperCase().substring(0, 2);
+    document.getElementById('perfil-avatar').textContent = iniciales;
+  } finally {
+    event.target.value = '';
+  }
 }
 
-/**
- * Função isolada para futura integração com API de autenticação
- * Substituir implementação quando backend estiver disponível
- * @returns {Promise<{tipo: string, dados: object} | null>}
- */
-async function obterUsuarioAutenticado() {
-  // TODO: Implementar chamada real à API de sessão/autenticação
-  // Exemplo futuro:
-  // try {
-  //   const response = await fetch('/api/auth/me');
-  //   if (response.ok) return await response.json();
-  // } catch (e) { console.error(e); }
-  // return null;
-  return null; // Sem backend integrado
-}
+// Initialize avatar upload listener
+document.getElementById('avatar-upload')?.addEventListener('change', handleAvatarUpload);
 
-/**
- * Gera iniciais para avatar
- */
-function gerarIniciais(nome) {
-  return (nome || '')
-    .split(' ')
-    .filter(p => p.length > 0)
-    .map(p => p[0])
-    .join('')
-    .toUpperCase()
-    .substring(0, 2);
-}
-
-/**
- * Formata data para exibição
- */
-function formatarData(dataStr) {
-  if (!dataStr) return '—';
-  const data = new Date(dataStr);
-  return data.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric'
-  });
-}
-
-/**
- * Renderiza navegação baseada no tipo de usuário
- */
 function renderizarNavegacao(tipo) {
   const nav = document.getElementById('sidebar-nav');
   if (!nav) return;
 
   const linksAluno = [
-    { href: 'dashboard-aluno.html', icon: 'grid', label: 'Início' },
-    { href: 'plano-estudos.html', icon: 'book', label: 'Plano de Estudos' },
-    { href: 'matricula.html', icon: 'edit', label: 'Matrícula' },
-    { href: 'horario.html', icon: 'calendar', label: 'Meu Horário' },
-    { href: 'perfil.html', icon: 'user', label: 'Meu Perfil', ativo: true },
-    { href: 'reporte-matricula.html', icon: 'bar-chart', label: 'Relatórios' }
+    { href: 'dashboard-aluno.html', label: 'Início' },
+    { href: 'disciplinas.html', label: 'Minhas Disciplinas' },
+    { href: 'matricula.html', label: 'Matrícula' },
+    { href: 'horario.html', label: 'Meu Horário' },
+    { href: 'visualizacao-cursos.html', label: 'Visualizar Cursos' },
+    { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
   ];
 
   const linksAdmin = [
-    { href: 'dashboard-admin.html', icon: 'grid', label: 'Painel' },
-    { href: 'gestao-cursos.html', icon: 'book', label: 'Cursos e Carreiras' },
-    { href: 'gestao-disciplinas.html', icon: 'file-text', label: 'Disciplinas' },
-    { href: 'reporte-matricula.html', icon: 'bar-chart', label: 'Relatórios' },
-    { href: 'perfil.html', icon: 'user', label: 'Meu Perfil', ativo: true }
+    { href: 'dashboard-admin.html', label: 'Painel' },
+    { href: 'gestao-cursos.html', label: 'Cursos e Carreiras' },
+    { href: 'gestao-disciplinas.html', label: 'Disciplinas' },
+    { href: 'reporte-matricula.html', label: 'Relatórios' },
+    { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
   ];
 
-  const links = tipo === 'admin' ? linksAdmin : linksAluno;
+  const linksSuper = [
+    { href: 'dashboard-superusuario.html', label: 'Painel Global' },
+    { href: 'gestao-cursos.html', label: 'Cursos e Vagas' },
+    { href: 'reporte-matricula.html', label: 'BI e Relatórios' },
+    { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
+  ];
 
-  const icones = {
-    grid: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
-    book: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
-    edit: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
-    calendar: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-    user: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-    'bar-chart': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
-    'file-text': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
-  };
-
+  const links = tipo === 'admin' ? linksAdmin : tipo === 'superusuario' ? linksSuper : linksAluno;
   nav.innerHTML = links.map(link => `
-    <a href="${escaparHTML(link.href)}" class="sidebar__link ${link.ativo ? 'sidebar__link--ativo' : ''}" ${link.ativo ? 'aria-current="page"' : ''}>
-      ${icones[link.icon] || ''}
-      ${escaparHTML(link.label)}
+    <a href="${link.href}" class="sidebar__link ${link.ativo ? 'sidebar__link--ativo' : ''}" ${link.ativo ? 'aria-current="page"' : ''}>
+      ${link.ativo ? '<span class="sidebar__badge sidebar__badge--admin">Você está aqui</span>' : ''}
+      ${link.label}
     </a>
-  `).join('') + (tipo === 'aluno' ? '<span class="sidebar__sep">Ferramentas</span>' : '');
-}
-
-/**
- * Atualiza avatar com iniciais
- */
-function atualizarAvatar(elementId, nome) {
-  const el = document.getElementById(elementId);
-  if (!el) return;
-
-  // Limpar conteúdo
-  el.textContent = '';
-
-  // Verifica se há imagem (mock: sempre usar iniciais por enquanto)
-  const iniciais = gerarIniciais(nome);
-  const span = document.createElement('span');
-  span.style.cssText = 'font-weight:600;font-size:1.2rem;color:var(--sidebar-link);';
-  span.textContent = iniciais;
-  el.appendChild(span);
-}
-
-/**
- * Gera pendências baseadas no tipo de usuário
- * Usa dados existentes do projeto
- * NOTA: Pendências são exemplos ilustrativos (modo demo)
- */
-function gerarPendencias(tipo) {
-  const pendencias = [];
-
-  if (tipo === 'admin') {
-    // Pendências administrativas baseadas nas funcionalidades existentes
-    pendencias.push({
-      titulo: 'Cursos aguardando aprovação (demo)',
-      descricao: 'Exemplo: novos cursos cadastrados aguardam revisão administrativa',
-      situacao: 'em-analise',
-      icone: 'alerta',
-      acao: { label: 'Revisar cursos', href: 'gestao-cursos.html' },
-      demo: true
-    });
-
-    pendencias.push({
-      titulo: 'Relatórios de matrícula pendentes (demo)',
-      descricao: 'Exemplo: relatórios mensais de ocupação a serem gerados',
-      situacao: 'pendente',
-      icone: 'info',
-      acao: { label: 'Gerar relatórios', href: 'reporte-matricula.html' },
-      demo: true
-    });
-
-    return pendencias;
-  }
-
-  // Pendências do aluno baseadas em funcionalidades existentes
-  pendencias.push({
-    titulo: 'Matrícula do período aguardando confirmação (demo)',
-    descricao: 'Exemplo: matrícula para 2025/1º Semestre em análise',
-    situacao: 'em-analise',
-    icone: 'info',
-    acao: { label: 'Ver matrícula', href: 'matricula.html' },
-    demo: true
-  });
-
-  pendencias.push({
-    titulo: 'Horário com possível conflito (demo)',
-    descricao: 'Exemplo: verifique sobreposição entre suas aulas',
-    situacao: 'pendente',
-    icone: 'alerta',
-    acao: { label: 'Ver horário', href: 'horario.html' },
-    demo: true
-  });
-
-  pendencias.push({
-    titulo: 'Plano de estudos atualizado (demo)',
-    descricao: 'Exemplo: disciplinas do seu plano com status alterado',
-    situacao: 'pendente',
-    icone: 'info',
-    acao: { label: 'Ver plano', href: 'plano-estudos.html' },
-    demo: true
-  });
-
-  return pendencias;
-}
-
-/**
- * Renderiza lista de pendências
- */
-function renderizarPendencias(tipo) {
-  const container = document.getElementById('pendencias-lista');
-  const vazio = document.getElementById('pendencias-vazio');
-
-  if (!container) return;
-
-  const pendencias = gerarPendencias(tipo);
-
-  if (pendencias.length === 0) {
-    vazio.textContent = tipo === 'admin'
-      ? 'Nenhuma pendência administrativa encontrada'
-      : 'Nenhuma pendência acadêmica encontrada';
-    vazio.style.display = 'block';
-    return;
-  }
-
-  vazio.style.display = 'none';
-
-  const icones = {
-    alerta: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-    info: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
-    sucesso: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
-  };
-
-  container.innerHTML = pendencias.map(p => `
-    <article class="pendencia-item">
-      <div class="pendencia-item__icone pendencia-item__icone--${escaparHTML(p.icone)}">
-        ${icones[p.icone] || icones.info}
-      </div>
-      <div class="pendencia-item__conteudo">
-        <h4 class="pendencia-item__titulo">${escaparHTML(p.titulo)}</h4>
-        <p class="pendencia-item__descricao">${escaparHTML(p.descricao)}</p>
-        <div class="pendencia-item__meta">
-          <span class="pendencia-item__status pendencia-item__status--${escaparHTML(p.situacao)}">
-            ${p.situacao === 'pendente' ? 'Pendente' : p.situacao === 'em-analise' ? 'Em análise' : 'Concluído'}
-          </span>
-        </div>
-      </div>
-      ${p.acao ? `
-        <div class="pendencia-item__acao">
-          <a href="${escaparHTML(p.acao.href)}" class="btn btn--outline btn--sm">${escaparHTML(p.acao.label)}</a>
-        </div>
-      ` : ''}
-    </article>
   `).join('');
-}
-
-/**
- * Renderiza perfil na tela
- */
-function renderizarPerfil(perfil, tipo) {
-  // Header
-  document.getElementById('perfil-nome').textContent = perfil.nome;
-  document.getElementById('perfil-email').textContent = perfil.email;
-
-  const badge = document.getElementById('perfil-tipo-badge');
-  badge.textContent = tipo === 'admin' ? 'Administrador' : 'Aluno';
-  badge.className = 'badge ' + (tipo === 'admin' ? 'badge--roxo' : 'badge--azul');
-
-  // Status
-  if (perfil.statusConta) {
-    const statusEl = document.getElementById('perfil-status');
-    statusEl.textContent = perfil.statusConta === 'ativa' ? 'Conta ativa' : 'Conta inativa';
-    statusEl.className = 'perfil-cabecalho__status perfil-cabecalho__status--' + perfil.statusConta;
-    statusEl.removeAttribute('aria-hidden');
-  }
-
-  // Data de cadastro
-  if (perfil.dataCadastro) {
-    const cadastroEl = document.getElementById('perfil-cadastro');
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
-    cadastroEl.innerHTML = svg + ' Membro desde ' + escaparHTML(formatarData(perfil.dataCadastro));
-    cadastroEl.removeAttribute('aria-hidden');
-  }
-
-  // Sidebar
-  document.getElementById('sidebar-nome').textContent = perfil.nome.split(' ')[0];
-  document.getElementById('sidebar-email').textContent = perfil.email;
-  document.getElementById('sidebar-badge').textContent = tipo === 'admin' ? 'Admin' : 'Aluno';
-  document.getElementById('sidebar-badge').className = 'sidebar__badge ' + (tipo === 'admin' ? 'sidebar__badge--admin' : '');
-
-  // Avatar
-  atualizarAvatar('perfil-avatar', perfil.nome);
-  atualizarAvatar('sidebar-avatar', perfil.nome);
-
-  // Dados visuais
-  document.getElementById('view-nome').textContent = perfil.nome;
-  document.getElementById('view-email').textContent = perfil.email;
-  document.getElementById('view-telefone').textContent = perfil.telefone || 'Não informado';
 
   if (tipo === 'aluno') {
-    // Mostrar campos específicos do aluno
-    const campos = ['matricula', 'curso', 'turma', 'periodo'];
-    campos.forEach(campo => {
-      const el = document.getElementById(`dado-${campo}`);
-      if (el) {
-        const valor = perfil[campo];
-        if (valor) {
-          el.hidden = false;
-          document.getElementById(`view-${campo}`).textContent = valor;
-        }
-      }
+    nav.innerHTML += '<span class="sidebar__sep">Ferramentas</span>';
+  }
+}
 
-      const campoEdit = document.getElementById(`campo-${campo}`);
-      if (campoEdit && perfil[campo]) {
-        campoEdit.hidden = false;
-      }
-    });
+async function carregarAvisos() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return;
 
-    // Preencher formulário
-    document.getElementById('edit-matricula').value = perfil.matricula || '';
-    document.getElementById('edit-curso').value = perfil.curso || '';
-    document.getElementById('edit-turma').value = perfil.turma || '';
-    document.getElementById('edit-periodo').value = perfil.periodoLetivo || '';
+  const { data, error } = await supabaseClient
+    .from('avisos')
+    .select('titulo, descricao')
+    .eq('ativo', true)
+    .limit(3);
+
+  if (!error && data?.length > 0) {
+    avisosContainer.innerHTML = data.map(a => `
+      <div class="aviso" role="status">
+        <div class="aviso__icone">!</div>
+        <div>
+          <p class="aviso__titulo">${a.titulo}</p>
+          <p class="aviso__texto">${a.descricao}</p>
+        </div>
+      </div>
+    `).join('');
   } else {
-    // Campos admin
-    if (perfil.cargo) {
-      document.getElementById('view-telefone').textContent = perfil.departamento || perfil.telefone || '—';
-    }
-  }
-
-  // Navegação
-  renderizarNavegacao(tipo);
-
-  // Pendências
-  renderizarPendencias(tipo);
-}
-
-/**
- * Carrega perfil (com mock por enquanto)
- */
-async function carregarPerfil() {
-  try {
-    // Simular carregamento
-    await new Promise(r => setTimeout(r, 600));
-
-    // Detectar tipo
-    const tipo = detectarTipoUsuario();
-
-    // Tentar carregar perfil salvo (com tipo)
-    let perfil = PerfilStorage.carregar(tipo);
-
-    // Se não existe, usar dados mock
-    if (!perfil) {
-      perfil = dadosMock(tipo);
-      perfil.tipo = tipo;
-      PerfilStorage.salvar(tipo, perfil);
-    } else if (!perfil.tipo) {
-      perfil.tipo = tipo;
-      PerfilStorage.salvar(tipo, perfil);
-    }
-
-    renderizarPerfil(perfil, tipo);
-  } catch (err) {
-    console.error('Erro ao carregar perfil:', err);
-    exibirFeedback('msg-perfil', 'Erro ao carregar perfil. Tente novamente.', 'erro');
+    avisosContainer.innerHTML = avisosFallback;
   }
 }
 
-/* ── CONTROLES DE EDIÇÃO ── */
+document.getElementById('btn-editar-perfil')?.addEventListener('click', async () => {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return;
+  const { data: profile } = await supabaseClient
+    .from('profiles')
+    .select('nome, email, telefone')
+    .eq('id', user.id)
+    .single();
 
-const btnEditar = document.getElementById('btn-editar-perfil');
-const btnCancelar = document.getElementById('btn-cancelar-edicao');
-const formPerfil = document.getElementById('form-perfil');
-const visualizacao = document.getElementById('visualizacao-perfil');
+  document.getElementById('edit-nome').value = profile?.nome || '';
+  document.getElementById('edit-email').value = profile?.email || '';
+  document.getElementById('edit-telefone').value = profile?.telefone || '';
 
-btnEditar?.addEventListener('click', () => {
-  const tipo = detectarTipoUsuario();
-  const perfilSalvo = PerfilStorage.carregar(tipo);
-  if (!perfilSalvo) return;
-
-  // Preencher formulário com dados atuais
-  document.getElementById('edit-nome').value = perfilSalvo.nome || '';
-  document.getElementById('edit-email').value = perfilSalvo.email || '';
-  document.getElementById('edit-telefone').value = perfilSalvo.telefone || '';
-
-  // Alternar modos
-  visualizacao.classList.add('oculto');
-  formPerfil.classList.remove('oculto');
-  btnEditar.setAttribute('aria-expanded', 'true');
+  document.getElementById('visualizacao-perfil')?.classList.add('oculto');
+  document.getElementById('form-perfil')?.classList.remove('oculto');
 });
 
-btnCancelar?.addEventListener('click', () => {
-  // Alternar modos de volta
-  visualizacao.classList.remove('oculto');
-  formPerfil.classList.add('oculto');
-  btnEditar.setAttribute('aria-expanded', 'false');
-  // Limpar erros
-  formPerfil.querySelectorAll('.campo__erro').forEach(el => el.textContent = '');
-  formPerfil.querySelectorAll('.campo__input').forEach(input => input.classList.remove('invalido'));
+document.getElementById('btn-cancelar-edicao')?.addEventListener('click', () => {
+  document.getElementById('visualizacao-perfil')?.classList.remove('oculto');
+  document.getElementById('form-perfil')?.classList.add('oculto');
 });
 
-/* Validação e salvamento */
-formPerfil?.addEventListener('submit', async (e) => {
+document.getElementById('form-perfil')?.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const nome = document.getElementById('edit-nome');
   const email = document.getElementById('edit-email');
   const telefone = document.getElementById('edit-telefone');
   const btnSalvar = document.getElementById('btn-salvar-perfil');
-  const tipo = detectarTipoUsuario();
 
-  // Validar
   let valido = true;
-
-  if (!validarCampo(nome, 'Informe seu nome completo.')) {
-    valido = false;
-  }
-
-  if (!validarCampo(email, 'Informe seu e-mail.')) {
-    valido = false;
-  } else if (!validarEmail(email)) {
-    valido = false;
-  }
+  if (!validarCampo(nome, 'Informe seu nome completo.')) valido = false;
+  if (!validarCampo(email, 'Informe seu e-mail.')) valido = false;
+  else if (!validarEmail(email)) valido = false;
 
   if (!valido) return;
 
-  // Salvar
   setCarregando(btnSalvar, true);
 
   try {
-    await new Promise(r => setTimeout(r, 800));
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    const { data: profile, error: profileError } = await supabaseClient
+      .from('profiles')
+      .select('role')
+      .eq('id', user?.id)
+      .single();
 
-    const perfilAtual = PerfilStorage.carregar(tipo);
-    if (perfilAtual) {
-      perfilAtual.nome = nome.value.trim();
-      perfilAtual.email = email.value.trim();
-      perfilAtual.telefone = telefone.value.trim();
-      PerfilStorage.salvar(tipo, perfilAtual);
+    const ehFuncionario = profile?.role === 'funcionario' || profile?.role === 'superusuario';
+
+    const updateData = {
+      nome: nome.value.trim(),
+      telefone: telefone.value.trim()
+    };
+
+    if (ehFuncionario) {
+      updateData.perfil_editado = true;
+      updateData.editado_em = new Date().toISOString();
     }
 
-    // Voltar para visualização
-    visualizacao.classList.remove('oculto');
-    formPerfil.classList.add('oculto');
-    btnEditar.setAttribute('aria-expanded', 'false');
+    const { error } = await supabaseClient
+      .from('profiles')
+      .update(updateData)
+      .eq('id', user?.id);
 
-    // Recarregar para mostrar mudanças
-    renderizarPerfil(PerfilStorage.carregar(tipo), tipo);
+    if (error) throw error;
+
+    document.getElementById('perfil-nome').textContent = nome.value.trim();
+    document.getElementById('sidebar-nome').textContent = nome.value.trim().split(' ')[0];
+
+    if (ehFuncionario) {
+      const { error: infraError } = await supabaseClient
+        .from('notificacoes')
+        .insert({
+          para_role: 'superusuario',
+          tipo: 'perfil_editado',
+          mensagem: `O funcionário ${nome.value.trim()} atualizou seus dados pessoais`,
+          referencia_id: user?.id,
+          lido: false
+        });
+
+      if (infraError) console.error('Erro ao criar notificação:', infraError);
+    }
 
     exibirFeedback('msg-perfil', 'Perfil atualizado com sucesso!', 'sucesso');
+
+    document.getElementById('visualizacao-perfil')?.classList.remove('oculto');
+    document.getElementById('form-perfil')?.classList.add('oculto');
   } catch (err) {
-    exibirFeedback('msg-perfil', 'Erro ao salvar. Tente novamente.', 'erro');
+    exibirFeedback('msg-perfil', err.message || 'Erro ao salvar.', 'erro');
   } finally {
     setCarregando(btnSalvar, false);
   }
 });
 
-/* Inicializar */
-carregarPerfil();
+// Timeout wrapper to prevent infinite loading
+async function carregarPerfilComTimeout() {
+  try {
+    await Promise.race([
+      carregarPerfil(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout ao carregar perfil')), 15000))
+    ]);
+  } catch (err) {
+    console.error('Erro fatal ao carregar perfil:', err);
+    // Mostrar erro na UI
+    const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    setText('perfil-nome', 'Erro ao carregar');
+    setText('perfil-email', 'Tempo esgotado ou erro de conexão');
+    setText('view-nome', 'Erro');
+    setText('view-email', 'Erro');
+    setText('view-telefone', 'Erro');
+    setText('sidebar-nome', 'Erro');
+    setText('sidebar-email', 'Erro');
+    setText('sidebar-badge', 'Erro');
+  }
+}
+
+carregarPerfilComTimeout().catch(err => console.error(err));

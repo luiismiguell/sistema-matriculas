@@ -40,6 +40,52 @@
   object-fit: cover;
 }
 
+.perfil-cabecalho__avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.perfil-cabecalho__avatar-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--azul-medio);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 3px solid var(--cor-superficie);
+  box-shadow: var(--sombra);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.perfil-cabecalho__avatar-btn:hover {
+  background: var(--azul-escuro);
+  transform: scale(1.05);
+}
+
+.perfil-cabecalho__avatar-btn:active {
+  transform: scale(0.95);
+}
+
+.perfil-cabecalho__avatar-btn:focus-visible {
+  outline: 2px solid var(--azul-medio);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .perfil-cabecalho__avatar-btn {
+  background: var(--azul-claro);
+  color: #fff;
+}
+
+[data-theme="dark"] .perfil-cabecalho__avatar-btn:hover {
+  background: var(--azul-medio);
+}
+
 .perfil-cabecalho__info {
   flex: 1;
   min-width: 200px;
@@ -311,6 +357,11 @@
   line-height: 1.5;
   max-width: 320px;
   margin: 0 auto;
+}
+
+/* Botão editar perfil - espaço extra abaixo */
+#btn-editar-perfil {
+  margin-bottom: 0.75rem;
 }
 
 /* Responsivo */

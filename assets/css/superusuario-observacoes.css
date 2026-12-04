@@ -1,0 +1,344 @@
+/* ── superusuario-observacoes.css ── */
+.filtros-section {
+  margin-bottom: 1.5rem;
+}
+
+.filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.filtros-grid .campo {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+
+.filtros-grid label {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--texto-sec);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+
+.tabela td .aluno-info {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+
+.tabela td .aluno-nome {
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.tabela td .aluno-cpf {
+  font-size: .75rem;
+  color: var(--texto-sec);
+  font-family: monospace;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .25rem .6rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+.status-badge--concluido {
+  background: var(--cor-badge-verde-bg);
+  color: var(--verde);
+}
+
+.status-badge--andamento {
+  background: var(--cor-badge-laranja-bg);
+  color: var(--laranja);
+}
+
+.status-badge--nao-iniciado {
+  background: var(--cor-badge-azul-bg);
+  color: var(--azul-medio);
+}
+
+.aulas-info {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .8rem;
+}
+
+.aulas-barra {
+  flex: 1;
+  max-width: 100px;
+  height: 6px;
+  background: var(--cor-borda);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.aulas-barra-fill {
+  height: 100%;
+  background: var(--azul-medio);
+  border-radius: 3px;
+  transition: width .3s ease;
+}
+
+.aulas-texto {
+  color: var(--texto-sec);
+  font-variant-numeric: tabular-nums;
+  min-width: 55px;
+  text-align: right;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.btn-icon:hover {
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+}
+
+.btn-icon:focus {
+  outline: 2px solid var(--azul-medio);
+  outline-offset: 2px;
+}
+
+.acoes-cell {
+  display: flex;
+  gap: .35rem;
+  justify-content: center;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,.5);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn .2s ease;
+}
+
+.modal {
+  background: var(--cor-fundo);
+  border-radius: var(--raio);
+  box-shadow: 0 20px 40px rgba(0,0,0,.3);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp .3s ease;
+}
+
+.modal--grande {
+  max-width: 800px;
+}
+
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.modal__header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--azul-escuro);
+}
+
+.modal__fechar {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s;
+}
+
+.modal__fechar:hover {
+  background: var(--cor-erro);
+  color: white;
+}
+
+.modal__body {
+  padding: 1.25rem;
+}
+
+/* Aluno Detail Modal */
+.aluno-detalhe {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.aluno-detalhe__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.aluno-detalhe__avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.aluno-detalhe__info h3 {
+  margin: 0 0 .25rem;
+  font-size: 1.25rem;
+  color: var(--azul-escuro);
+}
+
+.aluno-detalhe__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: .85rem;
+  color: var(--texto-sec);
+}
+
+.aluno-detalhe__meta span {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.observacoes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.observacao-card {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1rem;
+}
+
+.observacao-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .5rem;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.observacao-card__data {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .8rem;
+  color: var(--texto-sec);
+}
+
+.observacao-card__numero {
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+.observacao-card__professor {
+  font-size: .75rem;
+  color: var(--texto-sec);
+}
+
+.observacao-card__texto {
+  font-size: .875rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  white-space: pre-wrap;
+}
+
+.observacoes-vazio {
+  text-align: center;
+  padding: 2rem;
+  color: var(--texto-sec);
+}
+
+.observacoes-vazio svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  opacity: .5;
+}
+
+/* Form Observação */
+.form-obs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-obs__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: .75rem;
+  margin-top: .5rem;
+}
+
+/* Estado vazio tabela */
+.tabela__vazio {
+  text-align: center;
+  padding: 3rem !important;
+  color: var(--texto-sec);
+}
+
+@media (max-width: 768px) {
+  .tabela thead th:nth-child(2),
+  .tabela tbody td:nth-child(2),
+  .tabela thead th:nth-child(3),
+  .tabela tbody td:nth-child(3) {
+    display: none;
+  }
+  .modal__body {
+    padding: 1rem;
+  }
+  .aluno-detalhe__meta {
+    flex-direction: column;
+    gap: .35rem;
+  }
+}

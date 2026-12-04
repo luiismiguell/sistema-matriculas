@@ -16,11 +16,47 @@
   background: var(--branco); border-radius: var(--raio);
   box-shadow: 0 20px 60px rgba(0,0,0,.2);
   width: 100%; max-width: 520px;
-  max-height: 90vh; overflow-y: auto;
+  max-height: 90vh; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+
+/* ── VAGAS POR DISCIPLINA ── */
+.vagas-disciplinas {
+  display: flex; flex-direction: column; gap: .5rem;
+  max-height: 180px; overflow-y: auto;
+  border: 1px solid var(--borda); border-radius: 8px;
+  padding: .6rem; background: var(--fundo);
+}
+.vagas-disciplina {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .75rem;
+}
+.vagas-disciplina__info {
+  display: flex; align-items: center; gap: .5rem;
+  min-width: 0; flex: 1;
+}
+.vagas-disciplina__nome {
+  font-size: .85rem; color: var(--texto);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vagas-disciplina__campo {
+  display: flex; align-items: center; gap: .4rem;
+  font-size: .78rem; color: var(--texto-sec); flex-shrink: 0;
+}
+.vagas-disciplina__input {
+  width: 80px; text-align: center; padding: .35rem .5rem;
+}
+.vagas-disciplinas__vazio {
+  font-size: .82rem; color: var(--texto-sec);
+  font-style: italic; padding: .25rem 0;
+}
+.campo__ajuda {
+  font-size: .78rem; color: var(--texto-sec); display: block;
 }
 .modal__header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--borda);
+  flex-shrink: 0;
 }
 .modal__titulo { font-size: 1.05rem; font-weight: 700; color: var(--azul-escuro); }
 .modal__fechar {
@@ -29,9 +65,22 @@
   padding: .25rem; border-radius: 6px; transition: background .2s;
 }
 .modal__fechar:hover { background: var(--fundo); }
-.modal__form { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.modal__form {
+  padding: 1.5rem 1.5rem 0;
+  display: flex; flex-direction: column; gap: 1rem;
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overflow-x: hidden;
+}
 .modal__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.modal__acoes { display: flex; gap: .75rem; justify-content: flex-end; margin-top: .5rem; }
+.modal__acoes {
+  display: flex; gap: .75rem; justify-content: flex-end;
+  position: sticky; bottom: 0;
+  margin: .5rem -1.5rem 0;
+  padding: 1rem 1.5rem 1.25rem;
+  background: var(--branco);
+  border-top: 1px solid var(--borda);
+  flex-shrink: 0;
+}
 
 .btn-acao {
   background: none; border: none; cursor: pointer;

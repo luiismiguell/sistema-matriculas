@@ -1,0 +1,64 @@
+/* ── documentos-medicos.css ── */
+
+.anamnese-grid-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.anamnese-item {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1rem;
+  background: var(--cor-fundo);
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+}
+
+.anamnese-item--full {
+  grid-column: 1 / -1;
+}
+
+.anamnese-label {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  color: var(--cor-texto-sec);
+}
+
+.anamnese-valor {
+  font-size: .9rem;
+  color: var(--cor-texto);
+  font-weight: 500;
+}
+
+.anamnese-edicao__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.campo--full {
+  grid-column: 1 / -1;
+}
+
+.anamnese-edicao__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cor-borda);
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  .anamnese-grid-info {
+    grid-template-columns: 1fr;
+  }
+  .anamnese-edicao__grid {
+    grid-template-columns: 1fr;
+  }
+}

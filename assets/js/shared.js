@@ -84,7 +84,10 @@ function initSidebar() {
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('overlay');
   const btnMenu = document.getElementById('btn-menu');
-  if (!sidebar || !btnMenu) return;
+  if (!sidebar || !btnMenu) {
+    console.warn('Sidebar elements not found:', { sidebarId: !!sidebar, btnMenuId: !!btnMenu });
+    return;
+  }
   const toggle = () => {
     const isOpen = sidebar.classList.toggle('aberta');
     overlay.classList.toggle('ativo');
@@ -387,6 +390,25 @@ function validarFormulario(form) {
   return true;
 }
 
+/* Atualiza avatar da sidebar com foto do perfil ou iniciais */
+function atualizarSidebarAvatar(profile) {
+  const avatarEl = document.getElementById('sidebar-avatar');
+  if (!avatarEl || !profile) return;
+
+  const nome = profile.nome || 'U';
+  const iniciales = nome.split(' ').map(p => p[0]).join('').toUpperCase().substring(0, 2);
+
+  // Pequena alteração: verificar localStorage como fallback
+  // Se o url_foto do perfil não estiver disponível, tenta usar o armazenado no localStorage
+  let avatarUrl = profile.url_foto || localStorage.getItem('dashboard_avatar_url');
+
+  if (avatarUrl) {
+    avatarEl.innerHTML = `<img src="${avatarUrl}?t=${Date.now()}" alt="Foto de perfil" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+  } else {
+    avatarEl.textContent = iniciales;
+  }
+}
+
 /* Expor funções globalmente para uso nos scripts específicos */
 window.initTheme = initTheme;
 window.initSidebar = initSidebar;
@@ -400,9 +422,10 @@ window.validarCampo = validarCampo;
 window.validarEmail = validarEmail;
 window.marcarInvalido = marcarInvalido;
 window.marcarValido = marcarValido;
-window.validarFormulario = validaFormulario;
+window.validarFormulario = validarFormulario;
 window.saudacao = saudacao;
 window.escaparHTML = escaparHTML;
 window.toggleTheme = toggleTheme;
 window.getCurrentTheme = getCurrentTheme;
 window.setTheme = setTheme;
+window.atualizarSidebarAvatar = atualizarSidebarAvatar;

@@ -54,6 +54,57 @@
   transition: width .3s, background .3s;
 }
 
+/* ── Fieldsets para agrupar seções ── */
+.fieldset-grupo {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 1rem 1rem 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.fieldset__legenda {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 0.5rem;
+  margin-left: -0.5rem;
+}
+.campo__ajuda {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--cor-texto-sec);
+  margin-top: 0.25rem;
+}
+
+/* Spin animation para callback */
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Input wrapper para senha */
+.campo__senha-wrapper { position: relative; }
+.campo__olho {
+  position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--cor-texto-sec); padding: 0.25rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.campo__olho:hover { color: var(--cor-primaria); }
+
+/* ── Divider (separador "ou") ── */
+.divider {
+  display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0;
+  color: var(--cor-texto-sec); font-size: 0.8rem;
+}
+.divider::before, .divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--cor-borda);
+}
+
 @media (max-width: 600px) {
   .auth-main { padding: 1.5rem 1rem; align-items: flex-start; }
   .auth-card { padding: 1.5rem 1.25rem; }

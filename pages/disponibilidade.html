@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minha Disponibilidade — Portal Vivência</title>
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <link rel="stylesheet" href="../assets/css/disponibilidade.css" />
+
+  <!-- Script anti-flash do tema (deve rodar antes do paint) -->
+  <script src="../assets/js/shared.js"></script>
+</head>
+<body style="display:flex">
+
+  <!-- Skip link para acessibilidade -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar" aria-label="Navegação do painel do aluno">
+    <div class="sidebar__perfil">
+      <div class="sidebar__avatar" id="sidebar-avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div>
+        <span class="sidebar__nome" id="sidebar-nome">Carregando…</span>
+        <span class="sidebar__sub" id="sidebar-matricula">—</span>
+        <span class="sidebar__badge">Aluno</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="dashboard-aluno.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Início
+      </a>
+      <a href="disciplinas.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Minhas Disciplinas
+      </a>
+      <a href="matricula.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Matrícula
+      </a>
+      <a href="horario.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Meu Horário
+      </a>
+      <a href="disponibilidade.html" class="sidebar__link sidebar__link--ativo" aria-current="page">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Minha Disponibilidade
+      </a>
+      <a href="documentos-medicos.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 11v4"/><path d="M12 16h.01"/></svg>
+        Documentos Médicos
+      </a>
+      <a href="perfil.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Meu Perfil
+      </a>
+      <span class="sidebar__sep">Ferramentas</span>
+      <a href="reporte-matricula.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Relatórios
+      </a>
+    </nav>
+    <div class="sidebar__rodape">
+      <a href="../index.html" class="sidebar__link sidebar__link--sair">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── LAYOUT ── -->
+  <div class="layout" data-maxwidth>
+    <header class="topbar">
+      <button class="topbar__menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="topbar__titulo">Portal Vivência</span>
+      <button class="btn-tema" aria-label="Ativar tema escuro" aria-pressed="false" type="button">
+        <span class="btn-tema__icone" aria-hidden="true">🌙</span>
+        <span class="btn-tema__texto">Tema escuro</span>
+      </button>
+    </header>
+
+    <main id="main-content" class="conteudo">
+
+      <!-- BANNER -->
+      <section class="banner">
+        <div class="banner__texto">
+          <p class="banner__saudacao" id="banner-saudacao">Olá…</p>
+          <h2 class="banner__titulo" id="banner-titulo">Minha Disponibilidade</h2>
+          <span class="banner__sub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Período: <strong id="periodo-texto">—</strong>
+          </span>
+        </div>
+        <div class="banner__ilustracao" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+      </section>
+
+      <!-- LEGENDA -->
+      <section class="cartao" aria-labelledby="legenda-titulo">
+        <h3 id="legenda-titulo" class="secao__titulo">Legenda</h3>
+        <div class="legenda-grid" role="list" aria-label="Legenda de disponibilidade">
+          <div class="legenda-item" role="listitem">
+            <div class="legenda-cor legenda-cor--livre" aria-hidden="true"></div>
+            <span>Horário Livre</span>
+          </div>
+          <div class="legenda-item" role="listitem">
+            <div class="legenda-cor legenda-cor--aula" aria-hidden="true"></div>
+            <span>Em Aula</span>
+          </div>
+          <div class="legenda-item" role="listitem">
+            <div class="legenda-cor legenda-cor--indisponivel" aria-hidden="true"></div>
+            <span>Indisponível</span>
+          </div>
+          <div class="legenda-item" role="listitem">
+            <div class="legenda-cor legenda-cor--preferencia" aria-hidden="true"></div>
+            <span>Preferência Pessoal</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRADE DE DISPONIBILIDADE -->
+      <section class="cartao" aria-labelledby="grade-titulo">
+        <div class="secao-header">
+          <h3 id="grade-titulo" class="secao__titulo">Grade Semanal de Disponibilidade</h3>
+          <div class="secao-acoes">
+            <label for="filtro-periodo" class="sr-only">Filtrar por período</label>
+            <select id="filtro-periodo" class="campo__select" style="width: auto; min-width: 200px;" aria-label="Período letivo">
+              <option value="">Todos os períodos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grade-wrapper" role="region" aria-label="Grade de horários semanal" tabindex="0">
+          <table class="grade grade--disponibilidade" aria-label="Disponibilidade semanal por horário e dia">
+            <thead>
+              <tr>
+                <th scope="col" class="grade__hora-cabecalho">Horário</th>
+                <th scope="col">Segunda</th>
+                <th scope="col">Terça</th>
+                <th scope="col">Quarta</th>
+                <th scope="col">Quinta</th>
+                <th scope="col">Sexta</th>
+                <th scope="col">Sábado</th>
+              </tr>
+            </thead>
+            <tbody id="grade-disponibilidade">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grade-resumo" id="grade-resumo" aria-live="polite" hidden>
+          <p class="resumo-texto"></p>
+        </div>
+      </section>
+
+      <!-- DETALHES DA DISPONIBILIDADE -->
+      <section class="cartao" aria-labelledby="detalhes-titulo">
+        <h3 id="detalhes-titulo" class="secao__titulo">Detalhes da Seleção</h3>
+        <div id="detalhes-conteudo" class="detalhes-vazio">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <p>Clique em um horário na grade para ver detalhes</p>
+        </div>
+      </section>
+
+      <!-- PREFERÊNCIAS PESSOAIS -->
+      <section class="cartao" aria-labelledby="preferencias-titulo">
+        <div class="secao-header">
+          <h3 id="preferencias-titulo" class="secao__titulo">Minhas Preferências de Horário</h3>
+          <button type="button" class="btn btn--outline btn--sm" id="btn-editar-preferencias" aria-expanded="false" aria-controls="form-preferencias">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Editar
+          </button>
+        </div>
+
+        <!-- MODO VISUALIZAÇÃO -->
+        <div class="preferencias-visualizacao" id="visualizacao-preferencias" aria-live="polite">
+          <dl class="preferencias-lista">
+            <div class="preferencia-item">
+              <dt class="preferencia-label">Horário preferido</dt>
+              <dd class="preferencia-valor" id="pref-horario">Não definido</dd>
+            </div>
+            <div class="preferencia-item">
+              <dt class="preferencia-label">Dias da semana preferidos</dt>
+              <dd class="preferencia-valor" id="pref-dias">Não definido</dd>
+            </div>
+            <div class="preferencia-item">
+              <dt class="preferencia-label">Observações</dt>
+              <dd class="preferencia-valor" id="pref-obs">Nenhuma</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- MODO EDIÇÃO -->
+        <form class="preferencias-edicao oculto" id="form-preferencias" novalidate aria-label="Editar preferências de horário">
+          <div class="preferencias-edicao__grid">
+            <div class="campo">
+              <label class="campo__label" for="pref-horario-inicio">Horário de início preferido <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="time" id="pref-horario-inicio" required aria-required="true" aria-describedby="erro-pref-horario-inicio" />
+              <span class="campo__erro" id="erro-pref-horario-inicio" role="alert" aria-live="polite"></span>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="pref-horario-fim">Horário de fim preferido <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="time" id="pref-horario-fim" required aria-required="true" aria-describedby="erro-pref-horario-fim" />
+              <span class="campo__erro" id="erro-pref-horario-fim" role="alert" aria-live="polite"></span>
+            </div>
+            <fieldset class="campo campo--checkbox-group">
+              <legend class="campo__label">Dias da semana preferidos <span class="sr-only">(selecione pelo menos um)</span></legend>
+              <div class="checkbox-group" role="group" aria-describedby="erro-pref-dias">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="pref-dias" value="Segunda" /> Segunda
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="pref-dias" value="Terça" /> Terça
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="pref-dias" value="Quarta" /> Quarta
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="pref-dias" value="Quinta" /> Quinta
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="pref-dias" value="Sexta" /> Sexta
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="pref-dias" value="Sábado" /> Sábado
+                </label>
+              </div>
+              <span class="campo__erro" id="erro-pref-dias" role="alert" aria-live="polite"></span>
+            </fieldset>
+            <div class="campo">
+              <label class="campo__label" for="pref-observacoes">Observações</label>
+              <textarea class="campo__input" id="pref-observacoes" rows="3" placeholder="Ex: Não posso pela manhã devido a compromissos médicos..." aria-describedby="erro-pref-obs"></textarea>
+              <span class="campo__erro" id="erro-pref-obs" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="preferencias-edicao__acoes">
+            <button type="button" class="btn btn--outline" id="btn-cancelar-preferencias">Cancelar</button>
+            <button type="submit" class="btn btn--primario" id="btn-salvar-preferencias">
+              <span class="btn__texto">Salvar preferências</span>
+              <span class="btn__spinner oculto" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="feedback oculto" id="msg-preferencias" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Modal de detalhes do horário -->
+  <div class="modal-overlay oculto" id="modal-detalhes" role="dialog" aria-modal="true" aria-labelledby="modal-detalhes-titulo">
+    <div class="modal">
+      <header class="modal__header">
+        <h3 class="modal__titulo" id="modal-detalhes-titulo">Detalhes do Horário</h3>
+        <button class="modal__fechar" aria-label="Fechar" data-modal-close>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </header>
+      <div class="modal__form" id="modal-detalhes-conteudo">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/disponibilidade.js"></script>
+  <script>
+    initTheme();
+    initModals();
+  </script>
+</body>
+</html>

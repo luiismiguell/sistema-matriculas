@@ -1,0 +1,26 @@
+.dashboard-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.acoes__grid--4 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.sidebar__badge--func {
+  background: rgba(249, 115, 22, 0.15);
+  color: var(--cor-primaria);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--raio-borda-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: 0.2rem;
+}

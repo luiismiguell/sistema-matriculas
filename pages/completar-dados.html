@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Completar Dados — Portal Vivência</title>
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <link rel="stylesheet" href="../assets/css/auth.css" />
+  <script src="../assets/js/shared.js"></script>
+</head>
+<body class="auth-body">
+
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="cabecalho" role="banner">
+    <a href="dashboard-aluno.html" class="cabecalho__voltar" aria-label="Voltar ao painel">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </a>
+    <div class="nav__logo" aria-hidden="true" style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    </div>
+    <h1 class="cabecalho__titulo">Portal Vivência</h1>
+  </header>
+
+  <main id="main-content" class="auth-main">
+    <section class="auth-card auth-card--wide" aria-labelledby="completar-titulo">
+      <div class="auth-card__cabecalho">
+        <div class="cartao__icone cartao__icone--laranja" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        </div>
+        <div>
+          <h2 id="completar-titulo" class="auth-card__titulo">Dados Necessários para Matrícula</h2>
+          <p class="auth-card__sub">Para prosseguir com a matrícula, precisamos de algumas informações adicionais</p>
+        </div>
+      </div>
+
+      <form class="auth-form" id="form-completar" novalidate>
+        <!-- Dados Pessoais -->
+        <fieldset class="fieldset-grupo">
+          <legend class="fieldset__legenda">Documentos Pessoais</legend>
+          
+          <div class="auth-form__grid">
+            <div class="campo">
+              <label class="campo__label" for="comp-cpf">CPF <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="text" id="comp-cpf" placeholder="000.000.000-00" required maxlength="14" />
+              <span class="campo__erro" id="erro-comp-cpf" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="comp-rg">RG <span class="sr-only">(opcional)</span></label>
+              <input class="campo__input" type="text" id="comp-rg" placeholder="00.000.000-0" maxlength="12" />
+              <span class="campo__erro" id="erro-comp-rg" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="auth-form__grid">
+            <div class="campo">
+              <label class="campo__label" for="comp-nascimento">Data de Nascimento <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="date" id="comp-nascimento" required />
+              <span class="campo__erro" id="erro-comp-nascimento" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="comp-telefone">Telefone/WhatsApp <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="tel" id="comp-telefone" placeholder="(00) 90000-0000" required maxlength="15" />
+              <span class="campo__erro" id="erro-comp-telefone" role="alert"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Endereço -->
+        <fieldset class="fieldset-grupo" style="margin-top:1.5rem;">
+          <legend class="fieldset__legenda">Endereço Residencial</legend>
+          
+          <div class="campo">
+            <label class="campo__label" for="comp-cep">CEP <span class="sr-only">(obrigatório)</span></label>
+            <input class="campo__input" type="text" id="comp-cep" placeholder="00000-000" required maxlength="9" />
+            <small class="campo__ajuda">Digite o CEP para preencher o endereço automaticamente</small>
+            <span class="campo__erro" id="erro-comp-cep" role="alert"></span>
+          </div>
+
+          <div class="auth-form__grid">
+            <div class="campo" style="grid-column:1/-1;">
+              <label class="campo__label" for="comp-logradouro">Logradouro <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="text" id="comp-logradouro" required />
+              <span class="campo__erro" id="erro-comp-logradouro" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="comp-numero">Número <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="text" id="comp-numero" required />
+              <span class="campo__erro" id="erro-comp-numero" role="alert"></span>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="comp-complemento">Complemento <span class="sr-only">(opcional)</span></label>
+              <input class="campo__input" type="text" id="comp-complemento" placeholder="Apto, Bloco, etc." />
+            </div>
+          </div>
+
+          <div class="auth-form__grid">
+            <div class="campo">
+              <label class="campo__label" for="comp-bairro">Bairro <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="text" id="comp-bairro" required />
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="comp-cidade">Cidade <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="text" id="comp-cidade" required />
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="comp-uf">Estado <span class="sr-only">(obrigatório)</span></label>
+              <select class="campo__select" id="comp-uf" required>
+                <option value="">Selecione</option>
+                <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+                <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+                <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+                <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+                <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
+                <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
+                <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn--primario" id="btn-completar" style="width:100%;margin-top:.5rem">
+          <span class="btn__texto">Salvar e Prosseguir com Matrícula</span>
+          <span class="btn__spinner oculto" aria-hidden="true"></span>
+        </button>
+        <div class="feedback oculto" id="msg-completar" role="status" style="margin-top:1rem;"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span class="ano-atual"></span> Portal Vivência. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script type="module">
+    import { validarCPF, formatarCPF, validarRG, formatarRG, validarDataNascimento, buscarCEP, formatarCEP, validarTelefone, formatarTelefone } from '../assets/js/validacoes.js';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const { data: { user} } = await supabaseClient.auth.getUser();
+      if (!user) { window.location.href = 'login.html'; return; }
+
+      // Elementos do formulário
+      const cpfInput = document.getElementById('comp-cpf');
+      const rgInput = document.getElementById('comp-rg');
+      const nascimentoInput = document.getElementById('comp-nascimento');
+      const cepInput = document.getElementById('comp-cep');
+      const telefoneInput = document.getElementById('comp-telefone');
+      const erroCpf = document.getElementById('erro-comp-cpf');
+      const erroRg = document.getElementById('erro-comp-rg');
+      const erroNasc = document.getElementById('erro-comp-nascimento');
+      const erroCep = document.getElementById('erro-comp-cep');
+
+      // Máscaras em tempo real
+      cpfInput.addEventListener('input', e => e.target.value = formatarCPF(e.target.value));
+      rgInput.addEventListener('input', e => e.target.value = formatarRG(e.target.value));
+      telefoneInput.addEventListener('input', e => e.target.value = formatarTelefone(e.target.value));
+      
+      cepInput.addEventListener('input', e => e.target.value = formatarCEP(e.target.value));
+
+      // Validação em tempo real (on blur - quando usuário sair do campo)
+      cpfInput.addEventListener('blur', () => {
+        const cpfLimpo = cpfInput.value.replace(/\D/g, '');
+        if (cpfLimpo.length === 11) {
+          if (validarCPF(cpfInput.value)) {
+            erroCpf.textContent = '';
+            cpfInput.classList.remove('campo__input--erro');
+          } else {
+            erroCpf.textContent = 'CPF inválido';
+            cpfInput.classList.add('campo__input--erro');
+          }
+        } else {
+          erroCpf.textContent = '';
+          cpfInput.classList.remove('campo__input--erro');
+        }
+      });
+
+      rgInput.addEventListener('blur', () => {
+        const rgLimpo = rgInput.value.replace(/\D/g, '');
+        if (rgLimpo.length >= 7 && rgLimpo.length <= 9) {
+          if (validarRG(rgInput.value)) {
+            erroRg.textContent = '';
+            rgInput.classList.remove('campo__input--erro');
+          } else {
+            erroRg.textContent = 'RG inválido';
+            rgInput.classList.add('campo__input--erro');
+          }
+        } else {
+          erroRg.textContent = '';
+          rgInput.classList.remove('campo__input--erro');
+        }
+      });
+
+      nascimentoInput.addEventListener('blur', () => {
+        const validacao = validarDataNascimento(nascimentoInput.value, 16);
+        if (validacao.valido) {
+          erroNasc.textContent = '';
+          nascimentoInput.classList.remove('campo__input--erro');
+        } else {
+          erroNasc.textContent = validacao.erro || 'Data inválida';
+          nascimentoInput.classList.add('campo__input--erro');
+        }
+      });
+
+      cepInput.addEventListener('blur', async e => {
+        const cepLimpo = cepInput.value.replace(/\D/g, '');
+        if (cepLimpo.length === 8) {
+          const res = await buscarCEP(cepLimpo);
+          if (res.sucesso) {
+            erroCep.textContent = '';
+            cepInput.classList.remove('campo__input--erro');
+            document.getElementById('comp-logradouro').value = res.dados.logradouro;
+            document.getElementById('comp-bairro').value = res.dados.bairro;
+            document.getElementById('comp-cidade').value = res.dados.localidade;
+            document.getElementById('comp-uf').value = res.dados.uf;
+          } else {
+            erroCep.textContent = 'CEP não encontrado';
+            cepInput.classList.add('campo__input--erro');
+          }
+        } else {
+          erroCep.textContent = '';
+          cepInput.classList.remove('campo__input--erro');
+        }
+      });
+
+      // Atualizar campos de endereço ao digitar CEP manualmente (blur sem máscara completa)
+      cepInput.addEventListener('blur', async e => {
+        const cep = e.target.value.replace(/\D/g, '');
+        if (cep.length === 8) {
+          const res = await buscarCEP(cep);
+          if (res.sucesso) {
+            document.getElementById('comp-logradouro').value = res.dados.logradouro;
+            document.getElementById('comp-bairro').value = res.dados.bairro;
+            document.getElementById('comp-cidade').value = res.dados.localidade;
+            document.getElementById('comp-uf').value = res.dados.uf;
+          }
+        }
+      });
+
+      document.getElementById('form-completar').addEventListener('submit', async e => {
+        e.preventDefault();
+        const cpf = document.getElementById('comp-cpf').value;
+        const rg = document.getElementById('comp-rg').value;
+        const nascimento = document.getElementById('comp-nascimento').value;
+        const telefone = document.getElementById('comp-telefone').value;
+        const cep = document.getElementById('comp-cep').value;
+        const logradouro = document.getElementById('comp-logradouro').value;
+        const numero = document.getElementById('comp-numero').value;
+        const complemento = document.getElementById('comp-complemento').value;
+        const bairro = document.getElementById('comp-bairro').value;
+        const cidade = document.getElementById('comp-cidade').value;
+        const uf = document.getElementById('comp-uf').value;
+
+        // Validar CPF antes de submeter
+        const cpfLimpo = cpf.replace(/\D/g, '');
+        if (cpfLimpo.length === 11 && !validarCPF(cpf)) {
+          alert('CPF inválido');
+          return;
+        }
+        // Validar data de nascimento
+        const nacVal = validarDataNascimento(nascimento, 16);
+        if (!nacVal.valido) { alert(nacVal.erro); return; }
+
+        try {
+          // .select() retorna a(s) linha(s) atualizada(s); se vier vazia, o RLS bloqueou o update silenciosamente
+          const { data: atualizados, error } = await supabaseClient.from('profiles').update({
+            cpf: cpf.replace(/\D/g, ''),
+            rg: rg.replace(/\D/g, ''),
+            data_nascimento: nascimento,
+            telefone: telefone.replace(/\D/g, ''),
+            cep: cep.replace(/\D/g, ''),
+            logradouro, numero, complemento, bairro, cidade, uf
+          }).eq('id', user.id).select();
+
+          if (error) throw error;
+
+          if (!atualizados || atualizados.length === 0) {
+            console.error('Update em profiles não afetou nenhuma linha (provável bloqueio de RLS).');
+            alert('Não foi possível salvar os dados. Sua sessão pode ter expirado — faça login novamente. Se o problema persistir, contate o suporte.');
+            return;
+          }
+
+          alert('Dados salvos com sucesso!');
+          window.location.href = 'matricula.html';
+        } catch (err) {
+          alert('Erro ao salvar: ' + err.message);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

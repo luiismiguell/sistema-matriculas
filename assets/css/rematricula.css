@@ -1,0 +1,493 @@
+/* ── Rematrícula Page ── */
+
+/* ── Layout Geral ── */
+.rematricula-grid {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .rematricula-grid {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .cartao {
+    grid-column: span 2;
+  }
+  .rematricula-acoes {
+    grid-column: span 2;
+  }
+}
+
+/* ── Sidebar ── */
+@media (min-width: 768px) {
+  .sidebar {
+    width: 260px;
+    flex: 0 0 260px;
+  }
+  .layout {
+    margin-left: 260px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    left: 0;
+    width: 280px;
+    z-index: 100;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+  }
+  .sidebar--fechado {
+    transform: translateX(-100%);
+  }
+  .layout {
+    margin-left: 0;
+  }
+  .topbar__menu {
+    display: block;
+  }
+  .topbar__titulo {
+    display: none;
+  }
+}
+
+/* ── Header ── */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda);
+  min-height: 64px;
+}
+
+.topbar__menu {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.topbar__titulo {
+  font-size: var(--fonte-18);
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.btn-tema {
+  background: none;
+  border: none;
+  color: var(--cor-texto);
+  font-size: var(--fonte-14);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--border-radius);
+  transition: background 0.2s;
+}
+
+.btn-tema:hover {
+  background: var(--cor-superficial);
+}
+
+/* ── Alert de Prazo ── */
+.alerta-prazo {
+  background: var(--cor-alerta-rematricula);
+  color: var(--cor-texto);
+  padding: 12px 16px;
+  border-radius: var(--border-radius);
+  font-size: var(--fonte-14);
+  margin-bottom: 16px;
+  border-left: 4px solid var(--cor-vermelho);
+}
+
+.alerta-prazo.ativo {
+  animation: fadeIn 0.3s ease;
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Conteúdo ── */
+.conteudo {
+  padding: 24px;
+  min-height: calc(100vh - 160px);
+}
+
+.banner {
+  background: var(--cor-superficial);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.banner__saudacao {
+  font-size: var(--fonte-14);
+  color: var(--cor-texto-secundario);
+  margin-bottom: 4px;
+}
+
+.banner__titulo {
+  font-size: var(--fonte-24);
+  font-weight: 600;
+  color: var(--cor-texto);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.banner__sub {
+  font-size: var(--fonte-14);
+  color: var(--cor-texto-secundario);
+  margin-top: 4px;
+}
+
+/* ── Cartão ── */
+.cartao {
+  background: var(--cor-fundo);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  border: 1px solid var(--cor-borda);
+  backdrop-filter: blur(4px);
+}
+
+.secao__titulo {
+  font-size: var(--fonte-18);
+  font-weight: 600;
+  color: var(--cor-texto);
+  margin: 0 0 20px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--cor-primary);
+}
+
+/* ── Info Grid ── */
+.info-grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.info-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px;
+  align-items: center;
+  font-size: var(--fonte-14);
+}
+
+.info-card__label {
+  color: var(--cor-texto-secundario);
+  font-size: var(--fonte-12);
+}
+
+.info-card__valor {
+  color: var(--cor-texto);
+}
+
+/* ── Divisiória ── */
+.divisoria {
+  width: 100%;
+  height: 1px;
+  background: var(--cor-borda);
+  margin: 16px 0;
+}
+
+.aviso-importante {
+  background: var(--cor-fundo-alerta);
+  border-radius: var(--border-radius);
+  padding: 16px;
+  margin: 16px 0;
+  border-left: 4px solid var(--cor-vermelho);
+  font-size: var(--fonte-14);
+}
+
+.aviso-importante p {
+  margin: 0;
+}
+
+/* ── Ações Secundárias ── */
+.acoes-secundarias {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+  .acoes-secundarias {
+    flex-direction: row;
+  }
+}
+
+.botoes-principais {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.btn--grande {
+  padding: 14px 24px;
+  font-size: var(--fonte-16);
+  min-width: 200px;
+}
+
+/* ── Status Badge ── */
+.status-badge-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  background: var(--cor-fundo-alerta);
+  margin-top: 12px;
+}
+
+.badge {
+  padding: 4px 8px;
+  font-size: var(--fonte-12);
+  font-weight: 500;
+  border-radius: var(--border-radius);
+}
+
+.badge--carregando {
+  color: var(--cor-texto-secundario);
+}
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-overlay.aberto {
+  display: flex;
+}
+
+.modal {
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--border-radius);
+  width: 90%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.aberto .modal {
+  transform: scale(1);
+}
+
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.modal__titulo {
+  font-size: var(--fonte-18);
+  font-weight: 600;
+  color: var(--cor-texto);
+  margin: 0;
+}
+
+.modal__fechar {
+  background: none;
+  border: none;
+  color: var(--cor-texto-secundario);
+  font-size: var(--fonte-20);
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+}
+
+.modal__fechar:hover {
+  color: var(--cor-vermelho);
+}
+
+.modal__body {
+  padding: 24px;
+}
+
+.modal__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* ── Formulário Modal Contato ── */
+.modal__form .campo {
+  margin-bottom: 20px;
+}
+
+.modal__form .campo__label {
+  display: block;
+  font-size: var(--fonte-14);
+  font-weight: 500;
+  color: var(--cor-texto);
+  margin-bottom: 8px;
+}
+
+.modal__form .campo__input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--border-radius);
+  background: var(--cor-superficial);
+  color: var(--cor-texto);
+  font-size: var(--fonte-14);
+  font-family: inherit;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.modal__form .campo__input:focus {
+  outline: none;
+  border-color: var(--cor-primary);
+  box-shadow: 0 0 0 3px var(--cor-superficial);
+}
+
+/* ── Botões ── */
+.btn {
+  padding: 10px 20px;
+  font-size: var(--fonte-14);
+  font-weight: 500;
+  border-radius: var(--border-radius);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cor-primary);
+  outline-offset: 2px;
+}
+
+.btn--primario {
+  background: var(--cor-primary);
+  color: var(--cor-branco);
+}
+
+.btn--vermelho {
+  background: var(--cor-vermelho);
+  color: var(--cor-branco);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+}
+
+.btn--primaio:hover {
+  background: var(--cor-primary-escuro);
+}
+
+.btn--vermelho:hover {
+  background: var(--cor-vermelho-escuro);
+}
+
+.btn--outline:hover {
+  border-color: var(--cor-primary);
+}
+
+/* ── Skip Link ── */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  left: 24px;
+  top: 24px;
+  width: auto;
+  height: auto;
+  background: var(--cor-primary);
+  color: var(--cor-branco);
+  padding: 8px;
+  z-index: 1001;
+}
+
+/* ── Overlay ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 500;
+  display: none;
+}
+
+/* ── Status Badge Info ── */
+.status-badge-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  font-size: var(--fonte-12);
+  background: var(--cor-fundo-alerta);
+}
+
+.status-badge-container .badge {
+  padding: 2px 6px;
+  font-size: var(--fonte-10);
+}
+
+/* ── Responsividade específica ── */
+@media (max-width: 480px) {
+  .rematricula-grid {
+    grid-template-columns: 1fr;
+  }
+  .cartao {
+    grid-column: 1;
+  }
+  .rematricula-acoes {
+    grid-column: 1;
+  }
+  .botoes-principais {
+    flex-direction: column;
+  }
+  .botoes-principais > * {
+    width: 100%;
+  }
+}

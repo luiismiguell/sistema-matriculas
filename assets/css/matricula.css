@@ -28,7 +28,226 @@
 
 .disc-check { width: 16px; height: 16px; cursor: pointer; accent-color: var(--azul-medio); }
 
+/* ── ABAS ── */
+.abas-matricula {
+  display: flex;
+  gap: .25rem;
+  border-bottom: 2px solid var(--borda);
+  margin-bottom: 0;
+}
+.aba-btn {
+  background: none;
+  border: none;
+  padding: .6rem 1rem;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--texto-sec);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.aba-btn:hover {
+  color: var(--azul-medio);
+}
+.aba-btn--ativa {
+  color: var(--azul-medio);
+  border-bottom-color: var(--azul-medio);
+}
+
+/* ── SITUAÇÃO DE MATRÍCULAS ── */
+#situacao-matriculas {
+  margin-top: 1.5rem;
+}
+
+.secao-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ALERTAS */
+.alertas-container {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.alerta-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra);
+  animation: slideIn .3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.alerta-card--pendente {
+  border-left: 4px solid var(--laranja);
+  background: linear-gradient(90deg, var(--cor-kpi-laranja-bg) 0%, var(--cor-superficie) 10%);
+}
+.alerta-card--rematricula {
+  border-left: 4px solid var(--vermelho);
+  background: linear-gradient(90deg, var(--cor-kpi-verm-bg) 0%, var(--cor-superficie) 10%);
+}
+.alerta-card--info {
+  border-left: 4px solid var(--azul-medio);
+  background: linear-gradient(90deg, var(--cor-kpi-azul-bg) 0%, var(--cor-superficie) 10%);
+}
+
+.alerta-card__icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+}
+.alerta-card--pendente .alerta-card__icone { background: var(--cor-kpi-laranja-bg); color: var(--laranja); }
+.alerta-card--rematricula .alerta-card__icone { background: var(--cor-kpi-verm-bg); color: var(--vermelho); }
+.alerta-card--info .alerta-card__icone { background: var(--cor-kpi-azul-bg); color: var(--azul-medio); }
+
+.alerta-card__conteudo {
+  flex: 1;
+  min-width: 0;
+}
+
+.alerta-card__titulo {
+  font-weight: 600;
+  font-size: .88rem;
+  color: var(--texto);
+  margin-bottom: .25rem;
+}
+
+.alerta-card__desc {
+  font-size: .78rem;
+  color: var(--texto-sec);
+  line-height: 1.4;
+  margin-bottom: .5rem;
+}
+
+.alerta-card__meta {
+  font-size: .7rem;
+  color: var(--texto-sec);
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.alerta-card__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  flex-shrink: 0;
+}
+
+.alerta-card__btn {
+  padding: .4rem .85rem;
+  font-size: .75rem;
+  min-width: 140px;
+  text-align: center;
+}
+
+/* STATUS GERAL */
+.status-geral {
+  padding: 1rem 1.25rem;
+  border-radius: var(--raio);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.status-geral--ok {
+  background: var(--cor-kpi-verde-bg);
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+}
+.status-geral--atencao {
+  background: var(--cor-kpi-laranja-bg);
+  border: 1px solid #fcd34d;
+  color: #92400e;
+}
+.status-geral--bloqueio {
+  background: var(--cor-kpi-verm-bg);
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+}
+
+.status-geral__icone {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.status-geral--ok .status-geral__icone { background: #d1fae5; color: var(--verde); }
+.status-geral--atencao .status-geral__icone { background: #fef3c7; color: var(--laranja); }
+.status-geral--bloqueio .status-geral__icone { background: #fee2e2; color: var(--vermelho); }
+
+.status-geral__texto {
+  flex: 1;
+  min-width: 200px;
+}
+.status-geral__titulo {
+  font-weight: 700;
+  font-size: .9rem;
+  margin-bottom: .15rem;
+}
+.status-geral__sub {
+  font-size: .75rem;
+  opacity: .8;
+}
+
+/* TABELA SITUAÇÃO */
+.tabela td .badge { font-size: .68rem; }
+.tabela td .btn--sm { padding: .3rem .6rem; font-size: .7rem; min-height: 32px; }
+
+/* Badge status matrícula */
+.badge--status-confirmada { background: var(--cor-badge-verde-bg); color: var(--verde); }
+.badge--status-pendente { background: var(--cor-badge-laranja-bg); color: var(--laranja); }
+.badge--status-rejeitada { background: var(--cor-badge-verm-bg); color: var(--vermelho); }
+.badge--status-cancelada { background: var(--cor-badge-azul-bg); color: var(--azul-medio); }
+.badge--status-concluida { background: var(--cor-badge-verde-bg); color: var(--verde); }
+.badge--status-trancada { background: var(--cor-badge-roxo-bg); color: var(--roxo); }
+
+/* Empty state for situacao */
+.tabela__vazio--situacao {
+  text-align: center;
+  padding: 3rem 1rem !important;
+  color: var(--texto-sec);
+}
+
+.tabela__vazio--situacao svg {
+  width: 48px;
+  height: 48px;
+  opacity: .3;
+  margin-bottom: 1rem;
+}
+
 @media (max-width: 900px) {
   .matricula-layout { grid-template-columns: 1fr; }
   .carrinho { position: static; }
+  .alerta-card { flex-direction: column; }
+  .alerta-card__acoes { flex-direction: row; }
+  .status-geral { flex-direction: column; align-items: flex-start; }
 }

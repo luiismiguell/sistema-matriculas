@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rematrícula — Portal Vivência</title>
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <link rel="stylesheet" href="../assets/css/rematricula.css" />
+
+  <!-- Script anti-flash do tema (deve rodar antes do paint) -->
+  <script src="../assets/js/shared.js"></script>
+</head>
+
+<body style="display:flex">
+
+  <!-- Skip link para acessibilidade -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navegação do painel do aluno">
+    <div class="sidebar__perfil">
+      <div class="sidebar__avatar" id="sidebar-avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      </div>
+      <div>
+        <span class="sidebar__nome" id="sidebar-nome">Estudante</span>
+        <span class="sidebar__sub" id="sidebar-matricula">2024001234</span>
+        <span class="sidebar__badge">Aluno</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="dashboard-aluno.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>
+        Início
+      </a>
+      <a href="disciplinas.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+        Minhas Disciplinas
+      </a>
+      <a href="matricula.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+        </svg>
+        Matrícula
+      </a>
+      <a href="horario.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        Meu Horário
+      </a>
+      <a href="visualizacao-cursos.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        Visualizar Cursos
+      </a>
+      <a href="perfil.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        Meu Perfil
+      </a>
+      <span class="sidebar__sep">Ferramentas</span>
+    </nav>
+    <div class="sidebar__rodape">
+      <a href="../index.html" class="sidebar__link sidebar__link--sair">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <div class="layout">
+    <header class="topbar">
+      <button class="topbar__menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <span class="topbar__titulo">Rematrícula</span>
+      <button class="btn-tema" aria-label="Ativar tema escuro" aria-pressed="false" type="button">
+        <span class="btn-tema__icone" aria-hidden="true">🌙</span>
+        <span class="btn-tema__texto">Tema escuro</span>
+      </button>
+    </header>
+
+    <main id="main-content" class="conteudo">
+
+      <section class="banner">
+        <div>
+          <p class="banner__saudacao" id="banner-saudacao">Período de Rematrícula</p>
+          <h2 class="banner__titulo" id="banner-disciplina">Carregando…</h2>
+          <span class="banner__sub">Revise seus dados e confirme ou cancele sua rematrícula para o próximo período</span>
+        </div>
+        <div class="banner__ilustracao" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none"
+            stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ALERTA DE PRAZO -->
+      <div id="alerta-prazo" class="alerta-prazo oculto" role="alert" aria-live="polite"></div>
+
+      <div class="rematricula-grid">
+
+        <!-- COLUNA ESQUERDA: INFORMAÇÕES -->
+        <section class="cartao" aria-labelledby="info-titulo">
+          <h3 id="info-titulo" class="secao__titulo">Dados da Rematrícula</h3>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="info-card__label">Disciplina</div>
+              <div class="info-card__valor" id="info-disciplina">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Código</div>
+              <div class="info-card__valor" id="info-codigo">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Período Atual</div>
+              <div class="info-card__valor" id="info-periodo-atual">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Próximo Período</div>
+              <div class="info-card__valor" id="info-proximo-periodo">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Curso</div>
+              <div class="info-card__valor" id="info-curso">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Professor</div>
+              <div class="info-card__valor" id="info-professor">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Horário</div>
+              <div class="info-card__valor" id="info-horario">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Créditos</div>
+              <div class="info-card__valor" id="info-creditos">—</div>
+            </div>
+          </div>
+
+          <div class="divisoria"></div>
+
+          <h4 class="sub-secao__titulo">Seus Dados Cadastrais</h4>
+          <div class="info-grid" id="dados-aluno-grid">
+            <div class="info-card">
+              <div class="info-card__label">Nome</div>
+              <div class="info-card__valor" id="dado-nome">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Matrícula</div>
+              <div class="info-card__valor" id="dado-matricula">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">CPF</div>
+              <div class="info-card__valor" id="dado-cpf">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">E-mail</div>
+              <div class="info-card__valor" id="dado-email">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Data Nascimento</div>
+              <div class="info-card__valor" id="dado-nascimento">—</div>
+            </div>
+            <div class="info-card">
+              <div class="info-card__label">Telefone</div>
+              <div class="info-card__valor" id="dado-telefone">—</div>
+            </div>
+          </div>
+
+          <div class="divisoria"></div>
+
+          <div class="aviso-importante">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <div>
+              <strong>Importante:</strong> Ao confirmar a rematrícula, sua vaga será reservada automaticamente para o próximo período.
+              Caso cancele, a vaga será liberada para outros alunos e você precisará fazer nova matrícula quando as vagas abrirem.
+            </div>
+          </div>
+        </section>
+
+        <!-- COLUNA DIREITA: AÇÕES -->
+        <aside class="cartao rematricula-acoes" aria-labelledby="acoes-titulo">
+          <h3 id="acoes-titulo" class="secao__titulo">Ação Necessária</h3>
+
+          <div class="acao-principal">
+            <p class="acao-principal__texto">Deseja realizar a rematrícula para o próximo período?</p>
+
+            <div class="botoes-principais">
+              <button type="button" class="btn btn--primario btn--grande" id="btn-confirmar-rematricula" aria-describedby="confirm-desc">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Confirmar Rematrícula</span>
+              </button>
+              <button type="button" class="btn btn--vermelho btn--grande" id="btn-cancelar-matricula" aria-describedby="cancel-desc">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span>Cancelar Matrícula</span>
+              </button>
+            </div>
+
+            <p id="confirm-desc" class="acao-principal__desc">Sua vaga será garantida para o próximo período letivo.</p>
+            <p id="cancel-desc" class="acao-principal__desc">A vaga será liberada. Você poderá se matricular novamente quando houver vagas.</p>
+          </div>
+
+          <div class="divisoria"></div>
+
+          <div class="acoes-secundarias">
+            <button type="button" class="btn btn--outline" id="btn-contatar-coordenacao">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>Contatar Coordenação</span>
+            </button>
+            <a href="matricula.html" class="btn btn--outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              <span>Voltar à Matrícula</span>
+            </a>
+          </div>
+
+          <div class="divisoria"></div>
+
+          <div class="status-atual">
+            <h4>Status Atual</h4>
+            <div class="status-badge-container" id="status-badge-container">
+              <span class="badge badge--carregando">Carregando…</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MODAL CONTATAR COORDENAÇÃO -->
+  <div class="modal-overlay oculto" id="modal-contato-coordenacao" role="dialog" aria-modal="true" aria-labelledby="modal-contato-titulo">
+    <div class="modal modal--larga">
+      <div class="modal__header">
+        <h3 class="modal__titulo" id="modal-contato-titulo">Contatar Coordenação do Curso</h3>
+        <button class="modal__fechar" onclick="fecharModalContato()" aria-label="Fechar">&times;</button>
+      </div>
+      <form class="modal__form" id="form-contato-coordenacao">
+        <input type="hidden" id="contato-disciplina-id" name="disciplina_id">
+        <input type="hidden" id="contato-curso-id" name="curso_id">
+        <input type="hidden" id="contato-periodo-atual" name="periodo_atual">
+        <input type="hidden" id="contato-proximo-periodo" name="proximo_periodo">
+
+        <div class="campo">
+          <label class="campo__label" for="contato-assunto">Assunto <span class="obrigatorio">*</span></label>
+          <input type="text" class="campo__input" id="contato-assunto" name="assunto" required
+            value="Dúvida sobre rematrícula - [DISCIPLINA] - Período [PERIODO]">
+        </div>
+
+        <div class="campo">
+          <label class="campo__label" for="contato-mensagem">Mensagem <span class="obrigatorio">*</span></label>
+          <textarea class="campo__input" id="contato-mensagem" name="mensagem" rows="8" required
+            placeholder="Prezados,&#10;&#10;Gostaria de entrar em contato referente à minha rematrícula na disciplina [DISCIPLINA] (código: [CODIGO]) do curso [CURSO].&#10;&#10;Período atual: [PERIODO_ATUAL]&#10;Próximo período: [PROXIMO_PERIODO]&#10;&#10;Minha matrícula: [MATRICULA]&#10;Nome: [NOME]&#10;CPF: [CPF]&#10;&#10;[DIGITE SUA MENSAGEM AQUI]&#10;&#10;Atenciosamente,&#10;[NOME]"></textarea>
+        </div>
+
+        <div class="modal__acoes">
+          <button type="button" class="btn btn--outline" onclick="fecharModalContato()">Cancelar</button>
+          <button type="submit" class="btn btn--primario">
+            <span class="btn__texto">Enviar para Coordenação</span>
+            <span class="btn__spinner oculto" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAÇÃO REMATRÍCULA -->
+  <div class="modal-overlay oculto" id="modal-confirmar-rematricula" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-titulo">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__titulo" id="modal-confirm-titulo">Confirmar Rematrícula</h3>
+        <button class="modal__fechar" onclick="fecharModalConfirmar()" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p>Tem certeza que deseja confirmar a rematrícula para <strong id="confirm-disciplina-nome"></strong> no próximo período?</p>
+        <p class="modal__aviso">Esta ação reservará sua vaga automaticamente. Você receberá a confirmação por e-mail.</p>
+      </div>
+      <div class="modal__acoes">
+        <button type="button" class="btn btn--outline" onclick="fecharModalConfirmar()">Cancelar</button>
+        <button type="button" class="btn btn--primario" id="btn-executar-rematricula">
+          <span class="btn__texto">Sim, Confirmar</span>
+          <span class="btn__spinner oculto" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CANCELAR MATRÍCULA -->
+  <div class="modal-overlay oculto" id="modal-cancelar-matricula" role="dialog" aria-modal="true" aria-labelledby="modal-cancel-titulo">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__titulo" id="modal-cancel-titulo">Cancelar Matrícula</h3>
+        <button class="modal__fechar" onclick="fecharModalCancelar()" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p>Tem certeza que deseja <strong>cancelar sua matrícula</strong> em <strong id="cancel-disciplina-nome"></strong>?</p>
+        <p class="modal__aviso modal__aviso--perigo">Esta ação é irreversível. A vaga será liberada imediatamente para outros alunos.</p>
+        <div class="campo">
+          <label class="campo__label" for="cancel-motivo">Motivo do cancelamento <span class="obrigatorio">*</span></label>
+          <select class="campo__select" id="cancel-motivo" name="motivo" required>
+            <option value="">Selecione o motivo</option>
+            <option value="nao_pretendo_cursar">Não pretendo cursar esta disciplina</option>
+            <option value="conflito_horario">Conflito de horário</option>
+            <option value="mudanca_curso">Mudança de curso/grade</option>
+            <option value="motivos_pessoais">Motivos pessoais</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+        <div class="campo" id="cancel-outro-container" style="display:none">
+          <label class="campo__label" for="cancel-outro">Especifique</label>
+          <textarea class="campo__input" id="cancel-outro" name="outro" rows="3" placeholder="Descreva o motivo..."></textarea>
+        </div>
+      </div>
+      <div class="modal__acoes">
+        <button type="button" class="btn btn--outline" onclick="fecharModalCancelar()">Voltar</button>
+        <button type="button" class="btn btn--vermelho" id="btn-executar-cancelamento">
+          <span class="btn__texto">Sim, Cancelar</span>
+          <span class="btn__spinner oculto" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/rematricula.js"></script>
+  <script>
+    initTheme();
+    initSidebar();
+  </script>
+</body>
+
+</html>

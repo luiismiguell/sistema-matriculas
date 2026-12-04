@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plano de Estudos — Portal Vivência</title>
+  <title>Minhas Disciplinas — Portal Vivência</title>
   <link rel="stylesheet" href="../assets/css/shared.css" />
   <link rel="stylesheet" href="../assets/css/plano-estudos.css" />
 
@@ -17,11 +17,11 @@
 
   <aside class="sidebar" id="sidebar" aria-label="Navegação do painel do aluno">
     <div class="sidebar__perfil">
-      <div class="sidebar__avatar">
+      <div class="sidebar__avatar" id="sidebar-avatar">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       </div>
       <div>
-        <span class="sidebar__nome">Estudante</span>
+        <span id="sidebar-nome" class="sidebar__nome">Estudante</span>
         <span class="sidebar__sub">2024001234</span>
         <span class="sidebar__badge">Aluno</span>
       </div>
@@ -31,9 +31,9 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
         Início
       </a>
-      <a href="plano-estudos.html" class="sidebar__link sidebar__link--ativo" aria-current="page">
+      <a href="disciplinas.html" class="sidebar__link sidebar__link--ativo" aria-current="page">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Plano de Estudos
+        Minhas Disciplinas
       </a>
       <a href="matricula.html" class="sidebar__link">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -42,6 +42,14 @@
       <a href="horario.html" class="sidebar__link">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         Meu Horário
+      </a>
+      <a href="visualizacao-cursos.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Visualizar Cursos
+      </a>
+      <a href="perfil.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Perfil
       </a>
     </nav>
     <div class="sidebar__rodape">
@@ -57,7 +65,7 @@
       <button class="topbar__menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
-      <span class="topbar__titulo">Plano de Estudos</span>
+      <span class="topbar__titulo">Minhas Disciplinas</span>
       <button class="btn-tema" aria-label="Ativar tema escuro" aria-pressed="false" type="button">
         <span class="btn-tema__icone" aria-hidden="true">🌙</span>
         <span class="btn-tema__texto">Tema escuro</span>
@@ -68,27 +76,57 @@
 
       <section class="banner">
         <div>
-          <p class="banner__saudacao">Ciência da Computação</p>
-          <h2 class="banner__titulo">Plano de Estudos</h2>
-          <span class="banner__sub">Histórico acadêmico e progresso do curso</span>
+          <p class="banner__saudacao" id="banner-curso">Carregando…</p>
+          <h2 class="banner__titulo">Minhas Disciplinas</h2>
+          <span class="banner__sub">Acompanhe seu progresso e observações dos professores</span>
         </div>
         <div class="banner__ilustracao" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </div>
       </section>
 
-      <!-- KPIs - Grid 2x2 para desktop -->
-      <section class="kpis">
+      <!-- Avisos -->
+      <section class="avisos" id="avisos-container">
+        <div id="lista-avisos"></div>
+      </section>
+
+      <!-- RESUMO DO CURSO -->
+      <section class="resumo-curso" id="resumo-curso" style="display:none">
+        <div class="resumo-curso__card">
+          <div class="resumo-curso__icone">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <div class="resumo-curso__info">
+            <h3 class="resumo-curso__curso" id="resumo-curso-nome">Carregando…</h3>
+            <p class="resumo-curso__meta" id="resumo-curso-meta"></p>
+          </div>
+          <div class="resumo-curso__progresso">
+            <div class="resumo-curso__barra-wrapper">
+              <div class="resumo-curso__barra" id="resumo-curso-barra" style="width:0%"></div>
+            </div>
+            <span class="resumo-curso__pct" id="resumo-curso-pct">0%</span>
+          </div>
+        </div>
+        <!-- Legenda de status - baseada em conclusão de aulas -->
+        <div class="legenda-status" aria-label="Legenda das situações das disciplinas">
+          <span class="legenda-item"><span class="badge badge--verde legenda-cor"></span> Concluído</span>
+          <span class="legenda-item"><span class="badge badge--laranja legenda-cor"></span> Em andamento</span>
+          <span class="legenda-item"><span class="badge badge--azul legenda-cor"></span> Não iniciado</span>
+        </div>
+      </section>
+
+      <!-- KPIs -->
+      <section class="kpis" id="kpis-container" style="display:none">
         <div class="kpi">
           <div class="kpi__icone kpi__icone--verde">
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <div class="kpi__dados">
-            <span class="kpi__valor">18</span>
-            <span class="kpi__label">Cursos aprovados</span>
+            <span class="kpi__valor" id="kpi-concluidas">0</span>
+            <span class="kpi__label">Concluídas</span>
           </div>
           <div class="kpi__barra-wrapper">
-            <div class="kpi__barra" style="width:45%"></div>
+            <div class="kpi__barra" id="kpi-concluidas-barra" style="width:0%"></div>
           </div>
         </div>
         <div class="kpi">
@@ -96,8 +134,17 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <div class="kpi__dados">
-            <span class="kpi__valor">5</span>
-            <span class="kpi__label">Em Andamento</span>
+            <span class="kpi__valor" id="kpi-andamento">0</span>
+            <span class="kpi__label">Em andamento</span>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__icone kpi__icone--azul">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="kpi-nao-iniciadas">0</span>
+            <span class="kpi__label">Não iniciadas</span>
           </div>
         </div>
         <div class="kpi">
@@ -105,16 +152,16 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </div>
           <div class="kpi__dados">
-            <span class="kpi__valor">23</span>
-            <span class="kpi__label">Total de Cursos</span>
+            <span class="kpi__valor" id="kpi-total">0</span>
+            <span class="kpi__label">Total</span>
           </div>
         </div>
-
       </section>
 
-      <!-- HISTÓRICO POR PERÍODO - Grid de 2 colunas em desktop -->
+      <!-- HISTÓRICO POR PERÍODO -->
       <section>
-        <h3 class="secao__titulo">Histórico por Período</h3>
+        <h3 class="secao__titulo">Disciplinas por Período</h3>
+        <p class="secao__subtitulo">Clique em um período para ver as disciplinas e observações</p>
         <div class="periodos-grid" id="periodos-lista"></div>
       </section>
 
@@ -122,7 +169,10 @@
   </div>
 
   <div class="overlay" id="overlay"></div>
-  <script src="../assets/js/plano-estudos.js"></script>
+  <!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/disciplinas.js"></script>
   <script>
     initTheme();
     initSidebar();

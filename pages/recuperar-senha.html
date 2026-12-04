@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recuperar Senha — Portal Vivência</title>
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <link rel="stylesheet" href="../assets/css/auth.css" />
+  <script src="../assets/js/shared.js"></script>
+</head>
+<body class="auth-body">
+
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="cabecalho" role="banner">
+    <a href="login.html" class="cabecalho__voltar" aria-label="Voltar ao login">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </a>
+    <div class="nav__logo" aria-hidden="true" style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    </div>
+    <h1 class="cabecalho__titulo">Portal Vivência</h1>
+    <button class="btn-tema" aria-label="Ativar tema escuro" aria-pressed="false" type="button">
+      <span class="btn-tema__icone" aria-hidden="true">🌙</span>
+      <span class="btn-tema__texto">Tema escuro</span>
+    </button>
+  </header>
+
+  <main id="main-content" class="auth-main">
+    <section class="auth-card" aria-labelledby="recuperar-titulo">
+      <div class="auth-card__cabecalho">
+        <div class="cartao__icone cartao__icone--laranja" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <h2 id="recuperar-titulo" class="auth-card__titulo">Recuperar Senha</h2>
+          <p class="auth-card__sub">Informe seu e-mail para receber link de redefinição</p>
+        </div>
+      </div>
+
+      <form class="auth-form" id="form-recuperar" novalidate>
+        <div class="campo">
+          <label class="campo__label" for="recuperar-email">E-mail Cadastrado <span class="sr-only">(obrigatório)</span></label>
+          <input class="campo__input" type="email" id="recuperar-email" placeholder="seu.email@universidade.edu.br" autocomplete="email" required aria-required="true" aria-describedby="erro-recuperar-email" />
+          <span class="campo__erro" id="erro-recuperar-email" role="alert" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn btn--primario" id="btn-recuperar" style="width:100%;margin-top:.25rem">
+          <span class="btn__texto">Enviar Link de Redefinição</span>
+          <span class="btn__spinner oculto" aria-hidden="true"></span>
+        </button>
+        <div class="feedback oculto" id="msg-recuperar" role="status" aria-live="polite"></div>
+      </form>
+
+      <p class="auth-card__rodape">
+        Lembrou a senha? <a href="login.html" class="link-discreto">Voltar ao login</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span class="ano-atual"></span> Portal Vivência. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script type="module" src="../assets/js/auth.js"></script>
+  <script>
+    initTheme();
+  </script>
+</body>
+</html>
