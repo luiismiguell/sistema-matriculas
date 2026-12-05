@@ -28,7 +28,7 @@ export default defineConfig({
         dashboard_aluno: resolve('.', 'pages', 'dashboard-aluno.html'),
         dashboard_admin: resolve('.', 'pages', 'dashboard-admin.html'),
         matricula: resolve('.', 'pages', 'matricula.html'),
-        plano_estudos: resolve('.', 'pages', 'plano-estudos.html'),
+        // plano_estudos: resolve('.', 'pages', 'plano-estudos.html'),
         horario: resolve('.', 'pages', 'horario.html'),
         perfil: resolve('.', 'pages', 'perfil.html'),
         gestao_cursos: resolve('.', 'pages', 'gestao-cursos.html'),
