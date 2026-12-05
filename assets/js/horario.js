@@ -9,7 +9,16 @@ let userDiasVisiveis = ['seg', 'ter', 'qua', 'qui', 'sex'];
 initSidebar();
 
 function popularSidebar(profile) {
-  const tipo = profile.role === 'admin' ? 'admin' : profile.role === 'superusuario' ? 'superusuario' : 'aluno';
+  // Validar papel - role deve estar presente e ser um valor válido
+  const papelValido = ['aluno', 'funcionario', 'admin', 'superusuario'];
+  const papelPerfil = profile.role;
+
+  if (!papelPerfil || !papelValido.includes(papelPerfil)) {
+    // Role ausente ou inválido - usar aluno como fallback para exibição, mas logar warning
+    console.warn(`Perfil sem role válido em popularSidebar, role: ${papelPerfil}`);
+  }
+
+  const tipo = papelPerfil === 'admin' ? 'admin' : papelPerfil === 'superusuario' ? 'superusuario' : papelPerfil === 'funcionario' ? 'funcionario' : 'aluno';
 
   const sidebarNome = document.getElementById('sidebar-nome');
   if (sidebarNome) sidebarNome.textContent = profile.nome?.split(' ')[0] || 'Usuário';
@@ -24,10 +33,13 @@ function popularSidebar(profile) {
       sidebarBadge.className = 'sidebar__badge sidebar__badge--admin';
     } else if (tipo === 'superusuario') {
       sidebarBadge.textContent = 'Super';
-      sidebarBadge.className = 'sidebar__badge';
+      sidebarBadge.className = 'sidebar__badge sidebar__badge--super';
+    } else if (tipo === 'funcionario') {
+      sidebarBadge.textContent = 'Func.';
+      sidebarBadge.className = 'sidebar__badge sidebar__badge--funcionario';
     } else {
       sidebarBadge.textContent = 'Aluno';
-      sidebarBadge.className = 'sidebar__badge';
+      sidebarBadge.className = 'sidebar__badge sidebar__badge--aluno';
     }
   }
 
@@ -44,22 +56,34 @@ function popularSidebar(profile) {
     { href: 'perfil.html', label: 'Meu Perfil' }
   ];
 
+  const linksFuncionario = [
+    { href: 'dashboard-funcionario.html', label: 'Início' },
+    { href: 'gestao-cursos.html', label: 'Gestão de Cursos' },
+    { href: 'gestao-disciplinas.html', label: 'Gestão de Disciplinas' },
+    { href: 'reporte-matricula.html', label: 'Relatórios BI' },
+    { href: 'superusuario-observacoes.html', label: 'Observações' },
+    { href: 'perfil.html', label: 'Meu Perfil' }
+  ];
+
   const linksAdmin = [
     { href: 'dashboard-admin.html', label: 'Painel' },
     { href: 'gestao-cursos.html', label: 'Cursos e Carreiras' },
     { href: 'gestao-disciplinas.html', label: 'Disciplinas' },
     { href: 'reporte-matricula.html', label: 'Relatórios' },
+    { href: 'superusuario-observacoes.html', label: 'Observações' },
     { href: 'perfil.html', label: 'Meu Perfil' }
   ];
 
   const linksSuper = [
     { href: 'dashboard-superusuario.html', label: 'Painel Global' },
     { href: 'gestao-cursos.html', label: 'Cursos e Vagas' },
+    { href: 'gestao-disciplinas.html', label: 'Gestão de Disciplinas' },
     { href: 'reporte-matricula.html', label: 'BI e Relatórios' },
+    { href: 'superusuario-observacoes.html', label: 'Observações' },
     { href: 'perfil.html', label: 'Meu Perfil' }
   ];
 
-  const links = tipo === 'admin' ? linksAdmin : tipo === 'superusuario' ? linksSuper : linksAluno;
+  const links = tipo === 'funcionario' ? linksFuncionario : tipo === 'admin' ? linksAdmin : tipo === 'superusuario' ? linksSuper : linksAluno;
   const currentPage = window.location.pathname.split('/').pop() || 'horario.html';
 
   nav.innerHTML = links.map(link => `

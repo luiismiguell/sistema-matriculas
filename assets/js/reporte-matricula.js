@@ -322,15 +322,14 @@ async function initReporteMatricula() {
     if (sidebarEmail) sidebarEmail.textContent = profile.email || user.email;
     if (sidebarBadge) {
       if (profile.role === 'superusuario') {
-        sidebarBadge.textContent = 'Superusuário';
-        sidebarBadge.style.background = 'rgba(220,38,38,.15)';
-        sidebarBadge.style.color = '#dc2626';
+        sidebarBadge.textContent = 'Super';
+        sidebarBadge.className = 'sidebar__badge sidebar__badge--super';
       } else if (profile.role === 'admin') {
         sidebarBadge.textContent = 'Admin';
         sidebarBadge.className = 'sidebar__badge sidebar__badge--admin';
       } else {
-        sidebarBadge.textContent = 'Funcionário';
-        sidebarBadge.className = 'sidebar__badge sidebar__badge--func';
+        sidebarBadge.textContent = 'Func.';
+        sidebarBadge.className = 'sidebar__badge sidebar__badge--funcionario';
       }
     }
 

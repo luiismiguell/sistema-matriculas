@@ -37,9 +37,8 @@ async function initDashboardSuperusuario() {
   atualizarSidebarAvatar(profile);
   if (sidebarEmail) sidebarEmail.textContent = profile.email || user.email;
   if (sidebarBadge) {
-    sidebarBadge.textContent = 'Superusuário';
-    sidebarBadge.style.background = 'rgba(220,38,38,.15)';
-    sidebarBadge.style.color = '#dc2626';
+    sidebarBadge.textContent = 'Super';
+    sidebarBadge.className = 'sidebar__badge sidebar__badge--super';
   }
 
   if (nav) {

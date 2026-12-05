@@ -32,7 +32,20 @@ async function carregarPerfil() {
       return;
     }
 
-    const tipo = profile.role === 'admin' ? 'admin' : profile.role === 'superusuario' ? 'superusuario' : 'aluno';
+    // Validar papel - role deve estar presente e ser um valor válido
+    const papelValido = ['aluno', 'funcionario', 'admin', 'superusuario'];
+    const papelPerfil = profile.role;
+
+    if (!papelPerfil || !papelValido.includes(papelPerfil)) {
+      // Role ausente ou inválido - redirecionar para completar dados
+      console.warn(`Perfil sem role válido para usuário ${user.id}, role atual: ${papelPerfil}`);
+      window.location.href = 'completar-dados.html';
+      return;
+    }
+
+    // Determinar tipo de usuário com base na hierarquia de funções
+    // Importante: funcionário é tipo separado de aluno para controle de acesso
+    const tipo = papelPerfil === 'admin' ? 'admin' : papelPerfil === 'superusuario' ? 'superusuario' : papelPerfil === 'funcionario' ? 'funcionario' : 'aluno';
 
     // Renderizar dados do perfil (apenas se elementos existirem)
     const perfilNome = document.getElementById('perfil-nome');
@@ -49,6 +62,9 @@ async function carregarPerfil() {
       } else if (tipo === 'superusuario') {
         badge.textContent = 'Superusuário';
         badge.className = 'badge badge--vermelho';
+      } else if (tipo === 'funcionario') {
+        badge.textContent = 'Funcionário';
+        badge.className = 'badge badge--laranja';
       } else {
         badge.textContent = 'Aluno';
         badge.className = 'badge badge--azul';
@@ -84,10 +100,13 @@ async function carregarPerfil() {
         sidebarBadge.className = 'sidebar__badge sidebar__badge--admin';
       } else if (tipo === 'superusuario') {
         sidebarBadge.textContent = 'Super';
-        sidebarBadge.className = 'sidebar__badge';
+        sidebarBadge.className = 'sidebar__badge sidebar__badge--super';
+      } else if (tipo === 'funcionario') {
+        sidebarBadge.textContent = 'Func.';
+        sidebarBadge.className = 'sidebar__badge sidebar__badge--funcionario';
       } else {
         sidebarBadge.textContent = 'Aluno';
-        sidebarBadge.className = 'sidebar__badge';
+        sidebarBadge.className = 'sidebar__badge sidebar__badge--aluno';
       }
     }
 
@@ -177,6 +196,9 @@ async function carregarPerfil() {
     const isPerfilPage = window.location.pathname.includes('perfil.html');
     if (isPerfilPage) {
       renderizarNavegacao(tipo);
+      // Carregar avisos e pendências
+      carregarAvisos();
+      carregarPendencias();
     }
     initSidebar();
   } catch (err) {
@@ -317,6 +339,15 @@ function renderizarNavegacao(tipo) {
     { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
   ];
 
+  const linksFuncionario = [
+    { href: 'dashboard-funcionario.html', label: 'Início' },
+    { href: 'gestao-cursos.html', label: 'Gestão de Cursos' },
+    { href: 'gestao-disciplinas.html', label: 'Gestão de Disciplinas' },
+    { href: 'reporte-matricula.html', label: 'Relatórios BI' },
+    { href: 'superusuario-observacoes.html', label: 'Observações' },
+    { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
+  ];
+
   const linksAdmin = [
     { href: 'dashboard-admin.html', label: 'Painel' },
     { href: 'gestao-cursos.html', label: 'Cursos e Carreiras' },
@@ -328,14 +359,15 @@ function renderizarNavegacao(tipo) {
   const linksSuper = [
     { href: 'dashboard-superusuario.html', label: 'Painel Global' },
     { href: 'gestao-cursos.html', label: 'Cursos e Vagas' },
+    { href: 'gestao-disciplinas.html', label: 'Gestão de Disciplinas' },
     { href: 'reporte-matricula.html', label: 'BI e Relatórios' },
+    { href: 'superusuario-observacoes.html', label: 'Observações' },
     { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
   ];
 
-  const links = tipo === 'admin' ? linksAdmin : tipo === 'superusuario' ? linksSuper : linksAluno;
+  const links = tipo === 'funcionario' ? linksFuncionario : tipo === 'admin' ? linksAdmin : tipo === 'superusuario' ? linksSuper : linksAluno;
   nav.innerHTML = links.map(link => `
     <a href="${link.href}" class="sidebar__link ${link.ativo ? 'sidebar__link--ativo' : ''}" ${link.ativo ? 'aria-current="page"' : ''}>
-      ${link.ativo ? '<span class="sidebar__badge sidebar__badge--admin">Você está aqui</span>' : ''}
       ${link.label}
     </a>
   `).join('');
@@ -368,6 +400,252 @@ async function carregarAvisos() {
   } else {
     avisosContainer.innerHTML = avisosFallback;
   }
+}
+
+/**
+ * Determina o próximo período letivo baseado no período atual
+ * Implementação reutilizada do dashboard-aluno.js e matricula.js
+ */
+function proximoPeriodo(periodo) {
+  if (!periodo || !periodo.match(/^\d{4}\.[12]$/)) return null;
+  const [ano, sem] = periodo.split('.').map(Number);
+  if (sem === 1) return `${ano}.2`;
+  return `${ano + 1}.1`;
+}
+
+/**
+ * Obtém o período atual no formato ANO.SEMESTRE
+ */
+function getPeriodoAtual() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const sem = now.getMonth() < 6 ? 1 : 2;
+  return `${year}.${sem}`;
+}
+
+/**
+ * Carregar pendências do usuário
+ * Para alunos: matrículas pendentes, documentos médicos, rematricula
+ */
+async function carregarPendencias() {
+  const pendenciasContainer = document.getElementById('pendencias-lista');
+  const pendenciasVazio = document.getElementById('pendencias-vazio');
+
+  // Garantir que o container existe, mas não depender da sidebar
+  if (!pendenciasContainer || !pendenciasVazio) return;
+
+  // Inicializar com carregando - será atualizado quando todas as consultas completarem
+  let pendencias = [];
+  let consultasComSucesso = 0;
+  let consultasComErro = 0;
+  const erros = [];
+
+  try {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (!user) {
+      pendenciasContainer.innerHTML = '';
+      pendenciasVazio?.classList.remove('oculto');
+      pendenciasContainer?.classList.add('oculto');
+      return;
+    }
+
+    const { data: profile } = await supabaseClient.from('profiles').select('role').eq('id', user.id).single();
+    const role = profile?.role || 'aluno';
+
+    // Para alunos, verificar pendências reais
+    if (role === 'aluno') {
+      // 1. Matrículas pendentes
+      try {
+        const { data: matriculasPendentes, error: matError } = await supabaseClient
+          .from('matriculas')
+          .select('id, status, disciplina_id, disciplinas(nome, codigo)')
+          .eq('aluno_id', user.id)
+          .eq('status', 'pendente');
+
+        if (matError && matError.code !== 'PGRST116') {
+          console.error('Erro ao carregar matrículas pendentes:', matError);
+          consultasComErro++;
+          erros.push('matrículas');
+        } else {
+          consultasComSucesso++;
+          if (matriculasPendentes && matriculasPendentes.length > 0) {
+            matriculasPendentes.forEach(m => {
+              pendencias.push({
+                tipo: 'matricula',
+                titulo: 'Matrícula pendente',
+                texto: `${m.disciplinas?.nome || 'Disciplina'} (${m.disciplinas?.codigo || '—'}) aguardando aprovação`,
+                urgente: true
+              });
+            });
+          }
+        }
+      } catch (e) {
+        console.error('Erro na consulta de matrículas:', e);
+        consultasComErro++;
+        erros.push('matrículas');
+      }
+
+      // 2. Documentos médicos pendentes
+      try {
+        const { data: documentos, error: docError } = await supabaseClient
+          .from('documentos_medicos')
+          .select('id, tipo_documento, status')
+          .eq('aluno_id', user.id)
+          .eq('status', 'analise');
+
+        if (docError && docError.code !== 'PGRST116') {
+          console.error('Erro ao carregar documentos médicos:', docError);
+          consultasComErro++;
+          erros.push('documentos');
+        } else {
+          consultasComSucesso++;
+          if (documentos && documentos.length > 0) {
+            documentos.forEach(d => {
+              pendencias.push({
+                tipo: 'documento',
+                titulo: 'Documento médico pendente',
+                texto: `${d.tipo_documento || 'Atestado Médico'} aguardando análise`,
+                urgente: true
+              });
+            });
+          }
+        }
+      } catch (e) {
+        console.error('Erro na consulta de documentos:', e);
+        consultasComErro++;
+        erros.push('documentos');
+      }
+
+      // 3. Rematricular necessária - usando a mesma lógica do dashboard-aluno.js
+      // Passo 1: Carregar todas as matrículas confirmadas do aluno para análise
+      let matriculasConfirmadas = [];
+      let matriculasInfoError = null;
+      try {
+        const { data: mats, error: matsError } = await supabaseClient
+          .from('matriculas')
+          .select('id, periodo_letivo, disciplina_id, status')
+          .eq('aluno_id', user.id)
+          .eq('status', 'confirmada')
+          .order('periodo_letivo', { ascending: false });
+
+        if (matsError && matsError.code !== 'PGRST116') {
+          console.error('Erro ao carregar matrículas para rematricula:', matsError);
+          matriculasInfoError = matsError;
+        } else {
+          matriculasConfirmadas = mats || [];
+        }
+      } catch (e) {
+        console.error('Erro na consulta de matrículas:', e);
+        matriculasInfoError = e;
+      }
+
+      // Se houver erro na busca de matrículas, não pode verificar rematricula
+      if (matriculasInfoError) {
+        consultasComErro++;
+        erros.push('rematricula');
+      } else {
+        consultasComSucesso++;
+
+        // Passo 2: Carregar TODAS as matrículas do aluno para verificar existência no próximo período
+        let todasMatriculas = [];
+        try {
+          const { data: matsAll, error: matsAllError } = await supabaseClient
+            .from('matriculas')
+            .select('id, periodo_letivo, disciplina_id, status')
+            .eq('aluno_id', user.id)
+            .order('periodo_letivo', { ascending: false });
+
+          if (matsAllError && matsAllError.code !== 'PGRST116') {
+            console.error('Erro ao carregar todas matrículas para verificação de rematricula:', matsAllError);
+            // Sem dados suficientes para verificar rematricula, não adiciona pendências
+          } else {
+            todasMatriculas = matsAll || [];
+          }
+        } catch (e) {
+          console.error('Erro na consulta de todas matrículas:', e);
+          // Sem dados suficientes para verificar rematricula, não adiciona pendências
+        }
+
+        // Passo 3: Para cada matrícula confirmada, verificar necessidade de rematricula
+        if (matriculasConfirmadas && matriculasConfirmadas.length > 0) {
+          matriculasConfirmadas.forEach(m => {
+            // Usar a mesma lógica do dashboard-aluno.js
+            const proximo = proximoPeriodo(m.periodo_letivo);
+            const mesesDesde = calcularMesesDesdePeriodo(m.periodo_letivo);
+
+            // Rematícula é necessária se:
+            // 1. Existe próximo período
+            // 2. O período atual já passou (mesesDesde >= 0)
+            // 3. NÃO existe outra matrícula da mesma disciplina no próximo período
+            if (m.status === 'confirmada' && proximo) {
+              const existeNoProximoPeriodo = todasMatriculas.some(m2 =>
+                m2.disciplina_id === m.disciplina_id &&
+                m2.periodo_letivo === proximo &&
+                ['confirmada', 'pendente'].includes(m2.status)
+              );
+
+              if (mesesDesde >= 0 && !existeNoProximoPeriodo) {
+                pendencias.push({
+                  tipo: 'rematricula',
+                  titulo: 'Rematrícula necessária',
+                  texto: `Período ${m.periodo_letivo} - prazo expirado`,
+                  urgente: false
+                });
+              }
+            }
+          });
+        }
+      }
+
+      // Renderizar pendências
+      if (pendencias.length > 0) {
+        pendenciasContainer.innerHTML = pendencias.map(p => `
+          <div class="aviso" role="status" style="border-left: 3px solid ${p.urgente ? '#d97706' : '#6b7280'};">
+            <div class="aviso__icone" style="background: ${p.urgente ? '#d9770622' : '#6b728022'}; color: ${p.urgente ? '#d97706' : '#6b7280'};" aria-hidden="true">${p.urgente ? '!' : 'i'}</div>
+            <div>
+              <p class="aviso__titulo">${p.titulo}</p>
+              <p class="aviso__texto">${p.texto}</p>
+            </div>
+          </div>
+        `).join('');
+        pendenciasContainer.classList.remove('oculto');
+        pendenciasVazio.classList.add('oculto');
+      } else if (consultasComErro > 0) {
+        // Alguma consulta falhou, mas outras possivelmente tiveram sucesso
+        // Mostrar mensagem parcial de erro
+        pendenciasContainer.innerHTML = `<p class="tabela__vazio" style="color: #d97706;">Algumas pendências não puderam ser carregadas${erros.length > 0 ? ' (' + erros.join(', ') + ')' : ''}</p>`;
+        pendenciasContainer.classList.remove('oculto');
+        pendenciasVazio.classList.add('oculto');
+      } else {
+        pendenciasContainer.innerHTML = '';
+        pendenciasVazio.classList.remove('oculto');
+        pendenciasContainer.classList.add('oculto');
+      }
+    } else {
+      // Para outros papéis (funcionario, admin, superusuario), não mostrar pendências específicas
+      pendenciasContainer.innerHTML = '';
+      pendenciasVazio.classList.remove('oculto');
+      pendenciasContainer.classList.add('oculto');
+    }
+  } catch (err) {
+    console.error('Erro ao carregar pendências:', err);
+    pendenciasContainer.innerHTML = '<p class="tabela__vazio" style="color: #dc2626;">Erro ao carregar pendências. Tente novamente.</p>';
+    pendenciasVazio.classList.add('oculto');
+    pendenciasContainer.classList.remove('oculto');
+  }
+}
+
+/**
+ * Calcula meses desde o fim do período (helper para rematricula)
+ * Usa a mesma lógica do dashboard-aluno.js
+ */
+function calcularMesesDesdePeriodo(periodo) {
+  if (!periodo || !periodo.match(/^\d{4}\.[12]$/)) return null;
+  const [ano, sem] = periodo.split('.').map(Number);
+  const agora = new Date();
+  const mesAtual = agora.getFullYear() * 12 + (agora.getMonth() + 1);
+  const mesPeriodo = ano * 12 + (sem === 1 ? 6 : 12);
+  return mesAtual - mesPeriodo;
 }
 
 document.getElementById('btn-editar-perfil')?.addEventListener('click', async () => {

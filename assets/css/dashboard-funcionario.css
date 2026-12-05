@@ -18,6 +18,7 @@
 /* Wrapper para Ações Rápidas - largura total */
 .acoes-main-wrapper {
   width: 100%;
+  min-width: 0;
 }
 
 /* Wrapper para tabelas - 2 colunas */
@@ -27,10 +28,12 @@
   gap: 1.5rem;
   margin-top: 1rem;
   width: 100%;
+  min-width: 0;
 }
 
 .tabela-coluna {
   width: 100%;
+  min-width: 0;
 }
 
 .acoes__grid--4 {
@@ -128,32 +131,13 @@
 #tabela-matriculas-aprovacao .tabela td:nth-child(7) { min-width: 80px; } /* Ações */
 
 /* ── TABELA ATESTADOS MÉDICOS - CORREÇÃO DEFINITIVA ── */
-/* Tabela limitada ao card lateral (~550px) com rolagem horizontal interna */
-#tabela-atestados {
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-#tabela-atestados .tabela-wrapper {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: visible;
-}
-
-#tabela-atestados .tabela {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-}
-
+/* Células respeitam larguras fixas; conteúdo longo trunca com ellipsis */
 #tabela-atestados .tabela th,
 #tabela-atestados .tabela td {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  min-width: max-content;
+  min-width: 0;
   width: auto;
 }
 
@@ -217,7 +201,7 @@
 }
 
 /* Badge Funcionário */
-.sidebar__badge--func {
+.sidebar__badge--funcionario {
   background: rgba(249, 115, 22, 0.15);
   color: #1e3a8a;
   padding: 0.2rem 0.5rem;
@@ -229,7 +213,7 @@
 }
 
 /* Badge Funcionário - modo escuro */
-[data-theme="dark"] .sidebar__badge--func {
+[data-theme="dark"] .sidebar__badge--funcionario {
   background: rgba(249, 115, 22, 0.3);
   color: #fbcfe8;
 }

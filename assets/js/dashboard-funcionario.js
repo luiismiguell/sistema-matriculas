@@ -5,6 +5,54 @@ if (typeof supabaseClient === 'undefined') {
   console.warn('supabaseClient não carregado');
 }
 
+/* ── MENU DINÂMICO — Sidebar Funcionário/Superusuário ── */
+const linksFuncionario = [
+  { href: 'dashboard-funcionario.html', label: 'Início' },
+  { href: 'gestao-cursos.html', label: 'Gestão de Cursos' },
+  { href: 'gestao-disciplinas.html', label: 'Gestão de Disciplinas' },
+  { href: 'reporte-matricula.html', label: 'Relatórios BI' },
+  { href: 'superusuario-observacoes.html', label: 'Observações' },
+  { href: 'perfil.html', label: 'Meu Perfil' }
+];
+
+const linksSuperusuario = [
+  { href: 'dashboard-superusuario.html', label: 'Painel Global' },
+  { href: 'gestao-cursos.html', label: 'Cursos e Vagas' },
+  { href: 'gestao-disciplinas.html', label: 'Gestão de Disciplinas' },
+  { href: 'reporte-matricula.html', label: 'BI e Relatórios' },
+  { href: 'superusuario-observacoes.html', label: 'Observações' },
+  { href: 'perfil.html', label: 'Meu Perfil' }
+];
+
+function popularSidebarFuncionario(role) {
+  const nav = document.getElementById('sidebar-nav');
+  if (!nav) return;
+
+  const currentPage = window.location.pathname.split('/').pop() || 'dashboard-funcionario.html';
+  // Fonte de autoridade do papel: profiles.role
+  const links = role === 'superusuario' ? linksSuperusuario : linksFuncionario;
+
+  nav.innerHTML = links.map(link => `
+    <a href="${link.href}" class="sidebar__link ${link.href === currentPage ? 'sidebar__link--ativo' : ''}" ${link.href === currentPage ? 'aria-current="page"' : ''}>
+      ${getIconForLink(link.href)}
+      ${link.label}
+    </a>
+  `).join('');
+}
+
+function getIconForLink(href) {
+  const icons = {
+    'dashboard-funcionario.html': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>',
+    'dashboard-superusuario.html': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>',
+    'gestao-cursos.html': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    'gestao-disciplinas.html': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    'reporte-matricula.html': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    'superusuario-observacoes.html': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>',
+    'perfil.html': '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+  };
+  return icons[href] || '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>';
+}
+
 async function initDashboardFuncionario() {
   if (typeof supabaseClient === 'undefined') {
     console.error('Supabase client não carregado.');
@@ -31,45 +79,35 @@ async function initDashboardFuncionario() {
     }
 
     if (profile.role !== 'funcionario' && profile.role !== 'superusuario') {
+      // Usuário não-autorizado - redirecionar para seu dashboard correspondente
+      let redirecionamento = 'login.html';
+      if (profile.role === 'aluno') {
+        redirecionamento = 'dashboard-aluno.html';
+      } else if (profile.role === 'admin') {
+        redirecionamento = 'dashboard-admin.html';
+      } else if (profile.role === 'superusuario') {
+        redirecionamento = 'dashboard-superusuario.html';
+      }
       alert('Acesso restrito a funcionários.');
-      window.location.href = 'login.html';
+      window.location.href = redirecionamento;
       return;
     }
 
     document.getElementById('sidebar-nome').textContent = profile.nome || 'Funcionário';
     atualizarSidebarAvatar(profile);
     document.getElementById('sidebar-email').textContent = profile.email || user.email;
+
+    // Atualizar badge do papel
+    const badge = document.getElementById('sidebar-badge');
+    if (badge) {
+      badge.textContent = profile.role === 'superusuario' ? 'Super' : 'Func.';
+      badge.className = profile.role === 'superusuario' ? 'sidebar__badge sidebar__badge--super' : 'sidebar__badge sidebar__badge--funcionario';
+    }
+
+    // Popular menu dinâmico da sidebar conforme o papel real (profiles.role)
+    popularSidebarFuncionario(profile.role);
     document.getElementById('banner-saudacao').textContent = `Olá, ${profile.nome || 'Funcionário'}!`;
     document.getElementById('periodo-texto').textContent = profile.periodo_letivo || '2026/1';
-
-    // Montar sidebar para funcionário
-    const nav = document.getElementById('sidebar-nav');
-    nav.innerHTML = `
-      <a href="dashboard-funcionario.html" class="sidebar__link sidebar__link--ativo">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        Início
-      </a>
-      <a href="gestao-cursos.html" class="sidebar__link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        Gestão de Cursos
-      </a>
-      <a href="gestao-disciplinas.html" class="sidebar__link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Gestão de Disciplinas
-      </a>
-      <a href="reporte-matricula.html" class="sidebar__link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Relatórios BI
-      </a>
-      <a href="superusuario-observacoes.html" class="sidebar__link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
-        Observações
-      </a>
-      <a href="perfil.html" class="sidebar__link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        Meu Perfil
-      </a>
-    `;
 
     initSidebar();
     carregarKPIsEListas(profile);

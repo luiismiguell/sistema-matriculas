@@ -36,6 +36,12 @@ async function carregarDados() {
     if (profile) {
       document.getElementById('sidebar-nome').textContent = profile.nome || 'Admin';
       atualizarSidebarAvatar(profile);
+      // Badge conforme o papel real (profiles.role)
+      const badge = document.getElementById('sidebar-badge');
+      if (badge) {
+        badge.textContent = profile.role === 'superusuario' ? 'Super' : 'Admin';
+        badge.className = profile.role === 'superusuario' ? 'sidebar__badge sidebar__badge--super' : 'sidebar__badge sidebar__badge--admin';
+      }
     }
 
     const { data: cursos, error: cursosError } = await supabaseClient

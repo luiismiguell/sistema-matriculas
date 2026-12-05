@@ -26,10 +26,10 @@
           <circle cx="12" cy="7" r="4" />
         </svg>
       </div>
-      <div>
+      <div class="sidebar__info">
         <span class="sidebar__nome" id="sidebar-nome">Estudante</span>
         <span class="sidebar__sub" id="sidebar-matricula">2024001234</span>
-        <span class="sidebar__badge">Aluno</span>
+        <span class="sidebar__badge sidebar__badge--aluno">Aluno</span>
       </div>
     </div>
     <nav class="sidebar__nav">
@@ -92,7 +92,7 @@
     </div>
   </aside>
 
-  <div class="layout">
+  <div class="layout" data-maxwidth>
     <header class="topbar">
       <button class="topbar__menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
@@ -365,6 +365,52 @@
     initTheme();
     initModals();
     initSidebar();
+    // Update sidebar badge based on role
+    (async () => {
+      try {
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (user) {
+          const { data: profile } = await supabaseClient
+            .from('profiles')
+            .select('nome, url_foto, matricula, role')
+            .eq('id', user.id)
+            .single();
+          if (profile) {
+            const elNome = document.getElementById('sidebar-nome');
+            if (elNome) elNome.textContent = profile.nome?.split(' ')[0] || 'Usuário';
+            const elMat = document.getElementById('sidebar-matricula');
+            if (elMat && profile.matricula) elMat.textContent = profile.matricula;
+            if (typeof atualizarSidebarAvatar === 'function') atualizarSidebarAvatar(profile);
+
+            // Update badge based on role
+            const badge = document.getElementById('sidebar-badge');
+            if (badge) {
+              const role = profile.role || 'aluno';
+              const papelValido = ['aluno', 'funcionario', 'admin', 'superusuario'];
+
+              if (!papelValido.includes(role)) {
+                badge.textContent = 'Aluno';
+                badge.className = 'sidebar__badge sidebar__badge--aluno';
+              } else if (role === 'admin') {
+                badge.textContent = 'Admin';
+                badge.className = 'sidebar__badge sidebar__badge--admin';
+              } else if (role === 'superusuario') {
+                badge.textContent = 'Super';
+                badge.className = 'sidebar__badge sidebar__badge--super';
+              } else if (role === 'funcionario') {
+                badge.textContent = 'Func.';
+                badge.className = 'sidebar__badge sidebar__badge--funcionario';
+              } else {
+                badge.textContent = 'Aluno';
+                badge.className = 'sidebar__badge sidebar__badge--aluno';
+              }
+            }
+          }
+        }
+      } catch (e) {
+        console.error('Profile load error:', e);
+      }
+    })();
   </script>
 </body>
 

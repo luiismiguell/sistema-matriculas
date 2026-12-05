@@ -33,7 +33,7 @@ async function carregarDados() {
 
     const { data: profile, error: profileError } = await supabaseClient
       .from('profiles')
-      .select('nome, matricula, curso_id, url_foto, cpf, data_nascimento')
+      .select('nome, matricula, curso_id, url_foto, cpf, data_nascimento, role')
       .eq('id', user.id)
       .single();
 
@@ -42,6 +42,23 @@ async function carregarDados() {
       document.getElementById('sidebar-nome').textContent = 'Erro';
       document.getElementById('sidebar-matricula').textContent = '';
       document.getElementById('banner-saudacao').textContent = 'Olá, Usuário!';
+      return;
+    }
+
+    // Verificar se usuário tem permissão para acessar dashboard de aluno
+    const ehAluno = profile.role === 'aluno';
+    if (!ehAluno) {
+      // Usuário não-aluno tentando acessar dashboard de aluno - redirecionar para seu dashboard
+      if (profile.role === 'funcionario' || profile.role === 'superusuario') {
+        alert('Acesso negado: este painel é exclusivo para alunos.');
+        window.location.href = 'dashboard-funcionario.html';
+      } else if (profile.role === 'admin') {
+        alert('Acesso negado: este painel é exclusivo para alunos.');
+        window.location.href = 'dashboard-admin.html';
+      } else {
+        alert('Acesso negado: este painel é exclusivo para alunos.');
+        window.location.href = 'login.html';
+      }
       return;
     }
 

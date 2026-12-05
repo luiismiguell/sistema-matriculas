@@ -312,14 +312,36 @@ textarea:focus-visible,
   color: #c4b5fd;
 }
 
+.sidebar__badge--funcionario {
+  background: rgba(249, 115, 22, .4);
+  color: #fbcfe8;
+}
+
+[data-theme="dark"] .sidebar__badge--funcionario {
+  background: rgba(249, 115, 22, .3);
+  color: #fbcfe8;
+}
+
+.sidebar__badge--super {
+  background: rgba(220, 38, 38, .4);
+  color: #fecaca;
+}
+
+[data-theme="dark"] .sidebar__badge--super {
+  background: rgba(220, 38, 38, .3);
+  color: #fca5a5;
+}
+
 /* Badge "Aluno" - modo claro: fundo azul do header, texto branco */
-.sidebar__badge:not(.sidebar__badge--admin) {
+.sidebar__badge--aluno,
+.sidebar__badge:not(.sidebar__badge--admin):not(.sidebar__badge--funcionario):not(.sidebar__badge--super) {
   background: var(--azul-medio);
   color: #FFFFFF;
 }
 
 /* Badge "Aluno" - modo escuro: texto branco (fundo já definido) */
-[data-theme="dark"] .sidebar__badge:not(.sidebar__badge--admin) {
+[data-theme="dark"] .sidebar__badge--aluno,
+[data-theme="dark"] .sidebar__badge:not(.sidebar__badge--admin):not(.sidebar__badge--funcionario):not(.sidebar__badge--super) {
   color: #FFFFFF;
 }
 
@@ -439,6 +461,7 @@ textarea:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  min-width: 0;
 }
 
 /* Limita largura em telas muito largas — aplicado apenas às páginas de dashboard para evitar regressões */

@@ -96,13 +96,18 @@ if (formLogin) {
           .eq('id', user.id)
           .maybeSingle();
 
-        if (profileError || !profile) {
-          // Perfil não existe - redirecionar para completar dados
+        // Usar profile.role como fonte de autoridade para o papel do usuário
+        // Se role está ausente ou inválido, redirecionar para completar dados
+        const papelValido = ['aluno', 'funcionario', 'admin', 'superusuario'];
+        const role = profile.role;
+
+        if (!role || !papelValido.includes(role)) {
+          // Role ausente ou inválido - redirecionar para completar dados
+          console.warn(`Perfil sem role válido para usuário ${user.id}, role atual: ${role}`);
           window.location.href = 'completar-dados.html';
           return;
         }
 
-        const role = user.user_metadata?.role || profile?.role || 'aluno';
         redirecionarPorRole(role);
       }
     } catch (err) {
@@ -232,7 +237,26 @@ async function processarCallback() {
         return;
       }
 
-      const role = session.user.user_metadata?.role || profile?.role || 'aluno';
+      // Usar profile.role como fonte de autoridade para o papel do usuário
+      // Se role está ausente ou inválido, redirecionar para completar dados
+      const papelValido = ['aluno', 'funcionario', 'admin', 'superusuario'];
+      const role = profile.role;
+
+      if (!role || !papelValido.includes(role)) {
+        // Role ausente ou inválido - redirecionar para completar dados
+        console.warn(`Perfil sem role válido para usuário ${session.user.id}, role atual: ${role}`);
+        if (window.location.pathname.includes('auth-callback')) {
+          msg.textContent = 'Perfil sem role válido. Complete seus dados para continuar.';
+          msg.className = 'feedback aviso';
+          sub.textContent = 'Redirecionando para completar cadastro...';
+          btnDash.style.display = 'inline-flex';
+          btnDash.textContent = 'Completar Dados';
+          btnDash.onclick = () => window.location.href = 'completar-dados.html';
+          setTimeout(() => btnDash.click(), 2000);
+        }
+        return;
+      }
+
       const nome = profile?.nome || session.user.email?.split('@')[0] || 'Usuário';
 
       if (window.location.pathname.includes('auth-callback')) {

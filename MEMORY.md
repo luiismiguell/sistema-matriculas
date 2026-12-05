@@ -1,0 +1,3 @@
+- [Perfil Role Fix](memory/perfil-role-fix.md) - Correção da identificação de tipo de usuário
+- [Perfil Access Issue](memory/perfil-access-issue.md) - Funcionário acessando perfil.html era identificado como aluno
+- [Horario Role Fix](memory/horario-role-fix.md) - Atualização do horario.js para reconhecer funcionário

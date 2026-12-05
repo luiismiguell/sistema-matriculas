@@ -125,24 +125,24 @@
 }
 
 /* Status da conta */
-/* Ativa: texto/verde - modo claro */
-.perfil-cabecalho__status--ativa {
+/* Ativo: texto/verde - modo claro */
+.perfil-cabecalho__status--ativo {
   color: var(--verde);
 }
 
-/* Inativa: texto/vermelho - modo claro */
-.perfil-cabecalho__status--inativa {
+/* Inativo: texto/vermelho - modo claro */
+.perfil-cabecalho__status--inativo {
   color: var(--vermelho);
 }
 
-/* Ativa: texto/branco - modo escuro */
-[data-theme="dark"] .perfil-cabecalho__status--ativa {
-  color: #FFFFFF;
+/* Ativo: texto/branco - modo escuro (indicador mantém a cor) */
+[data-theme="dark"] .perfil-cabecalho__status--ativo {
+  color: var(--verde);
 }
 
-/* Inativa: texto/branco - modo escuro */
-[data-theme="dark"] .perfil-cabecalho__status--inativa {
-  color: #FFFFFF;
+/* Inativo: texto/branco - modo escuro (indicador mantém a cor) */
+[data-theme="dark"] .perfil-cabecalho__status--inativo {
+  color: var(--vermelho);
 }
 
 .perfil-cabecalho__status::before {
@@ -153,11 +153,11 @@
   background: var(--cor-texto-sec);
 }
 
-.perfil-cabecalho__status--ativa::before {
+.perfil-cabecalho__status--ativo::before {
   background: var(--verde);
 }
 
-.perfil-cabecalho__status--inativa::before {
+.perfil-cabecalho__status--inativo::before {
   background: var(--vermelho);
 }
 
