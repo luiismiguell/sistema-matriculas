@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentos Médicos e Anamnese — Portal Vivência</title>
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <link rel="stylesheet" href="../assets/css/documentos-medicos.css" />
+
+  <!-- Script anti-flash do tema (deve rodar antes do paint) -->
+  <script src="../assets/js/shared.js"></script>
+</head>
+<body style="display:flex">
+
+  <!-- Skip link para acessibilidade -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar" aria-label="Navegação do painel do aluno">
+    <div class="sidebar__perfil">
+      <div class="sidebar__avatar" id="sidebar-avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="sidebar__info">
+        <span class="sidebar__nome" id="sidebar-nome">Carregando…</span>
+        <span class="sidebar__sub" id="sidebar-matricula">—</span>
+        <span class="sidebar__badge sidebar__badge--aluno">Aluno</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="dashboard-aluno.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Início
+      </a>
+      <a href="disciplinas.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Minhas Disciplinas
+      </a>
+      <a href="horario.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Meu Horário
+      </a>
+      <a href="disponibilidade.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Minha Disponibilidade
+      </a>
+      <a href="documentos-medicos.html" class="sidebar__link sidebar__link--ativo" aria-current="page">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 11v4"/><path d="M12 16h.01"/></svg>
+        Documentos Médicos
+      </a>
+      <a href="perfil.html" class="sidebar__link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Meu Perfil
+      </a>
+    </nav>
+    <div class="sidebar__rodape">
+      <a href="#" class="sidebar__link sidebar__link--sair" onclick="fazerLogout()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── LAYOUT ── -->
+  <div class="layout" data-maxwidth>
+    <header class="topbar">
+      <button class="topbar__menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="topbar__titulo">Portal Vivência</span>
+      <button class="btn-tema" aria-label="Ativar tema escuro" aria-pressed="false" type="button">
+        <span class="btn-tema__icone" aria-hidden="true">🌙</span>
+        <span class="btn-tema__texto">Tema escuro</span>
+      </button>
+    </header>
+
+    <main id="main-content" class="conteudo">
+
+      <!-- BANNER -->
+      <section class="banner">
+        <div class="banner__texto">
+          <p class="banner__saudacao" id="banner-saudacao">Olá…</p>
+          <h2 class="banner__titulo">Documentos Médicos e Anamnese</h2>
+          <span class="banner__sub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Validação de Saúde e Aptidão Física
+          </span>
+        </div>
+        <div class="banner__ilustracao" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 11v4"/><path d="M12 16h.01"/></svg>
+        </div>
+      </section>
+
+      <!-- STATUS GERAL -->
+      <section class="kpis">
+        <div class="kpi">
+          <div class="kpi__icone kpi__icone--verde" id="kpi-icone-status">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor kpi__valor--sm" id="val-status-geral"><span class="skeleton"></span></span>
+            <span class="kpi__label">Status de Saúde</span>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__icone kpi__icone--azul">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="val-total-docs"><span class="skeleton"></span></span>
+            <span class="kpi__label">Documentos Enviados</span>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__icone kpi__icone--laranja">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="val-pendentes"><span class="skeleton"></span></span>
+            <span class="kpi__label">Pendentes de Análise</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FICHA DE ANAMNESE / SAÚDE -->
+      <section class="cartao" aria-labelledby="anamnese-titulo">
+        <div class="secao-header">
+          <div>
+            <h3 id="anamnese-titulo" class="secao__titulo">Ficha de Anamnese e Saúde</h3>
+            <p class="secao__desc">Informações essenciais para garantir sua segurança nas atividades físicas e oficinas.</p>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="btn-editar-anamnese" aria-expanded="false" aria-controls="form-anamnese">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Editar Anamnese
+          </button>
+        </div>
+
+        <!-- MODO VISUALIZAÇÃO -->
+        <div class="anamnese-visualizacao" id="visualizacao-anamnese" aria-live="polite">
+          <div class="anamnese-grid-info" id="anamnese-info-conteudo">
+            <p class="tabela__vazio">Carregando ficha de anamnese…</p>
+          </div>
+        </div>
+
+        <!-- MODO EDIÇÃO -->
+        <form class="anamnese-edicao oculto" id="form-anamnese" novalidate aria-label="Preencher ficha de anamnese">
+          <div class="anamnese-edicao__grid">
+            <div class="campo">
+              <label class="campo__label" for="an-condicoes">Condições médicas pré-existentes</label>
+              <input class="campo__input" type="text" id="an-condicoes" placeholder="Ex: Hipertensão, diabetes, artrose..." />
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="an-medicamentos">Medicamentos de uso contínuo</label>
+              <input class="campo__input" type="text" id="an-medicamentos" placeholder="Ex: Losartana 50mg, Metformina..." />
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="an-alergias">Alergias conhecidas</label>
+              <input class="campo__input" type="text" id="an-alergias" placeholder="Ex: Dipirona, penicilina, látex..." />
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="an-contato-emergencia">Contato de emergência (Nome e Telefone)</label>
+              <input class="campo__input" type="text" id="an-contato-emergencia" placeholder="Ex: Maria Silva (Filha) - (11) 98888-8888" />
+            </div>
+            <div class="campo campo--full">
+              <label class="campo__label" for="an-restricoes">Restrições físicas ou observações para atividades</label>
+              <textarea class="campo__input" id="an-restricoes" rows="3" placeholder="Ex: Dificuldade de locomoção em longas distâncias, evitar impacto nos joelhos..."></textarea>
+            </div>
+          </div>
+          <div class="anamnese-edicao__acoes">
+            <button type="button" class="btn btn--outline" id="btn-cancelar-anamnese">Cancelar</button>
+            <button type="submit" class="btn btn--primario" id="btn-salvar-anamnese">
+              <span class="btn__texto">Salvar Ficha de Anamnese</span>
+              <span class="btn__spinner oculto" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="feedback oculto" id="msg-anamnese" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- ENVIO DE DOCUMENTOS MÉDICOS -->
+      <div class="dashboard-main">
+        <!-- LISTA DE DOCUMENTOS ENVIADOS -->
+        <section class="cartao">
+          <div class="secao-header">
+            <h3 class="secao__titulo">Meus Documentos</h3>
+            <button type="button" class="btn btn--primario btn--sm" data-modal-trigger="modal-enviar-doc">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Enviar Novo Documento
+            </button>
+          </div>
+          <div class="tabela-wrapper">
+            <table class="tabela" aria-label="Lista de documentos médicos enviados">
+              <thead>
+                <tr>
+                  <th scope="col">Documento</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Data Envio</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" style="text-align: right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-documentos">
+                <tr><td colspan="5" class="tabela__vazio">Carregando documentos…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MODAL: ENVIAR DOCUMENTO -->
+  <div class="modal-overlay oculto" id="modal-enviar-doc" role="dialog" aria-modal="true" aria-labelledby="modal-doc-titulo">
+    <div class="modal">
+      <header class="modal__header">
+        <h3 class="modal__titulo" id="modal-doc-titulo">Enviar Documento Médico</h3>
+        <button class="modal__fechar" aria-label="Fechar" data-modal-close>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </header>
+      <form class="modal__form" id="form-enviar-doc" novalidate>
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="doc-tipo">Tipo de Documento <span class="sr-only">(obrigatório)</span></label>
+          <select class="campo__select" id="doc-tipo" required aria-required="true" aria-describedby="erro-doc-tipo">
+            <option value="">Selecione o tipo...</option>
+            <option value="Atestado Médico (Aptidão Física)">Atestado Médico (Aptidão Física)</option>
+            <option value="Exame Cardiológico / ECG">Exame Cardiológico / ECG</option>
+            <option value="Laudo Oftalmológico">Laudo Oftalmológico</option>
+            <option value="Termo de Responsabilidade de Saúde">Termo de Responsabilidade de Saúde</option>
+            <option value="Outros Documentos de Saúde">Outros Documentos de Saúde</option>
+          </select>
+          <span class="campo__erro" id="erro-doc-tipo" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="doc-titulo">Título / Descrição curta <span class="sr-only">(obrigatório)</span></label>
+          <input class="campo__input" type="text" id="doc-titulo" placeholder="Ex: Atestado Dr. Carlos - Cardiologista" required aria-required="true" aria-describedby="erro-doc-titulo" />
+          <span class="campo__erro" id="erro-doc-titulo" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="doc-arquivo">Arquivo (PDF, PNG ou JPG — máx 10MB) <span class="sr-only">(obrigatório)</span></label>
+          <input class="campo__input" type="file" id="doc-arquivo" accept=".pdf,.png,.jpg,.jpeg" required aria-required="true" aria-describedby="erro-doc-arquivo" />
+          <span class="campo__erro" id="erro-doc-arquivo" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="modal__acoes">
+          <button type="button" class="btn btn--outline" data-modal-close>Cancelar</button>
+          <button type="submit" class="btn btn--primario" id="btn-enviar-arquivo">
+            <span class="btn__texto">Enviar Documento</span>
+            <span class="btn__spinner oculto" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="feedback oculto" id="msg-modal-doc" role="status" aria-live="polite" style="margin-top: 1rem;"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/documentos-medicos.js"></script>
+  <script>
+    initTheme();
+    initModals();
+    // Update sidebar badge based on role
+    (async () => {
+      try {
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (user) {
+          const { data: profile } = await supabaseClient
+            .from('profiles')
+            .select('nome, url_foto, matricula, role')
+            .eq('id', user.id)
+            .single();
+          if (profile) {
+            const elNome = document.getElementById('sidebar-nome');
+            if (elNome) elNome.textContent = profile.nome?.split(' ')[0] || 'Usuário';
+            const elMat = document.getElementById('sidebar-matricula');
+            if (elMat && profile.matricula) elMat.textContent = profile.matricula;
+            if (typeof atualizarSidebarAvatar === 'function') atualizarSidebarAvatar(profile);
+
+            // Update badge based on role
+            const badge = document.getElementById('sidebar-badge');
+            if (badge) {
+              const role = profile.role || 'aluno';
+              const papelValido = ['aluno', 'funcionario', 'admin', 'superusuario'];
+
+              if (!papelValido.includes(role)) {
+                badge.textContent = 'Aluno';
+                badge.className = 'sidebar__badge sidebar__badge--aluno';
+              } else if (role === 'admin') {
+                badge.textContent = 'Admin';
+                badge.className = 'sidebar__badge sidebar__badge--admin';
+              } else if (role === 'superusuario') {
+                badge.textContent = 'Super';
+                badge.className = 'sidebar__badge sidebar__badge--super';
+              } else if (role === 'funcionario') {
+                badge.textContent = 'Func.';
+                badge.className = 'sidebar__badge sidebar__badge--funcionario';
+              } else {
+                badge.textContent = 'Aluno';
+                badge.className = 'sidebar__badge sidebar__badge--aluno';
+              }
+            }
+          }
+        }
+      } catch (e) {
+        console.error('Profile load error:', e);
+      }
+    })();
+  </script>
+</body>
+</html>

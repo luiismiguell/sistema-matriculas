@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Funcionário — Portal Vivência</title>
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard-funcionario.css" />
+
+  <!-- Script anti-flash do tema (deve rodar antes do paint) -->
+  <script src="../assets/js/shared.js"></script>
+</head>
+
+<body style="display:flex">
+
+  <!-- Skip link para acessibilidade -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- ── SIDEBAR FUNCIONÁRIO ── -->
+  <aside class="sidebar" id="sidebar" aria-label="Navegação do painel administrativo">
+    <div class="sidebar__perfil">
+      <div class="sidebar__avatar" id="sidebar-avatar" style="background:rgba(249,115,22,.3)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      </div>
+      <div class="sidebar__info">
+        <span class="sidebar__nome" id="sidebar-nome">Carregando…</span>
+        <span class="sidebar__sub" id="sidebar-email">—</span>
+        <span class="sidebar__badge sidebar__badge--funcionario" id="sidebar-badge">Funcionário</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav" id="sidebar-nav">
+      <!-- Navigation links will be injected -->
+    </nav>
+    <div class="sidebar__rodape">
+      <a href="#" class="sidebar__link sidebar__link--sair" onclick="fazerLogout()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── LAYOUT ── -->
+  <div class="layout" data-maxwidth>
+    <header class="topbar">
+      <button class="topbar__menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <span class="topbar__titulo">Painel Funcionário</span>
+      <button class="btn-tema" aria-label="Ativar tema escuro" aria-pressed="false" type="button">
+        <span class="btn-tema__icone" aria-hidden="true">🌙</span>
+        <span class="btn-tema__texto">Tema escuro</span>
+      </button>
+    </header>
+
+    <main id="main-content" class="conteudo">
+
+      <!-- BANNER FUNCIONÁRIO -->
+      <section class="banner banner--admin">
+        <div>
+          <p class="banner__saudacao" id="banner-saudacao">Olá…</p>
+          <h2 class="banner__titulo">Gestão Administrativa</h2>
+          <span class="banner__sub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            Período: <strong id="periodo-texto">—</strong>
+          </span>
+        </div>
+        <div class="banner__ilustracao" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" viewBox="0 0 24 24" fill="none"
+            stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- KPIs FUNCIONÁRIO -->
+      <section class="kpis kpis--dashboard">
+        <div class="kpi kpi--wide">
+          <div class="kpi__icone kpi__icone--azul">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="val-total-alunos"><span class="skeleton"></span></span>
+            <span class="kpi__label">Alunos Ativos</span>
+          </div>
+        </div>
+        <div class="kpi kpi--wide">
+          <div class="kpi__icone kpi__icone--roxo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="val-total-professores"><span class="skeleton"></span></span>
+            <span class="kpi__label">Professores</span>
+          </div>
+        </div>
+        <div class="kpi kpi--wide">
+          <div class="kpi__icone kpi__icone--laranja">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="val-pendentes-atestado"><span class="skeleton"></span></span>
+            <span class="kpi__label">Atestados Pendentes</span>
+          </div>
+        </div>
+        <div class="kpi kpi--wide">
+          <div class="kpi__icone kpi__icone--verde">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="val-matriculas-pendentes"><span class="skeleton"></span></span>
+            <span class="kpi__label">Matrículas Pendentes</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- AÇÕES RÁPIDAS - Largura total -->
+      <div class="acoes-main-wrapper">
+        <section class="cartao">
+          <h3 class="secao__titulo">Ações Rápidas</h3>
+          <div class="acoes__grid acoes__grid--4">
+            <button type="button" class="acao-card" data-modal-trigger="modal-buscar-usuario">
+              <div class="acao-card__icone acao-card__icone--azul">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+              </div>
+              <div>
+                <p class="acao-card__titulo">Buscar Usuário</p>
+                <p class="acao-card__desc">Alunos, professores ou funcionários</p>
+              </div>
+              <svg class="acao-card__seta" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+            <button type="button" class="acao-card" data-modal-trigger="modal-periodo-rematricula">
+              <div class="acao-card__icone acao-card__icone--roxo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <div>
+                <p class="acao-card__titulo">Período Rematrícula</p>
+                <p class="acao-card__desc">Definir datas de abertura/fechamento</p>
+              </div>
+              <svg class="acao-card__seta" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+            <a href="reporte-matricula.html" class="acao-card">
+              <div class="acao-card__icone acao-card__icone--verde">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </div>
+              <div>
+                <p class="acao-card__titulo">Relatórios</p>
+                <p class="acao-card__desc">BI, ocupação e exportação PDF</p>
+              </div>
+              <svg class="acao-card__seta" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- TABELAS - 2 colunas para desktop -->
+      <div class="tabelas-main">
+        <!-- MATRÍCULAS PARA APROVAÇÃO -->
+        <section class="cartao tabela-coluna" aria-labelledby="matriculas-aprovacao-titulo">
+          <div class="secao-header">
+            <h3 id="matriculas-aprovacao-titulo" class="secao__titulo">Matrículas para Aprovação</h3>
+          </div>
+          <div class="tabela-wrapper">
+            <table class="tabela" aria-label="Matrículas pendentes de aprovação">
+              <thead>
+                <tr>
+                  <th scope="col">Aluno</th>
+                  <th scope="col">Matrícula</th>
+                  <th scope="col">Disciplina</th>
+                  <th scope="col">Curso</th>
+                  <th scope="col">Período</th>
+                  <th scope="col">Solicitada em</th>
+                  <th scope="col" style="text-align: right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-matriculas-aprovacao">
+                <tr>
+                  <td colspan="7" class="tabela__vazio">Carregando matrículas…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VALIDAÇÃO DE ATESTADOS MÉDICOS -->
+        <section class="cartao tabela-coluna" aria-labelledby="atestado-titulo">
+          <div class="secao-header">
+            <h3 id="atestado-titulo" class="secao__titulo">Atestados Médicos para Validação</h3>
+          </div>
+          <div class="tabela-wrapper">
+            <table class="tabela" aria-label="Atestados médicos pendentes de validação">
+              <thead>
+                <tr>
+                  <th scope="col">Aluno</th>
+                  <th scope="col">Matrícula</th>
+                  <th scope="col">Tipo Documento</th>
+                  <th scope="col">Data Envio</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" style="text-align: right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-atestados">
+                <tr>
+                  <td colspan="6" class="tabela__vazio">Carregando atestados…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- LATERAL: Matrículas pendentes e notificações -->
+      <aside class="dashboard-sidebar">
+        <section class="cartao" aria-labelledby="matriculas-pendentes-titulo">
+          <h3 id="matriculas-pendentes-titulo" class="secao__titulo">Matrículas Pendentes</h3>
+          <div class="matriculas-pendentes-lista" id="matriculas-pendentes">
+            <p class="tabela__vazio">Carregando…</p>
+          </div>
+        </section>
+
+        <section class="cartao" aria-labelledby="notificacoes-titulo">
+          <h3 id="notificacoes-titulo" class="secao__titulo">Notificações</h3>
+          <div class="notificacoes-lista" id="notificacoes-lista" role="feed" aria-label="Lista de notificações">
+            <p class="tabela__vazio">Carregando notificações…</p>
+          </div>
+        </section>
+      </aside>
+
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MODAL: BUSCAR USUÁRIO -->
+  <div class="modal-overlay oculto" id="modal-buscar-usuario" role="dialog" aria-modal="true"
+    aria-labelledby="modal-buscar-titulo">
+    <div class="modal">
+      <header class="modal__header">
+        <h3 class="modal__titulo" id="modal-buscar-titulo">Buscar Usuário</h3>
+        <button class="modal__fechar" aria-label="Fechar" data-modal-close>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+      <div class="modal__form">
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="busca-nome">Nome ou Matrícula</label>
+          <input class="campo__input" type="text" id="busca-nome" placeholder="Digite para buscar…" />
+        </div>
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="busca-role">Tipo de Usuário</label>
+          <select class="campo__select" id="busca-role">
+            <option value="">Alunos e Professores</option>
+            <option value="aluno">Alunos</option>
+            <option value="professor">Professores</option>
+          </select>
+        </div>
+        <div class="tabela-wrapper" style="max-height: 300px;">
+          <table class="tabela" aria-label="Resultados da busca">
+            <thead>
+              <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">Matrícula</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Status</th>
+                <th scope="col" style="text-align: right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-busca-resultado">
+              <tr>
+                <td colspan="5" class="tabela__vazio">Digite um nome para buscar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERÍODO REMATRÍCULA -->
+  <div class="modal-overlay oculto" id="modal-periodo-rematricula" role="dialog" aria-modal="true"
+    aria-labelledby="modal-rematricula-titulo">
+    <div class="modal">
+      <header class="modal__header">
+        <h3 class="modal__titulo" id="modal-rematricula-titulo">Configurar Período de Rematrícula</h3>
+        <button class="modal__fechar" aria-label="Fechar" data-modal-close>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+      <form class="modal__form" id="form-periodo-rematricula" novalidate>
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="rematricula-inicio">Data de Início <span
+              class="sr-only">(obrigatório)</span></label>
+          <input class="campo__input" type="date" id="rematricula-inicio" required aria-required="true"
+            aria-describedby="erro-rematricula-inicio" />
+          <span class="campo__erro" id="erro-rematricula-inicio" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="rematricula-fim">Data de Fim <span
+              class="sr-only">(obrigatório)</span></label>
+          <input class="campo__input" type="date" id="rematricula-fim" required aria-required="true"
+            aria-describedby="erro-rematricula-fim" />
+          <span class="campo__erro" id="erro-rematricula-fim" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="modal__acoes">
+          <button type="button" class="btn btn--outline" data-modal-close>Cancelar</button>
+          <button type="submit" class="btn btn--primario" id="btn-salvar-periodo">
+            <span class="btn__texto">Salvar Período</span>
+            <span class="btn__spinner oculto" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="feedback oculto" id="msg-periodo-rematricula" role="status" aria-live="polite"
+          style="margin-top: 1rem;"></div>
+      </form>
+    </div>
+  </div>
+
+<!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/dashboard-funcionario.js"></script>
+  <script>
+    initTheme();
+    initModals();
+  </script>
+</body>
+</html>

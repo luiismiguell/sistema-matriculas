@@ -36,6 +36,10 @@ NAV
   text-decoration: none;
 }
 
+.home-body .nav__acoes .btn {
+  text-decoration: none;
+}
+
 .home-body .nav__logo {
   width: 38px;
   height: 38px;
@@ -166,6 +170,7 @@ margin-top: 30px;
   align-items: center;
   justify-content: center;
   gap: 9px;
+  text-decoration: none;
 }
 
 /* =========================================================
@@ -685,6 +690,17 @@ gap: 16px;
   font-weight: 750;
 }
 
+/* Tema claro: números dos cards em preto para melhor contraste */
+[data-theme="light"] .feature-card__numero,
+:root:not([data-theme="dark"]) .feature-card__numero {
+  color: #000000;
+}
+
+/* Tema escuro: números dos cards em branco para melhor contraste */
+[data-theme="dark"] .feature-card__numero {
+  color: #FFFFFF;
+}
+
 .feature-card__titulo {
   margin: 22px 0 9px;
 
@@ -878,6 +894,10 @@ CTA
   gap: 10px;
 }
 
+.cta__botoes .btn {
+  text-decoration: none;
+}
+
 .cta__btn-principal {
   background: #fff !important;
   color: var(--azul-medio) !important;
@@ -926,6 +946,20 @@ FOOTER
   color: var(--cor-texto);
 
   font-size: 13px;
+}
+
+/* Tema claro: textos do footer em branco para contraste */
+[data-theme="light"] .rodape__marca,
+[data-theme="light"] .rodape__conteudo p,
+[data-theme="light"] .rodape__conteudo > span {
+  color: #FFFFFF;
+}
+
+/* Tema escuro: manter cor original */
+[data-theme="dark"] .rodape__marca,
+[data-theme="dark"] .rodape__conteudo p,
+[data-theme="dark"] .rodape__conteudo > span {
+  color: var(--cor-texto);
 }
 
 .rodape__marca .nav__logo {

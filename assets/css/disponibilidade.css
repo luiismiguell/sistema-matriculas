@@ -1,0 +1,413 @@
+/* ── disponibilidade.css ── */
+
+/* Legenda */
+.legenda-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.legenda-item {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .85rem;
+  color: var(--cor-texto-sec);
+}
+
+.legenda-cor {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid var(--cor-borda);
+  flex-shrink: 0;
+}
+
+.legenda-cor--livre {
+  background: var(--cor-kpi-verde-bg);
+}
+
+.legenda-cor--aula {
+  background: var(--cor-kpi-azul-bg);
+}
+
+.legenda-cor--indisponivel {
+  background: var(--cor-kpi-verm-bg);
+}
+
+.legenda-cor--preferencia {
+  background: var(--cor-kpi-roxo-bg);
+}
+
+/* Grade de Disponibilidade */
+.grade--disponibilidade {
+  font-size: .75rem;
+}
+
+.grade--disponibilidade th,
+.grade--disponibilidade td {
+  border: 1px solid var(--cor-borda);
+  padding: .4rem .3rem;
+  text-align: center;
+  vertical-align: middle;
+  min-width: 100px;
+}
+
+.grade__hora-cabecalho {
+  background: var(--cor-superficie2);
+  font-weight: 700;
+  font-size: .68rem;
+  color: var(--cor-texto-sec);
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.grade--disponibilidade th {
+  background: var(--cor-superficie2);
+  font-weight: 700;
+  font-size: .68rem;
+  color: var(--cor-texto-sec);
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+
+.grade--disponibilidade td {
+  background: var(--cor-superficie);
+  min-height: 56px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+  position: relative;
+}
+
+.grade--disponibilidade td:hover {
+  background: var(--cor-hover-linha);
+  border-color: var(--azul-medio);
+}
+
+.grade--disponibilidade td:focus {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: -3px;
+  z-index: 1;
+}
+
+/* Estados das células */
+.celula-livre {
+  background: var(--cor-kpi-verde-bg);
+}
+
+.celula-livre:hover {
+  background: #b8e6c9 !important;
+}
+
+.celula-aula {
+  background: var(--cor-kpi-azul-bg);
+}
+
+.celula-aula:hover {
+  background: #c5d9f5 !important;
+}
+
+.celula-indisponivel {
+  background: var(--cor-kpi-verm-bg);
+}
+
+.celula-indisponivel:hover {
+  background: #f5b8b8 !important;
+}
+
+.celula-preferencia {
+  background: var(--cor-kpi-roxo-bg);
+}
+
+.celula-preferencia:hover {
+  background: #ddd6fe !important;
+}
+
+.celula-mista {
+  background: linear-gradient(135deg, var(--cor-kpi-azul-bg) 50%, var(--cor-kpi-verde-bg) 50%);
+}
+
+.celula-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  height: 100%;
+  justify-content: center;
+}
+
+.celula-tipo {
+  font-size: .62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+  padding: .1rem .3rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.celula-tipo--livre {
+  background: var(--verde);
+  color: #fff;
+}
+
+.celula-tipo--aula {
+  background: var(--azul-medio);
+  color: #fff;
+}
+
+.celula-tipo--indisponivel {
+  background: var(--vermelho);
+  color: #fff;
+}
+
+.celula-tipo--preferencia {
+  background: var(--roxo);
+  color: #fff;
+}
+
+.celula-disciplina {
+  font-size: .6rem;
+  font-weight: 500;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90px;
+}
+
+.celula-icone {
+  width: 16px;
+  height: 16px;
+  opacity: .7;
+}
+
+/* Resumo da grade */
+.grade-resumo {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--cor-superficie2);
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+}
+
+.resumo-texto {
+  font-size: .85rem;
+  color: var(--cor-texto-sec);
+  margin: 0;
+}
+
+.resumo-texto strong {
+  color: var(--cor-texto);
+}
+
+/* Detalhes */
+.detalhes-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--cor-texto-sec);
+  background: var(--cor-fundo);
+  border-radius: 8px;
+  border: 1px dashed var(--cor-borda);
+}
+
+.detalhes-vazio svg {
+  margin-bottom: 1rem;
+  opacity: .4;
+}
+
+.detalhes-vazio p {
+  font-size: .9rem;
+  margin: 0;
+}
+
+.detalhe-item {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .75rem;
+  background: var(--cor-fundo);
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+}
+
+.detalhe-item + .detalhe-item {
+  margin-top: .75rem;
+}
+
+.detalhe-label {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  color: var(--cor-texto-sec);
+}
+
+.detalhe-valor {
+  font-size: .88rem;
+  color: var(--cor-texto);
+  font-weight: 500;
+}
+
+.detalhe-valor--destaque {
+  color: var(--azul-medio);
+}
+
+/* Preferências */
+.preferencias-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.preferencia-item {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1rem;
+  background: var(--cor-fundo);
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+}
+
+.preferencia-label {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  color: var(--cor-texto-sec);
+}
+
+.preferencia-valor {
+  font-size: .9rem;
+  color: var(--cor-texto);
+  font-weight: 500;
+}
+
+.preferencias-edicao__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.campo--checkbox-group {
+  grid-column: 1 / -1;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: .25rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .85rem;
+  cursor: pointer;
+  padding: .4rem .75rem;
+  background: var(--cor-superficie);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 8px;
+  transition: border-color .2s, background .2s;
+  min-height: 44px;
+}
+
+.checkbox-label:hover {
+  border-color: var(--azul-medio);
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--azul-medio);
+  cursor: pointer;
+}
+
+.checkbox-label:has(input:checked) {
+  background: var(--cor-kpi-azul-bg);
+  border-color: var(--azul-medio);
+}
+
+.preferencias-edicao__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: .75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cor-borda);
+  grid-column: 1 / -1;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .grade-wrapper {
+    margin: 0 -1rem;
+    padding: 0 1rem;
+  }
+
+  .grade--disponibilidade th,
+  .grade--disponibilidade td {
+    min-width: 90px;
+    padding: .3rem .2rem;
+    font-size: .7rem;
+  }
+
+  .grade__hora-cabecalho {
+    min-width: 70px;
+  }
+
+  .celula-disciplina {
+    font-size: .55rem;
+    max-width: 80px;
+  }
+
+  .legenda-grid {
+    gap: 1rem;
+  }
+
+  .legenda-item {
+    font-size: .8rem;
+  }
+
+  .preferencias-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .preferencias-edicao__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checkbox-group {
+    gap: .5rem;
+  }
+
+  .checkbox-label {
+    padding: .35rem .6rem;
+    font-size: .8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .grade--disponibilidade th,
+  .grade--disponibilidade td {
+    min-width: 75px;
+    padding: .25rem .15rem;
+  }
+
+  .celula-tipo {
+    font-size: .55rem;
+    padding: .05rem .2rem;
+  }
+
+  .celula-disciplina {
+    display: none;
+  }
+}

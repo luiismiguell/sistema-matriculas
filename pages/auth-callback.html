@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Processando... — Portal Vivência</title>
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <link rel="stylesheet" href="../assets/css/auth.css" />
+  <script src="../assets/js/shared.js"></script>
+</head>
+
+<body class="auth-body">
+
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="cabecalho" role="banner">
+    <div class="nav__logo" aria-hidden="true"
+      style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      </svg>
+    </div>
+    <h1 class="cabecalho__titulo">Portal Vivência</h1>
+  </header>
+
+  <main id="main-content" class="auth-main">
+    <section class="auth-card" style="text-align:center;" aria-labelledby="callback-titulo">
+      <div class="auth-card__cabecalho" style="justify-content:center;">
+        <div class="cartao__icone cartao__icone--azul" aria-hidden="true">
+          <svg class="spin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
+            <path d="M12 2a10 10 0 0 1 10 10" stroke-opacity="1" />
+          </svg>
+        </div>
+        <div>
+          <h2 id="callback-titulo" class="auth-card__titulo">Processando...</h2>
+          <p class="auth-card__sub" id="callback-sub">Aguarde enquanto validamos seu acesso</p>
+        </div>
+      </div>
+
+      <div class="feedback" id="msg-callback" role="status" aria-live="polite" style="margin-top:1.5rem;"></div>
+
+      <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="login.html" class="btn btn--outline" id="btn-login-callback" style="display:none;">Ir para Login</a>
+        <a href="dashboard-aluno.html" class="btn btn--primario" id="btn-dashboard-callback"
+          style="display:none;">Continuar</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span class="ano-atual"></span> Portal Vivência. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script type="module" src="../assets/js/auth.js"></script>
+  <script>
+    initTheme();
+    initModals();
+    processarCallback();
+  </script>
+</body>
+
+</html>

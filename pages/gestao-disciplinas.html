@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,54 +12,53 @@
   <!-- Script anti-flash do tema (deve rodar antes do paint) -->
   <script src="../assets/js/shared.js"></script>
 </head>
+
 <body style="display:flex">
 
   <!-- Skip link para acessibilidade -->
   <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-  <!-- ── SIDEBAR ADMIN ── -->
+  <!-- ── SIDEBAR DINÂMICA ── -->
   <aside class="sidebar" id="sidebar" aria-label="Navegação do painel administrativo">
     <div class="sidebar__perfil">
-      <div class="sidebar__avatar" style="background:rgba(124,58,237,.3)">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <div class="sidebar__avatar" id="sidebar-avatar" style="background:rgba(124,58,237,.3)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
       </div>
-      <div>
-        <span class="sidebar__nome">Administrador</span>
-        <span class="sidebar__sub">admin@universidade.edu.br</span>
-        <span class="sidebar__badge sidebar__badge--admin">Admin</span>
+      <div class="sidebar__info">
+        <span class="sidebar__nome" id="sidebar-nome">Carregando…</span>
+        <span class="sidebar__sub" id="sidebar-email">—</span>
+        <span class="sidebar__badge" id="sidebar-badge">—</span>
       </div>
     </div>
-    <nav class="sidebar__nav">
-      <a href="dashboard-admin.html" class="sidebar__link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        Painel
-      </a>
-      <span class="sidebar__sep">Gestão</span>
-      <a href="gestao-cursos.html" class="sidebar__link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Cursos e Carreiras
-      </a>
-      <a href="gestao-disciplinas.html" class="sidebar__link sidebar__link--ativo" aria-current="page">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        Disciplinas
-      </a>
-      <a href="reporte-matricula.html" class="sidebar__link">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Relatórios
-      </a>
-      </nav>
+    <nav class="sidebar__nav" id="sidebar-nav">
+      <!-- Navigation links will be injected based on user role -->
+    </nav>
     <div class="sidebar__rodape">
-      <a href="../index.html" class="sidebar__link sidebar__link--sair">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <a href="#" class="sidebar__link sidebar__link--sair" onclick="fazerLogout()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
         Sair
       </a>
     </div>
   </aside>
 
-  <div class="layout">
+  <div class="layout" data-maxwidth>
     <header class="topbar">
       <button class="topbar__menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
       </button>
       <span class="topbar__titulo">Gestão de Disciplinas</span>
       <button class="btn-tema" aria-label="Ativar tema escuro" aria-pressed="false" type="button">
@@ -68,38 +68,192 @@
     </header>
     <main id="main-content" class="conteudo">
       <div class="gestao-header">
-        <div><h2 class="gestao-header__titulo">Disciplinas</h2><p class="gestao-header__sub">Cadastre cursos, professores, horários e controle de vagas.</p></div>
-        <button class="btn btn--primario" id="btn-nova-disciplina" data-modal-trigger="modal-disciplina">＋ Nova Disciplina</button>
+        <div>
+          <h2 class="gestao-header__titulo">Disciplinas</h2>
+          <p class="gestao-header__sub">Cadastre cursos, professores, horários e controle de vagas.</p>
+        </div>
+        <button class="btn btn--primario" id="btn-nova-disciplina" onclick="abrirModal()">＋ Nova
+          Disciplina</button>
       </div>
       <section class="filtros-admin cartao">
-        <input class="campo__input" id="busca-disciplina-admin" type="search" placeholder="Buscar por código, nome ou professor…" />
-        <select class="campo__select" id="filtro-curso"><option value="">Todos os cursos</option><option>Ciência da Computação</option><option>Engenharia de Software</option><option>Sistemas de Informação</option><option>Administração</option></select>
-        <select class="campo__select" id="filtro-status"><option value="">Todos os status</option><option value="ativa">Ativa</option><option value="inativa">Inativa</option></select>
+        <input class="campo__input" id="busca-disciplina-admin" type="search"
+          placeholder="Buscar por código, nome ou professor…" />
+        <select class="campo__select" id="filtro-curso">
+          <option value="">Todos os cursos</option>
+          <option>Ciência da Computação</option>
+          <option>Engenharia de Software</option>
+          <option>Sistemas de Informação</option>
+          <option>Administração</option>
+        </select>
+        <select class="campo__select" id="filtro-status">
+          <option value="">Todos os status</option>
+          <option value="ativa">Ativa</option>
+          <option value="inativa">Inativa</option>
+        </select>
       </section>
-      <section class="cartao" style="padding:0;overflow:hidden;margin-top:1rem" aria-labelledby="tabela-disciplinas-titulo">
+      <section class="cartao" style="padding:0;overflow:hidden;margin-top:1rem"
+        aria-labelledby="tabela-disciplinas-titulo">
         <h3 id="tabela-disciplinas-titulo" class="sr-only">Lista de disciplinas</h3>
-        <div class="tabela-wrapper"><table class="tabela" aria-label="Disciplinas cadastradas"><thead><tr><th scope="col">Código</th><th scope="col">Disciplina</th><th scope="col">Curso</th><th scope="col">Professor</th><th scope="col">Vagas</th><th scope="col">Horário</th><th scope="col">Status</th><th scope="col">Ações</th></tr></thead><tbody id="tabela-cursos"></tbody></table></div>
-      </div>
+        <div class="tabela-wrapper">
+          <table class="tabela" aria-label="Disciplinas cadastradas">
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Disciplina</th>
+                <th scope="col">Curso</th>
+                <th scope="col">Professor</th>
+                <th scope="col">Vagas</th>
+                <th scope="col">Horário</th>
+                <th scope="col">Status</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-cursos"></tbody>
+          </table>
+        </div>
+      </section>
       <div class="feedback oculto" id="msg-disciplina" style="margin-top:1rem"></div>
     </main>
   </div>
-  <div class="modal-overlay oculto" id="modal-disciplina" role="dialog" aria-modal="true" aria-labelledby="modal-disciplina-titulo" aria-hidden="true"><div class="modal"><div class="modal__header"><h3 class="modal__titulo" id="modal-disciplina-titulo">Nova Disciplina</h3><button class="modal__fechar" id="fechar-disciplina" aria-label="Fechar modal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
-    <form class="modal__form" id="form-disciplina">
-      <input type="hidden" id="disc-id" />
-      <div class="modal__grid">
-        <div class="campo"><label class="campo__label" for="disc-codigo">Código <span class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-codigo" required placeholder="CC101" aria-required="true" aria-describedby="erro-disc-codigo" /><span class="campo__erro" id="erro-disc-codigo" role="alert" aria-live="polite"></span></div>
-        <div class="campo"><label class="campo__label" for="disc-vagas">Vagas <span class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-vagas" type="number" min="1" required aria-required="true" aria-describedby="erro-disc-vagas" /><span class="campo__erro" id="erro-disc-vagas" role="alert" aria-live="polite"></span></div>
+
+  <div class="modal-overlay oculto" id="modal-disciplina" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__titulo" id="modal-disciplina-titulo">Nova Disciplina</h3><button class="modal__fechar"
+          id="fechar-disciplina" aria-label="Fechar modal"><svg xmlns="http://www.w3.org/2000/svg" width="20"
+            height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg></button>
       </div>
-      <div class="campo"><label class="campo__label" for="disc-nome">Nome da disciplina <span class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-nome" required placeholder="Ex.: Algoritmos" aria-required="true" aria-describedby="erro-disc-nome" /><span class="campo__erro" id="erro-disc-nome" role="alert" aria-live="polite"></span></div>
-      <div class="modal__grid"><div class="campo"><label class="campo__label" for="disc-curso">Curso <span class="sr-only">(obrigatório)</span></label><select class="campo__select" id="disc-curso" required aria-required="true" aria-describedby="erro-disc-curso"><option value="">Selecione</option><option>Ciência da Computação</option><option>Engenharia de Software</option><option>Sistemas de Informação</option><option>Administração</option></select><span class="campo__erro" id="erro-disc-curso" role="alert" aria-live="polite"></span></div><div class="campo"><label class="campo__label" for="disc-professor">Professor <span class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-professor" required placeholder="Nome do professor" aria-required="true" aria-describedby="erro-disc-professor" /><span class="campo__erro" id="erro-disc-professor" role="alert" aria-live="polite"></span></div></div>
-      <div class="modal__grid"><div class="campo"><label class="campo__label" for="disc-horario">Horário <span class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-horario" required placeholder="Seg/Qua · 19:00" aria-required="true" aria-describedby="erro-disc-horario" /><span class="campo__erro" id="erro-disc-horario" role="alert" aria-live="polite"></span></div></div>
-      <div class="campo"><label class="campo__label" for="disc-status">Status</label><select class="campo__select" id="disc-status" aria-describedby="erro-disc-status"><option value="ativa">Ativa</option><option value="inativa">Inativa</option></select><span class="campo__erro" id="erro-disc-status" role="alert" aria-live="polite"></span></div>
-      <div class="modal__acoes"><button type="button" class="btn btn--outline" id="cancelar-disciplina" data-modal-close>Cancelar</button><button class="btn btn--primario" type="submit"><span class="btn__texto">Salvar disciplina</span><span class="btn__spinner oculto" aria-hidden="true"></span></button></div>
-    </form></div></div>
-  <div class="overlay" id="overlay"></div><script src="../assets/js/gestao-disciplinas.js"></script>
+      <form class="modal__form" id="form-disciplina">
+        <input type="hidden" id="disc-id" />
+        <div class="modal__grid">
+          <div class="campo"><label class="campo__label" for="disc-codigo">Código <span
+                class="sr-only">(gerado automaticamente)</span></label><input class="campo__input" id="disc-codigo"
+              placeholder="CC101" aria-required="true" aria-describedby="erro-disc-codigo" /><span class="campo__erro"
+              id="erro-disc-codigo" role="alert" aria-live="polite"></span></div>
+          <div class="campo"><label class="campo__label" for="disc-vagas">Vagas <span
+                class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-vagas" type="number"
+              min="1" required aria-required="true" aria-describedby="erro-disc-vagas" /><span class="campo__erro"
+              id="erro-disc-vagas" role="alert" aria-live="polite"></span></div>
+          <div class="campo"><label class="campo__label" for="disc-total">Vagas Totais <span
+                class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-total" type="number"
+              min="1" required aria-required="true" aria-describedby="erro-disc-total" /><span class="campo__erro"
+              id="erro-disc-total" role="alert" aria-live="polite"></span></div>
+        </div>
+        <div class="campo"><label class="campo__label" for="disc-nome">Nome da disciplina <span
+              class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-nome" required
+            placeholder="Ex.: Algoritmos" aria-required="true" aria-describedby="erro-disc-nome" /><span
+            class="campo__erro" id="erro-disc-nome" role="alert" aria-live="polite"></span></div>
+        <div class="modal__grid">
+          <div class="campo"><label class="campo__label" for="disc-curso">Curso <span
+                class="sr-only">(obrigatório)</span></label><select class="campo__select" id="disc-curso" required
+              aria-required="true" aria-describedby="erro-disc-curso">
+              <option value="">Selecione</option>
+              <option>Ciência da Computação</option>
+              <option>Engenharia de Software</option>
+              <option>Sistemas de Informação</option>
+              <option>Administração</option>
+            </select><span class="campo__erro" id="erro-disc-curso" role="alert" aria-live="polite"></span></div>
+          <div class="campo"><label class="campo__label" for="disc-professor">Professor <span
+                class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-professor" required
+              placeholder="Nome do professor" aria-required="true" aria-describedby="erro-disc-professor" /><span
+            class="campo__erro" id="erro-disc-professor" role="alert" aria-live="polite"></span></div>
+        </div>
+        <div class="modal__grid">
+<div class="campo"><label class="campo__label" for="disc-periodo">Período <span
+                class="sr-only">(obrigatório)</span></label><select class="campo__select" id="disc-periodo" required
+              aria-required="true" aria-describedby="erro-disc-periodo">
+              <option value="">Selecione</option>
+              <option value="1">1º Período</option>
+              <option value="2">2º Período</option>
+              <option value="3">3º Período</option>
+              <option value="4">4º Período</option>
+              <option value="5">5º Período</option>
+              <option value="6">6º Período</option>
+            </select><span class="campo__erro" id="erro-disc-periodo" role="alert" aria-live="polite"></span></div>
+          <div class="campo"><label class="campo__label" for="disc-horario">Horário (legado) <span
+                class="sr-only">(obrigatório)</span></label><input class="campo__input" id="disc-horario" required
+              placeholder="Seg/Qua · 19:00-21:00" aria-required="true" aria-describedby="erro-disc-horario" /><span
+            class="campo__erro" id="erro-disc-horario" role="alert" aria-live="polite"></span></div>
+</div>
+        <div class="campo"><label class="campo__label" for="disc-status">Status</label><select class="campo__select"
+            id="disc-status" aria-describedby="erro-disc-status">
+            <option value="ativa">Ativa</option>
+            <option value="inativa">Inativa</option>
+          </select><span class="campo__erro" id="erro-disc-status" role="alert" aria-live="polite"></span></div>
+        
+        <fieldset class="campo campo--grupo">
+          <legend class="campo__label">Horário das Aulas</legend>
+          <div class="modal__grid">
+            <div class="campo">
+              <label class="campo__label" for="disc-horario-inicio">Início <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="time" id="disc-horario-inicio" required aria-required="true" aria-describedby="erro-disc-horario-inicio" />
+              <span class="campo__erro" id="erro-disc-horario-inicio" role="alert" aria-live="polite"></span>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="disc-horario-fim">Fim <span class="sr-only">(obrigatório)</span></label>
+              <input class="campo__input" type="time" id="disc-horario-fim" required aria-required="true" aria-describedby="erro-disc-horario-fim" />
+              <span class="campo__erro" id="erro-disc-horario-fim" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+        </fieldset>
+        
+        <div class="campo"><label class="campo__label" for="disc-dias">Dias da semana <span class="sr-only">(obrigatório)</span></label>
+          <div class="dias-semana-checkboxes" id="disc-dias-checkboxes" role="group" aria-label="Dias da semana">
+            <label class="dia-checkbox"><input type="checkbox" value="Segunda" /> Segunda</label>
+            <label class="dia-checkbox"><input type="checkbox" value="Terça" /> Terça</label>
+            <label class="dia-checkbox"><input type="checkbox" value="Quarta" /> Quarta</label>
+            <label class="dia-checkbox"><input type="checkbox" value="Quinta" /> Quinta</label>
+            <label class="dia-checkbox"><input type="checkbox" value="Sexta" /> Sexta</label>
+            <label class="dia-checkbox"><input type="checkbox" value="Sábado" /> Sábado</label>
+          </div>
+          <input type="hidden" id="disc-dias" />
+          <span class="campo__erro" id="erro-disc-dias" role="alert" aria-live="polite"></span>
+        </div>
+        
+        <div class="campo"><label class="campo__label" for="disc-sala">Sala</label><input class="campo__input" type="text" id="disc-sala" placeholder="Ex.: 302" aria-describedby="erro-disc-sala" /><span class="campo__erro" id="erro-disc-sala" role="alert" aria-live="polite"></span></div>
+        
+        <fieldset class="campo campo--grupo">
+          <legend class="campo__label">Requisitos de Inscrição</legend>
+          <div class="modal__grid">
+            <div class="campo">
+              <label class="campo__label" for="disc-idade-min">Idade mínima</label>
+              <input class="campo__input" type="number" id="disc-idade-min" min="0" max="120" placeholder="Ex.: 60" aria-describedby="erro-disc-idade-min" />
+              <span class="campo__erro" id="erro-disc-idade-min" role="alert" aria-live="polite"></span>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="disc-idade-max">Idade máxima</label>
+              <input class="campo__input" type="number" id="disc-idade-max" min="0" max="120" placeholder="Ex.: 90" aria-describedby="erro-disc-idade-max" />
+              <span class="campo__erro" id="erro-disc-idade-max" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="campo campo--checkbox">
+            <label class="campo__label" for="disc-exige-laudo">
+              <input type="checkbox" id="disc-exige-laudo" />
+              <span>Exige laudo médico para inscrição</span>
+            </label>
+          </div>
+        </fieldset>
+        
+        <div class="modal__acoes"><button type="button" class="btn btn--outline" id="cancelar-disciplina"
+            data-modal-close>Cancelar</button><button class="btn btn--primario" type="submit"><span
+              class="btn__texto">Salvar disciplina</span><span class="btn__spinner oculto"
+              aria-hidden="true"></span></button></div>
+      </form>
+    </div>
+  </div>
+<div class="overlay" id="overlay"></div>
+  <!-- Supabase Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/gestao-disciplinas.js"></script>
   <script>
     initTheme();
-    initSidebar();
     initModals();
+    carregarCursosParaSelect();
   </script>
-</body></html>
+</body>
+</html>

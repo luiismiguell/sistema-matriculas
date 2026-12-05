@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Superusuário — Portal Vivência</title>
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard-funcionario.css" />
+  <script src="../assets/js/shared.js"></script>
+</head>
+
+<body style="display:flex">
+
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- ── SIDEBAR SUPERUSUÁRIO ── -->
+  <aside class="sidebar" id="sidebar" aria-label="Navegação do superusuário">
+    <div class="sidebar__perfil">
+      <div class="sidebar__avatar" id="sidebar-avatar" style="background:rgba(220,38,38,.2)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+      </div>
+      <div class="sidebar__info">
+        <span class="sidebar__nome" id="sidebar-nome">Carregando…</span>
+        <span class="sidebar__sub" id="sidebar-email">—</span>
+        <span class="sidebar__badge sidebar__badge--super" id="sidebar-badge">—</span>
+      </div>
+    </div>
+    <nav class="sidebar__nav" id="sidebar-nav">
+      <!-- Navigation links will be injected based on user role -->
+    </nav>
+    <div class="sidebar__rodape">
+      <a href="#" class="sidebar__link sidebar__link--sair" onclick="fazerLogout()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        Sair
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── LAYOUT ── -->
+  <div class="layout" data-maxwidth>
+    <header class="topbar">
+      <button class="topbar__menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <span class="topbar__titulo">Painel Superusuário</span>
+      <button class="btn-tema" aria-label="Ativar tema escuro" aria-pressed="false" type="button">
+        <span class="btn-tema__icone" aria-hidden="true">🌙</span>
+        <span class="btn-tema__texto">Tema escuro</span>
+      </button>
+    </header>
+
+    <main id="main-content" class="conteudo">
+
+      <section class="banner" style="background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 100%);">
+        <div>
+          <p class="banner__saudacao" id="banner-saudacao">Olá, Superusuário…</p>
+          <h2 class="banner__titulo">Controle Total do Sistema</h2>
+          <span class="banner__sub">Gestão irrestrita de usuários, permissões e auditoria</span>
+        </div>
+      </section>
+
+      <!-- KPIS GLOBAIS -->
+      <section class="kpis kpis--dashboard">
+        <div class="kpi kpi--wide">
+          <div class="kpi__icone kpi__icone--azul">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="kpi-total-usuarios"><span class="skeleton"></span></span>
+            <span class="kpi__label">Total de Usuários</span>
+          </div>
+        </div>
+        <div class="kpi kpi--wide">
+          <div class="kpi__icone kpi__icone--roxo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="kpi-total-cursos"><span class="skeleton"></span></span>
+            <span class="kpi__label">Cursos Ativos</span>
+          </div>
+        </div>
+        <div class="kpi kpi--wide">
+          <div class="kpi__icone kpi__icone--laranja">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="kpi-total-matriculas"><span class="skeleton"></span></span>
+            <span class="kpi__label">Matrículas Confirmadas</span>
+          </div>
+        </div>
+        <div class="kpi kpi--wide">
+          <div class="kpi__icone kpi__icone--verde">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+          </div>
+          <div class="kpi__dados">
+            <span class="kpi__valor" id="kpi-edicoes-pendentes"><span class="skeleton"></span></span>
+            <span class="kpi__label">Notificações / Alertas</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- GESTÃO COMPLETA DE USUÁRIOS -->
+      <section class="cartao" style="margin-top: 1.5rem;" aria-labelledby="usuarios-titulo">
+        <div class="secao-header"
+          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <h3 id="usuarios-titulo" class="secao__titulo" style="margin:0;">Gestão Completa de Usuários</h3>
+          <button type="button" class="btn btn--primario" data-modal-trigger="modal-usuario"
+            onclick="abrirModalNovoUsuario()">
+            + Novo Usuário
+          </button>
+        </div>
+
+        <div style="display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap;">
+          <input class="campo__input" type="text" id="filtro-busca" placeholder="Buscar por nome ou e-mail…"
+            style="flex:1; min-width:250px;" />
+          <select class="campo__select" id="filtro-role" style="width:200px;">
+            <option value="">Todos os perfis</option>
+            <option value="aluno">Aluno</option>
+            <option value="professor">Professor</option>
+            <option value="funcionario">Funcionário</option>
+            <option value="superusuario">Superusuário</option>
+          </select>
+        </div>
+
+        <div class="tabela-wrapper" style="margin-top: 1rem;">
+          <table class="tabela" aria-label="Lista de usuários cadastrados">
+            <thead>
+              <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Perfil (Role)</th>
+                <th scope="col">Telefone</th>
+                <th scope="col" style="text-align: right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-usuarios">
+              <tr>
+                <td colspan="5" class="tabela__vazio">Carregando usuários…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NOTIFICAÇÕES DE MUDANÇAS DE PERFIL -->
+      <section class="cartao" style="margin-top: 1.5rem;" aria-labelledby="auditoria-titulo">
+        <h3 id="auditoria-titulo" class="secao__titulo">Alertas e Alterações Recentes de Funcionários</h3>
+        <div class="tabela-wrapper" style="margin-top: 1rem;">
+          <table class="tabela" aria-label="Auditoria de alterações">
+            <thead>
+              <tr>
+                <th scope="col">Data/Hora</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Mensagem</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-auditoria">
+              <tr>
+                <td colspan="3" class="tabela__vazio">Nenhum alerta recente.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MENSAGENS DE ALUNOS (CONTATO COORDENAÇÃO) -->
+      <section class="cartao" style="margin-top: 1.5rem;" aria-labelledby="mensagens-titulo">
+        <h3 id="mensagens-titulo" class="secao__titulo">Mensagens de Alunos — Contato Coordenação</h3>
+        <div id="lista-mensagens-alunos" role="feed" aria-label="Mensagens enviadas por alunos">
+          <p class="tabela__vazio" style="padding:1rem;">Carregando mensagens…</p>
+        </div>
+      </section>
+
+      <!-- GESTÃO DE DISCIPLINAS -->
+      <section class="cartao" style="margin-top: 1.5rem;" aria-labelledby="disciplinas-gestao-titulo">
+        <h3 id="disciplinas-gestao-titulo" class="secao__titulo">Gestão de Disciplinas</h3>
+        <div style="display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap;">
+          <input class="campo__input" type="text" id="busca-disciplina-admin" placeholder="Buscar por código, nome ou professor…"
+            style="flex:1; min-width:250px;" />
+          <select class="campo__select" id="filtro-curso-disciplinas">
+            <option value="">Todos os cursos</option>
+          </select>
+          <select class="campo__select" id="filtro-status-disciplinas">
+            <option value="">Todos os status</option>
+            <option value="ativa">Ativa</option>
+            <option value="inativa">Inativa</option>
+          </select>
+        </div>
+        <div class="tabela-wrapper" style="margin-top: 1rem;">
+          <table class="tabela" aria-label="Disciplinas cadastradas">
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Disciplina</th>
+                <th scope="col">Curso</th>
+                <th scope="col">Professor</th>
+                <th scope="col">Vagas</th>
+                <th scope="col">Horário</th>
+                <th scope="col">Status</th>
+                <th scope="col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-disciplinas-gestao">
+              <tr>
+                <td colspan="8" class="tabela__vazio">Carregando disciplinas…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="feedback oculto" id="msg-disciplinas-gestao" style="margin-top:1rem"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MODAL DE EDIÇÃO / CRIAÇÃO DE USUÁRIO -->
+  <div class="modal-overlay oculto" id="modal-usuario" role="dialog" aria-modal="true"
+    aria-labelledby="modal-usuario-titulo">
+    <div class="modal">
+      <header class="modal__header">
+        <h3 class="modal__titulo" id="modal-usuario-titulo">Gerenciar Usuário</h3>
+        <button class="modal__fechar" aria-label="Fechar" data-modal-close>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+      <form class="modal__form" id="form-usuario" novalidate>
+        <input type="hidden" id="usuario-id" />
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="user-nome">Nome Completo</label>
+          <input class="campo__input" type="text" id="user-nome" required />
+        </div>
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="user-email">E-mail</label>
+          <input class="campo__input" type="email" id="user-email" required />
+        </div>
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="user-telefone">Telefone</label>
+          <input class="campo__input" type="text" id="user-telefone" />
+        </div>
+        <div class="campo" style="margin-bottom: 1rem;">
+          <label class="campo__label" for="user-role">Perfil (Role)</label>
+          <select class="campo__select" id="user-role" required>
+            <option value="aluno">Aluno</option>
+            <option value="professor">Professor</option>
+            <option value="funcionario">Funcionário</option>
+            <option value="superusuario">Superusuário</option>
+          </select>
+        </div>
+        <div class="modal__acoes">
+          <button type="button" class="btn btn--outline" data-modal-close>Cancelar</button>
+          <button type="submit" class="btn btn--primario" id="btn-salvar-usuario">Salvar Alterações</button>
+        </div>
+        <div class="feedback oculto" id="msg-usuario" role="status" style="margin-top:1rem;"></div>
+      </form>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/dashboard-superusuario.js"></script>
+  <script>
+    initTheme();
+    initModals();
+  </script>
+</body>
+</html>
