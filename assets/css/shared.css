@@ -739,72 +739,39 @@ textarea:focus-visible,
 .tabela-wrapper {
   width: 100%;
   box-sizing: border-box;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tabela {
   width: 100%;
+  min-width: 600px;
   border-collapse: collapse;
-  font-size: .78rem;
+  font-size: .82rem;
   box-sizing: border-box;
-  table-layout: fixed;
+  table-layout: auto;
 }
 
 .tabela th {
   text-align: left;
-  padding: .5rem .6rem;
-  font-size: .68rem;
+  padding: .65rem .85rem;
+  font-size: .7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .3px;
   color: var(--cor-texto-sec);
   background: var(--cor-superficie2);
-  border-bottom: 1px solid var(--cor-borda);
+  border-bottom: 2px solid var(--cor-borda);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 140px;
 }
 
 .tabela td {
-  padding: .5rem .6rem;
-  font-size: .78rem;
+  padding: .7rem .85rem;
+  font-size: .82rem;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 140px;
-}
-
-.tabela th:first-child,
-.tabela td:first-child {
-  max-width: 80px;
-}
-
-.tabela th:nth-child(2),
-.tabela td:nth-child(2) {
-  max-width: 200px;
-}
-
-.tabela th:nth-child(3),
-.tabela td:nth-child(3) {
-  max-width: 140px;
-}
-
-.tabela th:nth-child(4),
-.tabela td:nth-child(4) {
-  max-width: 140px;
-}
-
-.tabela th:nth-child(5),
-.tabela td:nth-child(5) {
-  max-width: 100px;
-  text-align: center;
-}
-
-.tabela td {
-  padding: .7rem .75rem;
-  border-bottom: 1px solid var(--cor-borda);
   vertical-align: middle;
   color: var(--cor-texto);
+  border-bottom: 1px solid var(--cor-borda);
 }
 
 .tabela tbody tr:last-child td {
@@ -818,11 +785,37 @@ textarea:focus-visible,
 .tabela__vazio {
   text-align: center;
   color: var(--cor-texto-sec);
-  padding: 2rem !important;
+  padding: 2.5rem 1rem !important;
   font-style: italic;
 }
 
-/* Otimização de larguras para tabela de matrícula */
+/* Coluna de ações - largura mínima para botões */
+.tabela td:last-child,
+.tabela th:last-child {
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+/* Botões dentro de tabelas */
+.tabela .btn {
+  white-space: nowrap;
+  padding: .45rem .85rem;
+  font-size: .78rem;
+}
+
+.tabela .btn--pequeno {
+  padding: .35rem .7rem;
+  font-size: .75rem;
+  min-height: 36px;
+}
+
+/* Badge dentro de tabela */
+.tabela .badge {
+  font-size: .7rem;
+  padding: .2rem .55rem;
+}
+
+/* Otimização de larguras para tabela de matrícula (página matricula.html) */
 .tabela thead th:nth-child(1),
 .tabela tbody td:nth-child(1) { width: 44px; padding-left: .5rem; padding-right: .5rem; } /* checkbox */
 .tabela thead th:nth-child(2),
@@ -1386,6 +1379,73 @@ textarea:focus-visible,
 /* Botão de tema em fundos escuros (cabeçalho das páginas de auth) */
 .cabecalho .btn-tema {
   color: #fff;
+}
+
+/* Topbar mobile - tema button visibility */
+.topbar .btn-tema {
+  color: #fff;
+}
+
+/* Melhorias para inputs e selects no modo escuro */
+[data-theme="dark"] .campo__input,
+[data-theme="dark"] .campo__select {
+  background: var(--cor-superficie);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+[data-theme="dark"] .campo__input:focus,
+[data-theme="dark"] .campo__select:focus {
+  border-color: var(--cor-foco);
+  box-shadow: 0 0 0 3px var(--cor-foco-anel);
+}
+
+/* Melhorias para modais no modo escuro */
+[data-theme="dark"] .modal {
+  background: var(--cor-superficie);
+  border-color: var(--cor-borda);
+  box-shadow: 0 20px 60px var(--cor-sombra);
+}
+
+[data-theme="dark"] .modal__header {
+  background: var(--cor-superficie2);
+  border-bottom-color: var(--cor-borda);
+}
+
+/* Melhorias para dropdowns/selects no modo escuro */
+[data-theme="dark"] select {
+  background: var(--cor-superficie);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+/* Scrollbar styling para tema escuro */
+[data-theme="dark"] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--cor-superficie2);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--cor-borda);
+  border-radius: 4px;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-texto-sec);
+}
+
+/* Focus melhorado para tabelas */
+.tabela td:focus-within {
+  outline: none;
+}
+
+.tabela .btn:focus-visible {
+  outline: 3px solid var(--cor-foco);
+  outline-offset: 2px;
 }
 
 /* ── VARIÁVEL TÍTULO MODAL ── */

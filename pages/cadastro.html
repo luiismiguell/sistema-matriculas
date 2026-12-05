@@ -111,6 +111,14 @@
           <span class="campo__erro" id="erro-cad-confirmar" role="alert" aria-live="polite"></span>
         </div>
 
+        <div class="campo" id="campo-curso-cadastro">
+          <label class="campo__label" for="cad-curso">Curso <span class="sr-only">(obrigatório)</span></label>
+          <select class="campo__select" id="cad-curso" required aria-required="true" aria-describedby="erro-cad-curso">
+            <option value="">Selecione seu curso</option>
+          </select>
+          <span class="campo__erro" id="erro-cad-curso" role="alert" aria-live="polite"></span>
+        </div>
+
         <button type="submit" class="btn btn--primario" id="btn-cadastro" style="width:100%;margin-top:.25rem">
           <span class="btn__texto">Criar Conta</span>
           <span class="btn__spinner oculto" aria-hidden="true"></span>
@@ -133,7 +141,9 @@
   <script type="module" src="../assets/js/auth.js"></script>
   <script>
     initTheme();
+    initModals();
     initToggleSenha();
+    if (document.getElementById('cad-curso')) carregarCursosNoSelect();
   </script>
 </body>
 

@@ -97,7 +97,7 @@
     periodoAlvo = urlParams.get('periodo');
 
     if (!discId) {
-      mostrarFeedback('Nenhuma disciplina selecionada. <a href="matricula.html">Voltar à matrícula</a>.', 'erro');
+      mostrarFeedback('Nenhuma disciplina selecionada. <a href="dashboard-aluno.html">Voltar à página inicial</a>.', 'erro');
       return;
     }
 
@@ -109,7 +109,7 @@
       .maybeSingle();
 
     if (dErr || !d) {
-      mostrarFeedback('Disciplina não encontrada. <a href="matricula.html">Voltar à matrícula</a>.', 'erro');
+      mostrarFeedback('Disciplina não encontrada. <a href="dashboard-aluno.html">Voltar à página inicial</a>.', 'erro');
       return;
     }
     disciplina = d;
@@ -283,7 +283,7 @@
 
       fecharModais();
       mostrarFeedback('<strong>✓ Solicitação registrada.</strong> A coordenação foi notificada. Redirecionando…', 'sucesso');
-      setTimeout(() => { window.location.href = 'matricula.html'; }, 2000);
+      setTimeout(() => { window.location.href = 'dashboard-aluno.html'; }, 2000);
     } catch (err) {
       console.error('Erro ao cancelar:', err);
       mostrarFeedback('Erro: ' + escapar(err.message || 'tente novamente'), 'erro');

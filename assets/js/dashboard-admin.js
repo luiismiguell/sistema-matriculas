@@ -20,12 +20,19 @@ async function carregarDados() {
       return;
     }
 
-    // Load user profile for sidebar avatar
+    // Load user profile for sidebar avatar and role check
     const { data: profile } = await supabaseClient
       .from('profiles')
-      .select('nome, url_foto')
+      .select('nome, url_foto, role')
       .eq('id', user.id)
       .single();
+
+    if (!profile || (profile.role !== 'admin' && profile.role !== 'superusuario')) {
+      alert('Acesso restrito a administradores.');
+      window.location.href = 'login.html';
+      return;
+    }
+
     if (profile) {
       document.getElementById('sidebar-nome').textContent = profile.nome || 'Admin';
       atualizarSidebarAvatar(profile);

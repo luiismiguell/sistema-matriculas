@@ -429,3 +429,18 @@ window.toggleTheme = toggleTheme;
 window.getCurrentTheme = getCurrentTheme;
 window.setTheme = setTheme;
 window.atualizarSidebarAvatar = atualizarSidebarAvatar;
+
+/* ── LOGOUT ── */
+async function fazerLogout() {
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) throw error;
+  } catch (err) {
+    console.error('Erro ao fazer logout:', err);
+  } finally {
+    // Sempre redirecionar mesmo se houver erro
+    window.location.href = '../index.html';
+  }
+}
+
+window.fazerLogout = fazerLogout;

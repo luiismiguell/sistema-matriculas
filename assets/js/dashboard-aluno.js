@@ -12,6 +12,17 @@ const avisosFallback = `\
   </div>
 `;
 
+// Controle de operações em andamento (único Set)
+const matriculasEmProcessamento = new Set();
+
+// Obtém o período atual no formato ANO.SEMESTRE
+function getPeriodoAtual() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const sem = now.getMonth() < 6 ? 1 : 2;
+  return `${year}.${sem}`;
+}
+
 async function carregarDados() {
   try {
     const { data: { user } } = await supabaseClient.auth.getUser();
@@ -22,7 +33,7 @@ async function carregarDados() {
 
     const { data: profile, error: profileError } = await supabaseClient
       .from('profiles')
-      .select('nome, matricula, curso_id, url_foto')
+      .select('nome, matricula, curso_id, url_foto, cpf, data_nascimento')
       .eq('id', user.id)
       .single();
 
@@ -31,6 +42,13 @@ async function carregarDados() {
       document.getElementById('sidebar-nome').textContent = 'Erro';
       document.getElementById('sidebar-matricula').textContent = '';
       document.getElementById('banner-saudacao').textContent = 'Olá, Usuário!';
+      return;
+    }
+
+    // Verificar se dados essenciais estão completos
+    if (!profile.cpf || !profile.data_nascimento) {
+      // Redirecionar para completar dados
+      window.location.href = 'completar-dados.html';
       return;
     }
 
@@ -49,7 +67,10 @@ async function carregarDados() {
     document.getElementById('banner-saudacao').textContent = saudacao() + ', ' + nome + '!';
 
     // Carregar matrículas + alertas de situação
-    await carregarMatriculasEAlertas(user.id, profile);
+    await carregarMatriculasEAlertas(user, profile);
+
+    // Carregar disciplinas disponíveis para nova matrícula
+    await carregarDisciplinasDisponiveis(user);
 
     let avisosData = null;
     try {
@@ -74,33 +95,44 @@ async function carregarDados() {
   }
 }
 
-async function carregarMatriculasEAlertas(userId, profile) {
-  // Matrículas confirmadas
+async function carregarMatriculasEAlertas(user, profile) {
+  if (!user) {
+    console.warn('Usuário não autenticado em carregarMatriculasEAlertas');
+    return;
+  }
+
+  // Matrículas com todos os status
   const { data: matriculas, error: matError } = await supabaseClient
     .from('matriculas')
     .select(`
+      id,
       disciplina_id,
       periodo_letivo,
       status,
+      motivo_rejeicao,
       disciplinas (nome, horario, dias_semana, curso_id, codigo, professor)
     `)
-    .eq('aluno_id', userId)
-    .eq('status', 'confirmada')
+    .eq('aluno_id', user.id)
+    .in('status', ['pendente', 'confirmada', 'rejeitada', 'cancelada'])
     .order('periodo_letivo');
 
-  if (matError && matError.code !== 'PGRST116') throw matError;
+  if (matError && matError.code !== 'PGRST116') {
+    console.error('Erro ao carregar matrículas:', matError);
+  }
 
   const cursosMatriculadas = (matriculas && matriculas.length) || 0;
-  const valMat = document.getElementById('val-cursos-matriculadas');
+  const valMat = document.getElementById('val-matriculadas');
   if (valMat) valMat.textContent = cursosMatriculadas;
 
   // Histórico para KPIs
   const { data: hist, error: histError } = await supabaseClient
     .from('historico_disciplinas')
     .select('total_aulas, aulas_concluidas')
-    .eq('aluno_id', userId);
+    .eq('aluno_id', user.id);
 
-  if (histError && histError.code !== 'PGRST116') throw histError;
+  if (histError && histError.code !== 'PGRST116') {
+    console.error('Erro ao carregar histórico:', histError);
+  }
 
   let totalAulas = 0;
   let totalAulasConcluidas = 0;
@@ -147,6 +179,9 @@ async function carregarMatriculasEAlertas(userId, profile) {
     document.getElementById('banner-curso').textContent = 'Selecione um curso';
   }
 
+  // Carregar disciplinas do curso do aluno
+  await carregarDisciplinasDoCurso(user, cursoId);
+
   // Populate UI sections
   if (matriculas && matriculas.length > 0) {
     const proxima = matriculas[0];
@@ -155,19 +190,23 @@ async function carregarMatriculasEAlertas(userId, profile) {
       valProxima.textContent = proxima.disciplinas.dias_semana + ' ' + proxima.disciplinas.horario + ' — ' + proxima.disciplinas.nome;
     }
 
-    // Populate "Cursos do Período Atual" table
+    // Populate "Minhas Matrículas" table
     const tbody = document.getElementById('cursos-periodo');
     if (tbody) {
       tbody.innerHTML = matriculas.map(m => {
         const d = m.disciplinas;
         if (!d) return '';
-        const statusLabel = m.status === 'confirmada' ? 'Confirmada' : m.status;
+        const statusBadge = getStatusBadge(m.status);
+        const motivo = m.motivo_rejeicao ? `<span class="motivo-rejeicao">${escaparHTML(m.motivo_rejeicao)}</span>` : '—';
+        const acao = getAcaoMatricula(m);
         return `<tr>
           <td>${d.codigo || '—'}</td>
           <td>${d.nome || '—'}</td>
           <td>${d.professor || '—'}</td>
           <td>${d.dias_semana || '—'} ${d.horario || ''}</td>
-          <td><span class="badge badge--verde">${statusLabel}</span></td>
+          <td>${statusBadge}</td>
+          <td>${motivo}</td>
+          <td>${acao}</td>
         </tr>`;
       }).join('');
     }
@@ -192,47 +231,95 @@ async function carregarMatriculasEAlertas(userId, profile) {
       if (matriculas[0].periodo_letivo) {
         periodoTexto.textContent = matriculas[0].periodo_letivo;
       } else {
-        const now = new Date();
-        const year = now.getFullYear();
-        const sem = now.getMonth() < 6 ? 1 : 2;
-        periodoTexto.textContent = `${year}.${sem}`;
+        periodoTexto.textContent = getPeriodoAtual();
       }
     }
   } else {
     // No matriculas - show empty states
     const tbody = document.getElementById('cursos-periodo');
-    if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="tabela__vazio">Nenhuma matrícula confirmada</td></tr>';
+    if (tbody) tbody.innerHTML = '<tr><td colspan="7" class="tabela__vazio">Nenhuma matrícula encontrada</td></tr>';
     const proximasDiv = document.getElementById('proximas-aulas');
     if (proximasDiv) proximasDiv.innerHTML = '<p class="tabela__vazio">Nenhuma aula agendada</p>';
     // Set period from current date
     const periodoTexto = document.getElementById('periodo-texto');
     if (periodoTexto) {
-      const now = new Date();
-      const year = now.getFullYear();
-      const sem = now.getMonth() < 6 ? 1 : 2;
-      periodoTexto.textContent = `${year}.${sem}`;
+      periodoTexto.textContent = getPeriodoAtual();
     }
   }
 
   // Carregar alertas de matrícula (pendentes, rematrícula, rejeitadas)
-  await carregarAlertasMatricula(userId);
+  await carregarAlertasMatricula(user);
 }
 
-function getPeriodoAtual() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const sem = now.getMonth() < 6 ? 1 : 2;
-  return `${year}.${sem}`;
+// Carregar disciplinas do curso do aluno
+async function carregarDisciplinasDoCurso(user, cursoId) {
+  if (!user) return;
+
+  try {
+    const { data: disciplinas, error } = await supabaseClient
+      .from('disciplinas')
+      .select('id, codigo, nome, professor, horario, dias_semana, periodo, status')
+      .eq('curso_id', cursoId)
+      .eq('status', 'ativa')
+      .order('periodo')
+      .order('nome');
+
+    if (error) throw error;
+
+    const tbody = document.getElementById('disciplinas-curso');
+    if (!tbody) return;
+
+    if (!disciplinas || disciplinas.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="tabela__vazio">Nenhuma disciplina disponível para este curso</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = disciplinas.map(d => `
+      <tr>
+        <td>${d.codigo || '—'}</td>
+        <td>${d.nome || '—'}</td>
+        <td>${d.professor || '—'}</td>
+        <td>${d.dias_semana || '—'} ${d.horario || ''}</td>
+        <td><span class="badge badge--azul">${d.periodo || '—'}º período</span></td>
+      </tr>
+    `).join('');
+  } catch (err) {
+    console.error('Erro ao carregar disciplinas do curso:', err);
+    const tbody = document.getElementById('disciplinas-curso');
+    if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="tabela__vazio">Erro ao carregar disciplinas</td></tr>';
+  }
 }
 
-function proximoPeriodo(periodo) {
-  if (!periodo || !periodo.match(/^\d{4}\.[12]$/)) return null;
-  const [ano, sem] = periodo.split('.').map(Number);
-  if (sem === 1) return `${ano}.2`;
-  return `${ano + 1}.1`;
+function getStatusBadge(status) {
+  switch (status) {
+    case 'confirmada':
+      return '<span class="badge badge--verde">✓ Confirmada</span>';
+    case 'pendente':
+      return '<span class="badge badge--laranja">⏳ Pendente</span>';
+    case 'rejeitada':
+      return '<span class="badge badge--vermelho">✗ Rejeitada</span>';
+    case 'cancelada':
+      return '<span class="badge badge--cinza">○ Cancelada</span>';
+    default:
+      return `<span class="badge badge--cinza">${status}</span>`;
+  }
 }
 
-async function carregarAlertasMatricula(userId) {
+function getAcaoMatricula(m) {
+  if (m.status === 'pendente' || m.status === 'confirmada') {
+    const matriculaId = m.id.replace(/'/g, "\\'");
+    return `<button class="btn btn--pequeno btn--outline" onclick="cancelarMatricula('${matriculaId}')">Cancelar</button>`;
+  }
+  return '—';
+}
+
+
+async function carregarAlertasMatricula(user) {
+  if (!user) {
+    console.warn('Usuário não autenticado em carregarAlertasMatricula');
+    return;
+  }
+
   try {
     // Tentar usar a view vw_situacao_matriculas_aluno
     let situacao = [];
@@ -254,7 +341,7 @@ async function carregarAlertasMatricula(userId) {
           disciplina_id,
           disciplinas (nome, codigo, curso_id, cursos (nome, dias_antecedencia_rematricula))
         `)
-        .eq('aluno_id', userId)
+        .eq('aluno_id', user.id)
         .in('status', ['confirmada', 'pendente', 'rejeitada', 'cancelada'])
         .order('periodo_letivo', { ascending: false });
 
@@ -266,14 +353,14 @@ async function carregarAlertasMatricula(userId) {
         const periodo = m.periodo_letivo;
         const proximo = proximoPeriodo(periodo);
         const temRematricula = m.status === 'confirmada' && proximo && !(
-          (mats || []).some(m2 => 
-            m2.aluno_id === userId && 
-            m2.periodo_letivo === proximo && 
+          (mats || []).some(m2 =>
+            m2.aluno_id === user.id &&
+            m2.periodo_letivo === proximo &&
             m2.disciplina_id === m.disciplina_id &&
             ['confirmada', 'pendente'].includes(m2.status)
           )
         );
-        
+
         let mesesDesde = null;
         if (periodo && periodo.match(/^\d{4}\.[12]$/)) {
           const [ano, sem] = periodo.split('.').map(Number);
@@ -284,7 +371,7 @@ async function carregarAlertasMatricula(userId) {
         }
 
         return {
-          aluno_id: userId,
+          aluno_id: user.id,
           periodo_letivo: periodo,
           matricula_id: m.id,
           status: m.status,
@@ -378,12 +465,12 @@ function renderizarAlertasDashboard(pendentes, rejeitadas, rematriculas) {
 }
 
 function atualizarBadgeMatricula(totalAlertas) {
-  // Adicionar badge no link "Matrícula" do sidebar se houver alertas
-  const linkMatricula = document.querySelector('.sidebar__link[href="matricula.html"]');
-  if (!linkMatricula) return;
+  // Adicionar badge no link "Minhas Disciplinas" do sidebar se houver alertas de matrícula
+  const linkDisciplinas = document.querySelector('.sidebar__link[href="disciplinas.html"]');
+  if (!linkDisciplinas) return;
 
   // Remover badge existente
-  const existingBadge = linkMatricula.querySelector('.sidebar__badge-alerta');
+  const existingBadge = linkDisciplinas.querySelector('.sidebar__badge-alerta');
   if (existingBadge) existingBadge.remove();
 
   if (totalAlertas > 0) {
@@ -401,7 +488,7 @@ function atualizarBadgeMatricula(totalAlertas) {
       text-align: center;
     `;
     badge.textContent = totalAlertas > 9 ? '9+' : totalAlertas;
-    linkMatricula.appendChild(badge);
+    linkDisciplinas.appendChild(badge);
   }
 }
 
@@ -420,6 +507,231 @@ function saudacao() {
   if (h < 12) return 'Bom dia';
   if (h < 18) return 'Boa tarde';
   return 'Boa noite';
+}
+
+// Calcular idade
+function calcularIdade(dataStr) {
+  if (!dataStr) return null;
+  const [ano, mes, dia] = String(dataStr).split('-').map(Number);
+  if (!ano || !mes || !dia) return null;
+  const hoje = new Date();
+  let idade = hoje.getFullYear() - ano;
+  if (hoje.getMonth() + 1 < mes || (hoje.getMonth() + 1 === mes && hoje.getDate() < dia)) idade--;
+  return idade;
+}
+
+// Solicitar matrícula
+window.solicitarMatricula = async function(disciplinaId) {
+  if (matriculasEmProcessamento.has(disciplinaId)) {
+    return;
+  }
+  matriculasEmProcessamento.add(disciplinaId);
+
+  // Desabilitar botão
+  const botoes = document.querySelectorAll(`button[onclick*="solicitarMatricula('${disciplinaId}')"]`);
+  botoes.forEach(btn => {
+    btn.disabled = true;
+    btn.dataset.originalText = btn.textContent;
+    btn.textContent = 'Processando...';
+  });
+
+  try {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (!user) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    const { data, error } = await supabaseClient.rpc('confirmar_matricula_completa', {
+      p_aluno_id: user.id,
+      p_disciplina_id: disciplinaId,
+      p_periodo_letivo: getPeriodoAtual()
+    });
+
+    if (error) throw error;
+
+    if (data?.fila_espera) {
+      alert('Você entrou na fila de espera. Aguarde a liberação de vagas.');
+    } else if (data?.sucesso) {
+      alert('Solicitação enviada! Aguarde a aprovação da coordenação.');
+    } else {
+      throw new Error(data?.erro || 'Erro ao solicitar matrícula');
+    }
+
+    await carregarTudo();
+  } catch (err) {
+    alert('Erro ao solicitar matrícula: ' + err.message);
+  } finally {
+    matriculasEmProcessamento.delete(disciplinaId);
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    await carregarDisciplinasDisponiveis(user);
+  }
+};
+
+// Cancelar matrícula
+window.cancelarMatricula = async function(matriculaId) {
+  if (!confirm('Tem certeza que deseja cancelar esta matrícula?')) return;
+
+  const motivo = prompt('Motivo do cancelamento:', 'Cancelamento solicitado pelo aluno');
+  if (motivo === null) return;
+
+  try {
+    const { data, error } = await supabaseClient.rpc('cancelar_matricula_aluno', {
+      p_matricula_id: matriculaId,
+      p_motivo: motivo || 'Cancelamento solicitado pelo aluno'
+    });
+
+    if (error) throw error;
+    if (!data?.sucesso) throw new Error(data?.erro || 'Erro ao cancelar matrícula');
+
+    alert(data.mensagem || 'Matrícula cancelada com sucesso!');
+    await carregarTudo();
+  } catch (err) {
+    alert('Erro ao cancelar matrícula: ' + err.message);
+  }
+};
+
+// Carregar disciplinas disponíveis para o curso do aluno
+async function carregarDisciplinasDisponiveis(user) {
+  const tbody = document.getElementById('disciplinas-disponiveis');
+  if (!tbody) return;
+
+  if (!user) {
+    tbody.innerHTML = '<tr><td colspan="7" class="tabela__vazio">Erro: Usuário não autenticado</td></tr>';
+    return;
+  }
+
+  const { data: profile, error: profileError } = await supabaseClient
+    .from('profiles')
+    .select('curso_id, data_nascimento, cpf')
+    .eq('id', user.id)
+    .single();
+
+  if (profileError || !profile) {
+    console.error('Erro ao carregar perfil:', profileError);
+    tbody.innerHTML = '<tr><td colspan="7" class="tabela__vazio">Erro ao carregar dados do usuário. Tente recarregar a página.</td></tr>';
+    return;
+  }
+
+  if (!profile.curso_id) {
+    tbody.innerHTML = '<tr><td colspan="7" class="tabela__vazio">Nenhum curso vinculado ao seu perfil</td></tr>';
+    return;
+  }
+
+  if (!profile.cpf || !profile.data_nascimento) {
+    tbody.innerHTML = '<tr><td colspan="7" class="tabela__vazio">Complete seus dados em <a href="completar-dados.html">Completar Dados</a></td></tr>';
+    return;
+  }
+
+  // Buscar matrículas do aluno para verificar pendentes/confirmadas e solicitações pendentes
+  const { data: matriculas, error: matError } = await supabaseClient
+    .from('matriculas')
+    .select('disciplina_id, status')
+    .eq('aluno_id', user.id)
+    .in('status', ['pendente', 'confirmada', 'cancelada', 'rejeitada']);
+
+  if (matError && matError.code !== 'PGRST116') {
+    console.error('Erro ao carregar matrículas:', matError);
+  }
+
+  // Conjunto de disciplinas com matrícula pendente ou confirmada
+  const disciplinasComMatricula = new Set((matriculas || [])
+    .filter(m => m.status === 'pendente' || m.status === 'confirmada')
+    .map(m => m.disciplina_id));
+
+  // Buscar fila de espera do aluno
+  const { data: filaEspera, error: filaError } = await supabaseClient
+    .from('fila_espera_nova')
+    .select('disciplina_id')
+    .eq('aluno_id', user.id)
+    .eq('status_fila', 'aguardando');
+
+  if (filaError && filaError.code !== 'PGRST116') {
+    console.error('Erro ao carregar fila de espera:', filaError);
+  }
+
+  // Conjunto de disciplinas em que o aluno está na fila
+  const disciplinasEmFila = new Set((filaEspera || []).map(f => f.disciplina_id));
+
+  const { data: disciplinas, error } = await supabaseClient
+    .from('disciplinas')
+    .select('id, codigo, nome, professor, horario, dias_semana, periodo, vagas_disponiveis, vagas_totais, status, exige_laudo_medico, idade_minima, idade_maxima')
+    .eq('curso_id', profile.curso_id)
+    .eq('status', 'ativa')
+    .order('periodo')
+    .order('nome');
+
+  if (error) {
+    console.error('Erro ao carregar disciplinas disponíveis:', error);
+    tbody.innerHTML = '<tr><td colspan="7" class="tabela__vazio">Erro ao carregar disciplinas. Tente recarregar a página.</td></tr>';
+    return;
+  }
+
+  if (!disciplinas || disciplinas.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="tabela__vazio">Nenhuma disciplina disponível para este curso</td></tr>';
+    return;
+  }
+
+  const idade = calcularIdade(profile?.data_nascimento);
+
+  tbody.innerHTML = disciplinas.map(d => {
+    const jaMatriculado = disciplinasComMatricula.has(d.id);
+    const naFila = disciplinasEmFila.has(d.id);
+    const semVagas = d.vagas_disponiveis <= 0;
+    const idadeIncompativel = idade != null && (
+      (d.idade_minima != null && idade < d.idade_minima) ||
+      (d.idade_maxima != null && idade > d.idade_maxima)
+    );
+
+    let acaoHtml = '';
+
+    if (jaMatriculado) {
+      acaoHtml = '<span class="badge badge--verde">✓ Já matriculado ou solicitação pendente</span>';
+    } else if (naFila) {
+      acaoHtml = '<button class="btn btn--outline" disabled>✓ Na fila de espera</button>';
+    } else if (semVagas) {
+      acaoHtml = '<button class="btn btn--outline" disabled>Sem vagas</button>';
+    } else if (idadeIncompativel) {
+      acaoHtml = '<button class="btn btn--outline" disabled>Idade incompatível</button>';
+    } else {
+      acaoHtml = `<button class="btn btn--primario" onclick="solicitarMatricula('${d.id}')">Solicitar Matrícula</button>`;
+    }
+
+    return `
+      <tr>
+        <td>${d.codigo || '—'}</td>
+        <td>${d.nome || '—'}</td>
+        <td>${d.professor || '—'}</td>
+        <td>${d.periodo || '—'}º período</td>
+        <td>${d.dias_semana || '—'} ${d.horario || ''}</td>
+        <td>${d.vagas_disponiveis > 0 ? `${d.vagas_disponiveis}/${d.vagas_totais}` : '<span class="badge badge--vermelho">Esgotado</span>'}</td>
+        <td>${acaoHtml}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// Atualização completa do dashboard após operações
+async function carregarTudo() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return;
+
+  const { data: profile, error: profileError } = await supabaseClient
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .single();
+
+  if (profileError || !profile) {
+    console.error('Erro ao carregar perfil:', profileError);
+    return;
+  }
+
+  await Promise.all([
+    carregarMatriculasEAlertas(user, profile),
+    carregarDisciplinasDisponiveis(user),
+    carregarDisciplinasDoCurso(user, profile.curso_id)
+  ]);
 }
 
 carregarDados();

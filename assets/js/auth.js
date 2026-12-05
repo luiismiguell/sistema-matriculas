@@ -3,7 +3,27 @@
    Integra validações brasileiras (CPF, RG, CEP, idade) via validacoes.js
 */
 
-import { validarCPF, formatarCPF, validarRG, formatarRG, validarDataNascimento, buscarCEP, formatarCEP, validarTelefone, formatarTelefone, gerarMatricula, validarFormularioCadastro } from './validacoes.js';
+/* ── Redirecionamento por role (centralizado) ── */
+function redirecionarPorRole(role) {
+  switch (role) {
+    case 'superusuario':
+      window.location.href = 'dashboard-superusuario.html';
+      break;
+    case 'admin':
+      window.location.href = 'dashboard-admin.html';
+      break;
+    case 'funcionario':
+      window.location.href = 'dashboard-funcionario.html';
+      break;
+    case 'professor':
+      // Professor redireciona para dashboard-aluno.html provisoriamente
+      // TODO: implementar dashboard-professor.html com funcionalidades específicas
+      window.location.href = 'dashboard-aluno.html';
+      break;
+    default:
+      window.location.href = 'dashboard-aluno.html';
+  }
+}
 
 /* ── Força da senha (reutilizável) ── */
 function initForcaSenha(inputId, barraId, containerId) {
@@ -69,12 +89,21 @@ if (formLogin) {
       if (error) throw error;
       const { data: { user } } = await supabaseClient.auth.getUser();
       if (user) {
-        const { data: profile } = await supabaseClient.from('profiles').select('role').eq('id', user.id).single();
+        // Verificar se perfil existe
+        const { data: profile, error: profileError } = await supabaseClient
+          .from('profiles')
+          .select('role')
+          .eq('id', user.id)
+          .maybeSingle();
+
+        if (profileError || !profile) {
+          // Perfil não existe - redirecionar para completar dados
+          window.location.href = 'completar-dados.html';
+          return;
+        }
+
         const role = user.user_metadata?.role || profile?.role || 'aluno';
-        if (role === 'superusuario') window.location.href = 'dashboard-superusuario.html';
-        else if (role === 'funcionario') window.location.href = 'dashboard-funcionario.html';
-        else if (role === 'professor') window.location.href = 'dashboard-professor.html';
-        else window.location.href = 'dashboard-aluno.html';
+        redirecionarPorRole(role);
       }
     } catch (err) {
       exibirFeedback('msg-login', err.message || 'Erro ao realizar login.', 'erro');
@@ -183,7 +212,26 @@ async function processarCallback() {
     if (error) throw error;
 
     if (session) {
-      const { data: profile } = await supabaseClient.from('profiles').select('role, nome').eq('id', session.user.id).single();
+      const { data: profile, error: profileError } = await supabaseClient
+        .from('profiles')
+        .select('role, nome')
+        .eq('id', session.user.id)
+        .maybeSingle();
+
+      // Se não tem perfil, redirecionar para completar dados
+      if (profileError || !profile) {
+        if (window.location.pathname.includes('auth-callback')) {
+          msg.textContent = 'Perfil não encontrado. Complete seus dados para continuar.';
+          msg.className = 'feedback aviso';
+          sub.textContent = 'Redirecionando para completar cadastro...';
+          btnDash.style.display = 'inline-flex';
+          btnDash.textContent = 'Completar Dados';
+          btnDash.onclick = () => window.location.href = 'completar-dados.html';
+          setTimeout(() => btnDash.click(), 2000);
+        }
+        return;
+      }
+
       const role = session.user.user_metadata?.role || profile?.role || 'aluno';
       const nome = profile?.nome || session.user.email?.split('@')[0] || 'Usuário';
 
@@ -192,12 +240,7 @@ async function processarCallback() {
         msg.className = 'feedback sucesso';
         sub.textContent = 'Redirecionando para seu painel...';
         btnDash.style.display = 'inline-flex';
-        btnDash.onclick = () => {
-          if (role === 'superusuario') window.location.href = 'dashboard-superusuario.html';
-          else if (role === 'funcionario') window.location.href = 'dashboard-funcionario.html';
-          else if (role === 'professor') window.location.href = 'dashboard-professor.html';
-          else window.location.href = 'dashboard-aluno.html';
-        };
+        btnDash.onclick = () => redirecionarPorRole(role);
         setTimeout(() => btnDash.click(), 2000);
       }
     } else {
@@ -249,6 +292,7 @@ if (formCadastro) {
 
     setCarregando(btn, true);
     try {
+      const cursoId = document.getElementById('cad-curso')?.value || null;
       const { error } = await supabaseClient.auth.signUp({
         email: email.value.trim(),
         password: senha.value,
@@ -256,7 +300,8 @@ if (formCadastro) {
           data: {
             nome: nome.value.trim(),
             role: 'aluno',
-            matricula: 'MAT-' + Math.floor(Math.random() * 90000 + 10000)
+            matricula: 'MAT-' + Math.floor(Math.random() * 90000 + 10000),
+            curso_id: cursoId
           }
         }
       });

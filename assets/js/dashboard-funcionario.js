@@ -1,3 +1,6 @@
+// Controle de operações em andamento para evitar chamadas duplicadas
+const matriculasEmProcessamento = new Set();
+
 if (typeof supabaseClient === 'undefined') {
   console.warn('supabaseClient não carregado');
 }
@@ -21,7 +24,13 @@ async function initDashboardFuncionario() {
       .eq('id', user.id)
       .single();
 
-    if (profError || !profile || (profile.role !== 'funcionario' && profile.role !== 'superusuario')) {
+    if (profError || !profile) {
+      // Perfil não existe - redirecionar para completar dados
+      window.location.href = 'completar-dados.html';
+      return;
+    }
+
+    if (profile.role !== 'funcionario' && profile.role !== 'superusuario') {
       alert('Acesso restrito a funcionários.');
       window.location.href = 'login.html';
       return;
@@ -63,7 +72,7 @@ async function initDashboardFuncionario() {
     `;
 
     initSidebar();
-    carregarKPIsEListas();
+    carregarKPIsEListas(profile);
     configurarBuscaUsuarios();
     configurarRematricula();
   } catch (err) {
@@ -73,7 +82,7 @@ async function initDashboardFuncionario() {
 
 initDashboardFuncionario().catch(err => console.error('Erro ao inicializar dashboard funcionário:', err));
 
-async function carregarKPIsEListas() {
+async function carregarKPIsEListas(profile) {
   try {
     // Alunos ativos
     const { count: totalAlunos } = await supabaseClient
@@ -112,11 +121,127 @@ async function carregarKPIsEListas() {
     carregarMatriculasPendentesSidebar();
 
     // Carregar notificações para funcionário / superusuário
-    carregarNotificacoes(profile?.role === 'superusuario' ? 'superusuario' : 'funcionario');
+    const role = profile?.role === 'superusuario' ? 'superusuario' : 'funcionario';
+    carregarNotificacoes(role);
+
+    // Carregar matrículas para aprovação
+    carregarMatriculasParaAprovacao();
   } catch (err) {
     console.error('Erro ao carregar KPIs:', err);
   }
 }
+
+// Carregar matrículas pendentes para aprovação
+async function carregarMatriculasParaAprovacao() {
+  const tbody = document.getElementById('tabela-matriculas-aprovacao');
+  if (!tbody) return;
+
+  try {
+    const { data: matriculas, error } = await supabaseClient
+      .from('matriculas')
+      .select(`
+        id,
+        periodo_letivo,
+        status,
+        criado_em,
+        aluno_id,
+        disciplina_id,
+        profiles!matriculas_aluno_id_fkey (nome, matricula),
+        disciplinas (nome, codigo, curso_id, cursos (nome))
+      `)
+      .eq('status', 'pendente')
+      .order('criado_em', { ascending: false });
+
+    if (error) throw error;
+
+    if (!matriculas || !matriculas.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="tabela__vazio">Nenhuma matrícula pendente de aprovação.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = matriculas.map(m => {
+      const aluno = m.profiles;
+      const disciplina = m.disciplinas;
+      const curso = disciplina?.cursos;
+      return `
+        <tr>
+          <td><strong>${aluno?.nome || 'Aluno'}</strong></td>
+          <td>${aluno?.matricula || '—'}</td>
+          <td>${disciplina?.nome || '—'}</td>
+          <td>${curso?.nome || '—'}</td>
+          <td>${m.periodo_letivo || '—'}</td>
+          <td>${new Date(m.criado_em).toLocaleString('pt-BR')}</td>
+          <td style="text-align: right;">
+            <button class="btn btn--pequeno btn--primario" onclick="aprovarMatricula('${m.id}')">Aprovar</button>
+            <button class="btn btn--pequeno btn--outline" onclick="rejeitarMatricula('${m.id}')">Rejeitar</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (err) {
+    console.error('Erro ao carregar matrículas para aprovação:', err);
+    tbody.innerHTML = `<tr><td colspan="7" class="tabela__vazio">Erro ao carregar matrículas.</td></tr>`;
+  }
+}
+
+// Função para rejeitar matrícula
+window.rejeitarMatricula = async function(id) {
+  // Prevenção de chamadas duplicadas
+  if (matriculasEmProcessamento.has(id)) {
+    return;
+  }
+  matriculasEmProcessamento.add(id);
+
+  try {
+    // Confirmar rejeição e obter motivo
+    const confirmar = confirm('Tem certeza que deseja rejeitar esta matrícula?');
+    if (!confirmar) {
+      return;
+    }
+
+    const motivo = prompt('Motivo da rejeição:', 'Rejeitada pela administração');
+    if (motivo === null) {
+      return;
+    }
+
+    // Desabilitar botões visualmente
+    const botoes = document.querySelectorAll(`button[onclick*="rejeitarMatricula('${id}')"]`);
+    botoes.forEach(btn => {
+      btn.disabled = true;
+      btn.dataset.originalText = btn.textContent;
+      btn.textContent = 'Processando...';
+    });
+
+    const { data, error } = await supabaseClient.rpc('admin_rejeitar_matricula', {
+      p_matricula_id: id,
+      p_motivo: motivo || 'Rejeitada pela administração'
+    });
+
+    if (error) throw error;
+    if (!data?.sucesso) throw new Error(data?.erro || 'Erro ao rejeitar matrícula');
+
+    alert(data.mensagem || 'Matrícula rejeitada com sucesso!');
+
+    try {
+      await carregarKPIsEListas();
+    } catch (err) {
+      alert('Operação concluída, mas não foi possível atualizar a tela. Atualize a página.');
+    }
+  } catch (err) {
+    alert('Erro ao rejeitar: ' + err.message);
+  } finally {
+    matriculasEmProcessamento.delete(id);
+    // Restaurar botões
+    const botoes = document.querySelectorAll(`button[onclick*="rejeitarMatricula('${id}')"]`);
+    botoes.forEach(btn => {
+      btn.disabled = false;
+      if (btn.dataset.originalText) {
+        btn.textContent = btn.dataset.originalText;
+        delete btn.dataset.originalText;
+      }
+    });
+  }
+};
 
 function renderizarAtestados(documentos) {
   const tbody = document.getElementById('tabela-atestados');
@@ -184,17 +309,51 @@ async function carregarMatriculasPendentesSidebar() {
 }
 
 window.aprovarMatricula = async function(id) {
+  // Prevenção de chamadas duplicadas
+  if (matriculasEmProcessamento.has(id)) {
+    return;
+  }
+  matriculasEmProcessamento.add(id);
+
+  // Desabilitar botões visualmente
+  const botoes = document.querySelectorAll(`button[onclick*="aprovarMatricula('${id}')"]`);
+  botoes.forEach(btn => {
+    btn.disabled = true;
+    btn.dataset.originalText = btn.textContent;
+    btn.textContent = 'Processando...';
+  });
+
+  let operacaoSucesso = false;
   try {
-    const { error } = await supabaseClient
-      .from('matriculas')
-      .update({ status: 'confirmada' })
-      .eq('id', id);
+    // Chamar diretamente a RPC - validações (existência, status, permissões, vagas) são feitas no banco
+    const { data, error } = await supabaseClient.rpc('admin_aprovar_matricula', {
+      p_matricula_id: id
+    });
 
     if (error) throw error;
-    alert('Matrícula confirmada!');
-    carregarKPIsEListas();
+    if (!data?.sucesso) throw new Error(data?.erro || 'Erro ao aprovar matrícula');
+
+    operacaoSucesso = true;
+    alert(data.mensagem || 'Matrícula aprovada com sucesso!');
+
+    try {
+      await carregarKPIsEListas();
+    } catch (err) {
+      alert('Operação concluída, mas não foi possível atualizar a tela. Atualize a página.');
+    }
   } catch (err) {
-    alert('Erro: ' + err.message);
+    alert('Erro ao aprovar: ' + err.message);
+  } finally {
+    matriculasEmProcessamento.delete(id);
+    // Restaurar botões
+    const botoes = document.querySelectorAll(`button[onclick*="aprovarMatricula('${id}')"]`);
+    botoes.forEach(btn => {
+      btn.disabled = false;
+      if (btn.dataset.originalText) {
+        btn.textContent = btn.dataset.originalText;
+        delete btn.dataset.originalText;
+      }
+    });
   }
 };
 

@@ -26,6 +26,12 @@ async function carregarPerfil() {
 
     if (profileError) throw profileError;
 
+    if (!profile) {
+      // Perfil não existe - redirecionar para completar dados
+      window.location.href = 'completar-dados.html';
+      return;
+    }
+
     const tipo = profile.role === 'admin' ? 'admin' : profile.role === 'superusuario' ? 'superusuario' : 'aluno';
 
     // Renderizar dados do perfil (apenas se elementos existirem)
@@ -306,7 +312,6 @@ function renderizarNavegacao(tipo) {
   const linksAluno = [
     { href: 'dashboard-aluno.html', label: 'Início' },
     { href: 'disciplinas.html', label: 'Minhas Disciplinas' },
-    { href: 'matricula.html', label: 'Matrícula' },
     { href: 'horario.html', label: 'Meu Horário' },
     { href: 'visualizacao-cursos.html', label: 'Visualizar Cursos' },
     { href: 'perfil.html', label: 'Meu Perfil', ativo: true }

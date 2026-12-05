@@ -38,33 +38,23 @@ function formatarHorario(d) {
 function ordenarPeriodos(a, b) {
   const na = parseFloat(a), nb = parseFloat(b);
   const aNum = !isNaN(na) && isFinite(na);
-  const bNum = !isNaN(nb) && isFinite(nb);
+  const bNum = !isNaN(nb) && isFinite(bNum);
   if (aNum && bNum) return na - nb;
   if (aNum) return -1;
   if (bNum) return 1;
   return String(a).localeCompare(String(b), 'pt-BR');
 }
 
-/* ── Funções de verificação de dados ── */
-
+/* ── Verificação de dados obrigatórios ── */
 async function verificarDadosCompletos(userId) {
-  const { data: profile, error } = await supabaseClient
+  const { data: profile } = await supabaseClient
     .from('profiles')
     .select('cpf, data_nascimento')
     .eq('id', userId)
     .single();
 
-  if (error) {
-    console.error('Erro ao verificar perfil:', error);
-    return false;
-  }
-
-  // Verifica apenas os campos essenciais para matrícula:
-  // - cpf: necessário para identidade do aluno
-  // - data_nascimento: necessário para validação de idade nas disciplinas
-  if (!profile?.cpf || !profile?.data_nascimento) return false;
-
-  return true;
+  if (!profile) return false;
+  return !!profile.cpf && !!profile.data_nascimento;
 }
 
 /* ── Carregamento de dados reais do banco ── */
@@ -77,8 +67,13 @@ async function carregarDisciplinas() {
   }
 
   // Verificar se o aluno tem dados completos
-  const dadosCompletos = await verificarDadosCompletos(user.id);
-  if (!dadosCompletos) {
+  const { data: profile } = await supabaseClient
+    .from('profiles')
+    .select('cpf, data_nascimento')
+    .eq('id', user.id)
+    .single();
+
+  if (!profile?.cpf || !profile?.data_nascimento) {
     window.location.href = 'completar-dados.html';
     return [];
   }
@@ -238,7 +233,7 @@ function renderizarDisponiveis(lista) {
     const professorBox = d.professor ? `<div style="font-size:.75rem;color:var(--texto-sec);margin-top:.15rem">${escaparHTML(d.professor)}</div>` : '';
     const checkboxDisabled = !selecaoOK ? 'disabled' : '';
     const checkboxChecked = noCarrinho ? 'checked' : '';
-    return `<tr style="cursor:pointer" data-disciplina-id="${d.id}" onclick="event.stopPropagation(); mostrarDetalhesDisciplinaContainer(cursos.find(c => c.id === this.dataset.disciplinaId));">
+    return `<tr data-disciplina-id="${d.id}">
       <td><input type="checkbox" class="disc-check" data-id="${d.id}" ${checkboxChecked} ${checkboxDisabled} title="${escaparHTML(bloqueio || '')}"></td>
       <td><span class="badge badge--azul">${escaparHTML(d.codigo)}</span></td>
       <td>${escaparHTML(d.nome)} ${badgesExtra.join(' ')} ${professorBox}</td>
@@ -258,6 +253,16 @@ function renderizarDisponiveis(lista) {
         carrinho = carrinho.filter(c => c.id !== disc.id);
       }
       renderizarCarrinho();
+    });
+  });
+
+  // Click na linha (exceto checkbox) abre detalhes
+  corpo.querySelectorAll('tr[data-disciplina-id]').forEach(row => {
+    row.addEventListener('click', (e) => {
+      if (e.target.type === 'checkbox') return;
+      const id = row.dataset.disciplinaId;
+      const disc = cursos.find(c => c.id === id);
+      if (disc) mostrarDetalhesDisciplinaContainer(disc);
     });
   });
 }
@@ -460,6 +465,12 @@ async function matricularDisciplina(disciplina) {
   if (!user) return;
   setCarregando(document.querySelector('.btn--primario') || document.getElementById('btn-confirmar'), true);
   try {
+    // Verificar dados completos antes de matricular
+    const dadosCompletos = await verificarDadosCompletos(user.id);
+    if (!dadosCompletos) {
+      window.location.href = 'completar-dados.html';
+      return;
+    }
     const periodoAtual = new Date().getFullYear() + '.' + (new Date().getMonth() < 6 ? 1 : 2);
     const { data, error } = await supabaseClient.rpc('confirmar_matricula_completa', {
       p_aluno_id: user.id,
@@ -557,6 +568,12 @@ async function init() {
   const rematriculaPeriodo = urlParams.get('periodo');
 
   cursos = await carregarDisciplinas();
+
+  // Se carregarDisciplinas retornou array vazio por redirecionamento, não continuar
+  if (!cursos || cursos.length === 0) {
+    // O redirecionamento já foi feito em carregarDisciplinas
+    return;
+  }
   
   // Se veio de alerta de rematrícula, pré-selecionar a disciplina
   if (rematriculaDiscId) {

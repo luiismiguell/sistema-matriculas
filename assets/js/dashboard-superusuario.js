@@ -82,7 +82,141 @@ async function initDashboardSuperusuario() {
   carregarMensagensAlunos();
   configurarFiltros();
   configurarFormularioUsuario();
+  carregarDisciplinasGestao();
+  carregarCursosParaFiltroDisciplinas();
+  configurarFiltrosDisciplinas();
 }
+
+// Carregar disciplinas para gestão no superusuario dashboard
+async function carregarDisciplinasGestao(filtroCurso = '', filtroStatus = '') {
+  const tbody = document.getElementById('tabela-disciplinas-gestao');
+  if (!tbody) return;
+
+  try {
+    let query = supabaseClient
+      .from('disciplinas')
+      .select(`
+        id, codigo, nome, curso_id, professor, vagas_totais, vagas_disponiveis,
+        horario, dias_semana, status, curso_id,
+        cursos (nome)
+      `)
+      .order('nome');
+
+    if (filtroCurso) {
+      query = query.eq('curso_id', filtroCurso);
+    }
+    if (filtroStatus) {
+      query = query.eq('status', filtroStatus);
+    }
+
+    const { data: disciplinas, error } = await query;
+
+    if (error) throw error;
+
+    if (!disciplinas || !disciplinas.length) {
+      tbody.innerHTML = `<tr><td colspan="8" class="tabela__vazio">Nenhuma disciplina encontrada.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = disciplinas.map(d => {
+      const cursoNome = d.cursos?.nome || '—';
+      const vagas = `${d.vagas_disponiveis}/${d.vagas_totais}`;
+      const statusClass = d.status === 'ativa' ? 'badge--verde' : 'badge--vermelho';
+      const statusLabel = d.status === 'ativa' ? 'Ativa' : 'Inativa';
+      return `
+        <tr>
+          <td><span class="badge badge--azul">${escaparHTML(d.codigo)}</span></td>
+          <td>${escaparHTML(d.nome)}</td>
+          <td>${escaparHTML(cursoNome)}</td>
+          <td>${escaparHTML(d.professor || '—')}</td>
+          <td>${vagas}</td>
+          <td>${escaparHTML(d.dias_semana || '—')} ${escaparHTML(d.horario || '')}</td>
+          <td><span class="badge ${statusClass}">${statusLabel}</span></td>
+          <td>
+            <button class="btn btn--pequeno btn--outline" onclick="abrirModalEditarDisciplina('${d.id}')">Editar</button>
+            <button class="btn btn--pequeno" style="background:#dc2626; color:#fff;" onclick="excluirDisciplina('${d.id}')">Excluir</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (err) {
+    console.error('Erro ao carregar disciplinas para gestão:', err);
+    tbody.innerHTML = `<tr><td colspan="8" class="tabela__vazio">Erro ao carregar disciplinas.</td></tr>`;
+  }
+}
+
+// Carregar cursos para filtro de disciplinas
+async function carregarCursosParaFiltroDisciplinas() {
+  const select = document.getElementById('filtro-curso-disciplinas');
+  if (!select) return;
+
+  try {
+    const { data: cursos, error } = await supabaseClient
+      .from('cursos')
+      .select('id, nome, codigo')
+      .eq('status', 'ativo')
+      .order('nome');
+
+    if (error) throw error;
+
+    if (cursos && cursos.length) {
+      select.innerHTML = '<option value="">Todos os cursos</option>' +
+        cursos.map(c => `<option value="${c.id}">${escaparHTML(c.codigo)} - ${escaparHTML(c.nome)}</option>`).join('');
+    }
+  } catch (err) {
+    console.error('Erro ao carregar cursos para filtro:', err);
+  }
+}
+
+// Configurar filtros de disciplinas
+function configurarFiltrosDisciplinas() {
+  const inputBusca = document.getElementById('busca-disciplina-admin');
+  const selectCurso = document.getElementById('filtro-curso-disciplinas');
+  const selectStatus = document.getElementById('filtro-status-disciplinas');
+
+  const aplicar = () => {
+    carregarDisciplinasGestao(selectCurso.value, selectStatus.value);
+  };
+
+  inputBusca?.addEventListener('input', () => {
+    // Filtro local por busca
+    const termo = inputBusca.value.toLowerCase();
+    const rows = document.querySelectorAll('#tabela-disciplinas-gestao tr');
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(termo) ? '' : 'none';
+    });
+  });
+
+  selectCurso?.addEventListener('change', aplicar);
+  selectStatus?.addEventListener('change', aplicar);
+}
+
+// Funções para editar/excluir disciplinas (reutilizando do gestao-disciplinas.js)
+window.abrirModalEditarDisciplina = async function(id) {
+  // Redirecionar para página de gestão de disciplinas com parâmetro de edição
+  window.location.href = `gestao-disciplinas.html?editar=${id}`;
+};
+
+window.excluirDisciplina = async function(id) {
+  if (!confirm('Tem certeza que deseja excluir esta disciplina?')) return;
+
+  try {
+    const { error } = await supabaseClient
+      .from('disciplinas')
+      .delete()
+      .eq('id', id);
+
+    if (error) throw error;
+    alert('Disciplina excluída com sucesso!');
+    carregarDisciplinasGestao();
+  } catch (err) {
+    alert('Erro ao excluir disciplina: ' + err.message);
+  }
+};
+
+// Carregar disciplinas ao inicializar
+// Adicionar ao initDashboardSuperusuario
 
 initDashboardSuperusuario().catch(err => console.error('Erro ao inicializar dashboard superusuario:', err));
 

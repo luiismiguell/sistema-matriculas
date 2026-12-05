@@ -1,0 +1,132 @@
+-- ============================================================
+-- MIGRATION 005: Limpeza de lógica de vagas nas RPCs
+-- ============================================================
+-- Objetivo: Remover a lógica de atualização de vagas_disponiveis das RPCs
+-- para evitar duplicidade com o trigger (fonte única).
+-- ============================================================
+-- ⚠️ IMPORTANTE: Este arquivo contém TEMPLATES.
+-- Os corpos reais das RPCs precisam ser recuperados do banco via:
+--   SELECT pg_get_functiondef(oid) FROM pg_proc WHERE proname IN
+--     ('confirmar_matricula_completa', 'cancelar_matricula_aluno', 'enviar_mensagem_coordenacao');
+-- ============================================================
+
+-- ============================================================
+-- RPC 1: confirmar_matricula_completa
+-- ============================================================
+-- AÇÃO: Remover exclusivamente a lógica de decremento de vagas_disponiveis
+-- PRESERVAR: Parâmetros, retorno, validações, fila de espera, pré-requisitos, auth
+--
+-- BUSCAR CORPO REAL PRIMEIRO:
+--   SELECT pg_get_functiondef(oid) FROM pg_proc WHERE proname = 'confirmar_matricula_completa';
+--
+-- EXEMPLO DO QUE REMOVER (localizar e remover):
+-- UPDATE disciplinas
+-- SET vagas_disponiveis = vagas_disponiveis - 1
+-- WHERE id = p_disciplina_id;
+--
+-- OU variações como:
+-- SET vagas_disponiveis = vagas_disponiveis - 1
+-- WHERE id = p_disciplina_id;
+--
+-- O trigger fará o decremento automaticamente ao inserir matrícula com status='confirmada'.
+
+-- TEMPLATE - SUBSTITUIR PELO CORPO REAL RECUPERADO:
+-- CREATE OR REPLACE FUNCTION confirmar_matricula_completa(
+--   p_aluno_id uuid,
+--   p_disciplina_id uuid,
+--   p_periodo_letivo text
+-- ) RETURNS jsonb
+-- LANGUAGE plpgsql
+-- SECURITY DEFINER
+-- AS $$
+-- DECLARE
+--   v_result jsonb;
+-- BEGIN
+--   -- VALIDAÇÕES PRESERVADAS:
+--   -- 1. Aluno existe e está ativo
+--   -- 2. Disciplina existe e status='ativa'
+--   -- 3. Verificar vagas (apenas validação, NÃO decrementa aqui)
+--   -- 4. Aluno não tem matrícula confirmada/pendente na mesma disciplina/período
+--   -- 4. Pré-requisitos (idade, laudo médico, disciplinas anteriores)
+--   -- 5. Fila de espera se vagas = 0
+--   -- 6. Autorização: p_aluno_id = auth.uid()
+--
+--   -- INSERÇÃO DA MATRÍCULA (o trigger decrementa vagas automaticamente)
+--   INSERT INTO matriculas (aluno_id, disciplina_id, periodo_letivo, status)
+--   VALUES (p_aluno_id, p_disciplina_id, p_periodo_letivo, 'confirmada')
+--   RETURNING * INTO v_result;
+--
+--   RETURN jsonb_build_object(
+--     'sucesso', true,
+--     'mensagem', 'Matrícula confirmada com sucesso',
+--     'matricula', v_result
+--   );
+-- EXCEPTION
+--   WHEN unique_violation THEN
+--     RETURN jsonb_build_object('sucesso', false, 'erro', 'Matrícula já existe');
+--   WHEN others THEN
+--     RETURN jsonb_build_object('sucesso', false, 'erro', SQLERRM);
+-- END;
+-- $$;
+
+-- ============================================================
+-- RPC 2: cancelar_matricula_aluno
+-- ============================================================
+-- AÇÃO: Verificar se incrementa vagas_disponiveis e remover se fizer.
+-- PRESERVAR: Parâmetros, retorno, validações, motivo, autorização.
+--
+-- BUSCAR CORPO REAL:
+--   SELECT pg_get_functiondef(oid) FROM pg_proc WHERE proname = 'cancelar_matricula_aluno';
+--
+-- SE A RPC INCREMENTA VAGAS (REMOVER):
+-- UPDATE disciplinas
+-- SET vagas_disponiveis = vagas_disponiveis + 1
+-- WHERE id = (SELECT disciplina_id FROM matriculas WHERE id = p_matricula_id);
+--
+-- O trigger fará o incremento automaticamente ao deletar/atualizar a matrícula.
+--
+-- PRESERVAR:
+-- - Parâmetros: p_matricula_id (uuid), p_motivo (text)
+-- - Retorno: { sucesso: boolean, erro?: string }
+-- - Validações: matrícula existe, pertence ao aluno, status confirmada/pendente
+-- - Registro do motivo
+-- - SECURITY DEFINER
+-- - Autorização: matricula.aluno_id = auth.uid()
+--
+-- TEMPLATE - SUBSTITUIR PELO CORPO REAL:
+-- CREATE OR REPLACE FUNCTION cancelar_matricula_aluno(
+--   p_matricula_id uuid,
+--   p_motivo text
+-- ) RETURNS jsonb
+-- LANGUAGE plpgsql
+-- SECURITY DEFINER
+-- AS $$
+-- DECLARE
+--   v_matricula RECORD;
+-- BEGIN
+--   -- VALIDAÇÕES PRESERVADAS:
+--   SELECT * INTO v_matricula FROM matriculas WHERE id = p_matricula_id;
+--   IF NOT FOUND THEN RETURN jsonb_build_object('sucesso', false, 'erro', 'Matrícula não encontrada'); END IF;
+--   IF v_matricula.aluno_id <> auth.uid() THEN RETURN jsonb_build_object('sucesso', false, 'erro', 'Não autorizado'); END IF;
+--   IF v_matricula.status NOT IN ('confirmada', 'pendente') THEN RETURN jsonb_build_object('sucesso', false, 'erro', 'Matrícula não pode ser cancelada'); END IF;
+--
+--   -- ATUALIZAÇÃO DO STATUS (trigger fará o incremento de vagas)
+--   UPDATE matriculas SET status = 'cancelada', cancelado_em = now(), motivo_cancelamento = p_motivo
+--   WHERE id = p_matricula_id;
+--
+--   RETURN jsonb_build_object('sucesso', true, 'mensagem', 'Matrícula cancelada com sucesso');
+-- EXCEPTION
+--   WHEN others THEN
+--     RETURN jsonb_build_object('sucesso', false, 'erro', SQLERRM);
+-- END;
+-- $$;
+
+-- ============================================================
+-- RPC 3: enviar_mensagem_coordenacao
+-- ============================================================
+-- NÃO ALTERAR - Esta RPC não mexe em vagas_disponiveis.
+-- Apenas cria registro em avisos com metadata do remetente.
+--
+-- VERIFICAR SE CORPO ATUAL JÁ INCLUI METADATA DO REMETENTE.
+-- SE NÃO, ADICIONAR (conforme auditoria anterior).
+-- ============================================================
