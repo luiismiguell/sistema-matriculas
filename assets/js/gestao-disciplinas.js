@@ -75,6 +75,7 @@ function renderizarTabela(lista = disciplinas) {
     <td>${escaparHTML(d.curso)}</td>
     <td>${escaparHTML(d.professor || '—')}</td>
     <td>${d.vagas}/${d.total}</td>
+    <td>${escaparHTML(d.horario || '—')}</td>
     <td><span class="badge ${classeStatus(d.status)}">${formatarStatus(d.status)}</span></td>
     <td>
       <button class="btn-acao btn-acao--editar" data-id="${d.id}" title="Editar">${svgEdit}</button>

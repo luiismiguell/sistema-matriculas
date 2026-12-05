@@ -692,7 +692,7 @@ async function carregarDisciplinasDisponiveis(user) {
     } else if (semVagas) {
       acaoHtml = '<button class="btn btn--outline" disabled>Sem vagas</button>';
     } else if (idadeIncompativel) {
-      acaoHtml = '<button class="btn btn--outline" disabled>Idade incompatível</button>';
+      acaoHtml = '<span class="badge badge--azul" style="font-size: .75rem; padding: .3rem .6rem;">Idade incompatível</span>';
     } else {
       acaoHtml = `<button class="btn btn--primario" onclick="solicitarMatricula('${d.id}')">Solicitar Matrícula</button>`;
     }

@@ -1,7 +1,7 @@
 /* ── dashboard-aluno.css ── */
 .kpis--dashboard {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
 }
 
@@ -35,6 +35,7 @@
   grid-template-columns: 3fr 1fr;
   gap: 1.5rem;
   margin-top: .5rem;
+  width: 100%;
 }
 
 .secao-header {
@@ -125,6 +126,11 @@
   flex-shrink: 0;
 }
 
+/* Tema escuro: ícone de aviso em branco para contraste */
+[data-theme="dark"] .aviso__icone {
+  color: #FFFFFF;
+}
+
 .aviso__titulo {
   font-weight: 600;
   font-size: .85rem;
@@ -145,6 +151,12 @@
 }
 
 /* Responsivo */
+@media (max-width: 1400px) {
+  .kpis--dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 1200px) {
   .acoes__grid--4 {
     grid-template-columns: repeat(2, 1fr);
@@ -167,6 +179,12 @@
   }
 }
 
+@media (max-width: 900px) {
+  .kpis--dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .kpis--dashboard {
     grid-template-columns: 1fr;
@@ -178,5 +196,127 @@
 
   .dashboard-sidebar {
     flex-direction: column;
+  }
+}
+
+/* ── TABELAS DO DASHBOARD DO ALUNO ── */
+/* Override das regras padrão de tabela para permitir largura natural das colunas */
+.tabela-wrapper .tabela {
+  table-layout: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tabela-wrapper .tabela th,
+.tabela-wrapper .tabela td {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+  min-width: max-content;
+  width: auto;
+}
+
+/* Wrapper para garantir rolagem horizontal quando necessário */
+.tabela-wrapper {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+/* Especificidades para a tabela "Minhas Matrículas" (terceira tabela) */
+#cursos-periodo .tabela th:nth-child(1),
+#cursos-periodo .tabela td:nth-child(1),
+#cursos-periodo .tabela th:nth-child(2),
+#cursos-periodo .tabela td:nth-child(2),
+#cursos-periodo .tabela th:nth-child(3),
+#cursos-periodo .tabela td:nth-child(3),
+#cursos-periodo .tabela th:nth-child(4),
+#cursos-periodo .tabela td:nth-child(4),
+#cursos-periodo .tabela th:nth-child(5),
+#cursos-periodo .tabela td:nth-child(5),
+#cursos-periodo .tabela th:nth-child(6),
+#cursos-periodo .tabela td:nth-child(6),
+#cursos-periodo .tabela th:nth-child(7),
+#cursos-periodo .tabela td:nth-child(7) {
+  min-width: auto !important;
+  width: auto !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  text-overflow: clip !important;
+}
+
+/* Especificidades para a tabela "Disciplinas do Curso" (primeira tabela) */
+#disciplinas-curso .tabela th:nth-child(1),
+#disciplinas-curso .tabela td:nth-child(1),
+#disciplinas-curso .tabela th:nth-child(2),
+#disciplinas-curso .tabela td:nth-child(2),
+#disciplinas-curso .tabela th:nth-child(3),
+#disciplinas-curso .tabela td:nth-child(3),
+#disciplinas-curso .tabela th:nth-child(4),
+#disciplinas-curso .tabela td:nth-child(4),
+#disciplinas-curso .tabela th:nth-child(5),
+#disciplinas-curso .tabela td:nth-child(5) {
+  min-width: auto !important;
+  width: auto !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  text-overflow: clip !important;
+}
+
+/* Especificidades para a tabela "Disciplinas Disponíveis" (segunda tabela) */
+#disciplinas-disponiveis .tabela th:nth-child(1),
+#disciplinas-disponiveis .tabela td:nth-child(1),
+#disciplinas-disponiveis .tabela th:nth-child(2),
+#disciplinas-disponiveis .tabela td:nth-child(2),
+#disciplinas-disponiveis .tabela th:nth-child(3),
+#disciplinas-disponiveis .tabela td:nth-child(3),
+#disciplinas-disponiveis .tabela th:nth-child(4),
+#disciplinas-disponiveis .tabela td:nth-child(4),
+#disciplinas-disponiveis .tabela th:nth-child(5),
+#disciplinas-disponiveis .tabela td:nth-child(5),
+#disciplinas-disponiveis .tabela th:nth-child(6),
+#disciplinas-disponiveis .tabela td:nth-child(6),
+#disciplinas-disponiveis .tabela th:nth-child(7),
+#disciplinas-disponiveis .tabela td:nth-child(7) {
+  min-width: auto !important;
+  width: auto !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  text-overflow: clip !important;
+}
+
+/* Larguras mínimas para colunas comuns das tabelas do dashboard */
+.tabela-wrapper .tabela th:nth-child(1),
+.tabela-wrapper .tabela td:nth-child(1) { min-width: 60px; } /* Código/Status */
+.tabela-wrapper .tabela th:nth-child(2),
+.tabela-wrapper .tabela td:nth-child(2) { min-width: 160px; } /* Disciplina - flexível */
+.tabela-wrapper .tabela th:nth-child(3),
+.tabela-wrapper .tabela td:nth-child(3) { min-width: 120px; } /* Professor */
+.tabela-wrapper .tabela th:nth-child(4),
+.tabela-wrapper .tabela td:nth-child(4) { min-width: 160px; } /* Horário */
+.tabela-wrapper .tabela th:nth-child(5),
+.tabela-wrapper .tabela td:nth-child(5) { min-width: 80px; } /* Status */
+.tabela-wrapper .tabela th:nth-child(6),
+.tabela-wrapper .tabela td:nth-child(6) { min-width: 100px; } /* Período/Motivo/Vagas */
+.tabela-wrapper .tabela th:last-child,
+.tabela-wrapper .tabela td:last-child { min-width: 90px; } /* Ação */
+
+/* Garantia de largura adequada nas telas menores */
+@media (max-width: 1024px) {
+  .tabela-wrapper .tabela th,
+  .tabela-wrapper .tabela td {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .tabela-wrapper .tabela th,
+  .tabela-wrapper .tabela td {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.5rem;
   }
 }

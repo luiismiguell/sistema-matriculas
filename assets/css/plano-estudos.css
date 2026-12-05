@@ -1,4 +1,14 @@
 /* ── plano-estudos.css ── */
+
+/* Layout principal - compatível com dashboard-aluno */
+.dashboard-main {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 1.5rem;
+  margin-top: .5rem;
+  width: 100%;
+}
+
 .kpis {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -7,6 +17,9 @@
 
 @media (max-width: 768px) {
   .kpis {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-main {
     grid-template-columns: 1fr;
   }
 }
@@ -286,4 +299,12 @@
   .legenda-status {
     justify-content: center;
   }
+}
+
+/* Garantia de largura do conteúdo - compatível com dashboard-aluno */
+.layout[data-maxwidth] .conteudo {
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  min-width: 0;
 }

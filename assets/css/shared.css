@@ -312,6 +312,17 @@ textarea:focus-visible,
   color: #c4b5fd;
 }
 
+/* Badge "Aluno" - modo claro: fundo azul do header, texto branco */
+.sidebar__badge:not(.sidebar__badge--admin) {
+  background: var(--azul-medio);
+  color: #FFFFFF;
+}
+
+/* Badge "Aluno" - modo escuro: texto branco (fundo já definido) */
+[data-theme="dark"] .sidebar__badge:not(.sidebar__badge--admin) {
+  color: #FFFFFF;
+}
+
 .sidebar__nav {
   flex: 1;
   display: flex;
@@ -737,7 +748,7 @@ textarea:focus-visible,
 
 /* ── TABELA ── */
 .tabela-wrapper {
-  width: 100%;
+  width: 100%; min-width: 0; max-width: 100%;
   box-sizing: border-box;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -745,11 +756,46 @@ textarea:focus-visible,
 
 .tabela {
   width: 100%;
-  min-width: 600px;
+  min-width: 0;
   border-collapse: collapse;
   font-size: .82rem;
   box-sizing: border-box;
   table-layout: auto;
+}
+
+/* Melhorias para tabelas em dashboards */
+.tabela-wrapper .tabela th,
+.tabela-wrapper .tabela td {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+/* Allow table cells in dashboard to expand naturally */
+.tabela-wrapper .tabela th {
+  min-width: max-content;
+  width: auto;
+}
+
+.tabela-wrapper .tabela td {
+  min-width: max-content;
+  width: auto;
+}
+
+/* Garantir que a tabela não estoure o container */
+
+/* Responsividade de tabelas em dashboards */
+@media (max-width: 768px) {
+  .tabela {
+    min-width: 100%; max-width: 100%;
+    font-size: .75rem;
+  }
+
+  .tabela th,
+  .tabela td {
+    padding: .5rem .5rem;
+    font-size: .7rem;
+  }
 }
 
 .tabela th {
@@ -892,6 +938,18 @@ textarea:focus-visible,
   color: #c4b5fd;
 }
 
+/* Tema claro: badge "Idade incompatível" em azul escuro para contraste */
+[data-theme="light"] .badge--azul {
+  color: #003366;
+}
+
+/* Códigos de matrícula na página de relatório - texto branco em ambos os temas */
+#reporte-matricula .tabela .badge--azul,
+#reporte-matricula .tabela .badge--azul {
+  color: white !important;
+  background: var(--cor-badge-azul-bg);
+}
+
 /* ── BARRA MINI ── */
 .barra-mini-wrapper {
   display: flex;
@@ -935,6 +993,7 @@ textarea:focus-visible,
   cursor: pointer;
   transition: opacity .2s, transform .1s, background .2s;
   min-height: 44px;
+  text-decoration: none;
 }
 
 .btn:active {
@@ -2026,7 +2085,7 @@ textarea:focus-visible,
 }
 
 .disciplina-detalhe-fechar:hover {
-  background: var(--cor-erlo);
+  background: var(--cor-vermelho);
   color: white;
 }
 
@@ -2188,6 +2247,21 @@ textarea:focus-visible,
 
 .tabela-cursos tbody tr:hover {
   background: var(--cor-hover-linha);
+}
+
+/* Modo escuro - cabeçalhos da tabela de cursos */
+[data-theme="dark"] .tabela-cursos th {
+  color: #FFFFFF;
+}
+
+/* Modo escuro - badge Código na tabela de cursos */
+[data-theme="dark"] .tabela-cursos td .badge--azul {
+  color: #FFFFFF;
+}
+
+/* Modo claro - badge Código na tabela de cursos */
+.tabela-cursos td .badge--azul {
+  color: #FFFFFF;
 }
 
 .filtro-cursos {

@@ -1,7 +1,12 @@
+/* ── Dashboard Funcionário ── */
+
+/* Dashboard principal - layout de 2 colunas */
 .dashboard-main {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 3fr 1fr;
   gap: 1.5rem;
+  margin-top: .5rem;
+  width: 100%;
 }
 
 .dashboard-sidebar {
@@ -10,17 +15,221 @@
   gap: 1.5rem;
 }
 
+/* Wrapper para Ações Rápidas - largura total */
+.acoes-main-wrapper {
+  width: 100%;
+}
+
+/* Wrapper para tabelas - 2 colunas */
+.tabelas-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.tabela-coluna {
+  width: 100%;
+}
+
 .acoes__grid--4 {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+/* KPIs Funcionário */
+.kpis--dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1400px) {
+  .kpis--dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .kpis--dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dashboard-main,
+  .tabelas-main {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-sidebar > section {
+    flex: 1;
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .kpis--dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes__grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    flex-direction: column;
+  }
+}
+
+/* ── TABELAS DO DASHBOARD DO FUNCIONÁRIO ── */
+/* Override das regras padrão de tabela para permitir largura natural das colunas */
+.tabela-wrapper .tabela {
+  table-layout: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tabela-wrapper .tabela th,
+.tabela-wrapper .tabela td {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+  min-width: max-content;
+  width: auto;
+}
+
+/* Wrapper para garantir rolagem horizontal quando necessário */
+.tabela-wrapper {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+/* Especificidades para a tabela "Matrículas para Aprovação" - primeira tabela */
+#tabela-matriculas-aprovacao .tabela th:nth-child(1),
+#tabela-matriculas-aprovacao .tabela td:nth-child(1) { min-width: 140px; } /* Aluno */
+#tabela-matriculas-aprovacao .tabela th:nth-child(2),
+#tabela-matriculas-aprovacao .tabela td:nth-child(2) { min-width: 100px; } /* Matrícula */
+#tabela-matriculas-aprovacao .tabela th:nth-child(3),
+#tabela-matriculas-aprovacao .tabela td:nth-child(3) { min-width: 160px; } /* Disciplina */
+#tabela-matriculas-aprovacao .tabela th:nth-child(4),
+#tabela-matriculas-aprovacao .tabela td:nth-child(4) { min-width: 100px; } /* Curso */
+#tabela-matriculas-aprovacao .tabela th:nth-child(5),
+#tabela-matriculas-aprovacao .tabela td:nth-child(5) { min-width: 100px; } /* Período */
+#tabela-matriculas-aprovacao .tabela th:nth-child(6),
+#tabela-matriculas-aprovacao .tabela td:nth-child(6) { min-width: 100px; } /* Solicitada em */
+#tabela-matriculas-aprovacao .tabela th:nth-child(7),
+#tabela-matriculas-aprovacao .tabela td:nth-child(7) { min-width: 80px; } /* Ações */
+
+/* ── TABELA ATESTADOS MÉDICOS - CORREÇÃO DEFINITIVA ── */
+/* Tabela limitada ao card lateral (~550px) com rolagem horizontal interna */
+#tabela-atestados {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#tabela-atestados .tabela-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+#tabela-atestados .tabela {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#tabela-atestados .tabela th,
+#tabela-atestados .tabela td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: max-content;
+  width: auto;
+}
+
+/* Colunas ajustadas para tabela de atestados (total ~545px para card lateral) */
+#tabela-atestados .tabela th:nth-child(1),
+#tabela-atestados .tabela td:nth-child(1) { min-width: 95px; } /* Aluno */
+#tabela-atestados .tabela th:nth-child(2),
+#tabela-atestados .tabela td:nth-child(2) { min-width: 85px; } /* Matrícula */
+#tabela-atestados .tabela th:nth-child(3),
+#tabela-atestados .tabela td:nth-child(3) { min-width: 120px; } /* Tipo Documento */
+#tabela-atestados .tabela th:nth-child(4),
+#tabela-atestados .tabela td:nth-child(4) { min-width: 95px; } /* Data Envio */
+#tabela-atestados .tabela th:nth-child(5),
+#tabela-atestados .tabela td:nth-child(5) { min-width: 75px; } /* Status */
+#tabela-atestados .tabela th:nth-child(6),
+#tabela-atestados .tabela td:nth-child(6) { min-width: 75px; } /* Ações */
+
+/* Especificidades para a tabela de busca no modal */
+#tabela-busca-resultado .tabela th:nth-child(1),
+#tabela-busca-resultado .tabela td:nth-child(1) { min-width: 140px; } /* Nome */
+#tabela-busca-resultado .tabela th:nth-child(2),
+#tabela-busca-resultado .tabela td:nth-child(2) { min-width: 100px; } /* Matrícula */
+#tabela-busca-resultado .tabela th:nth-child(3),
+#tabela-busca-resultado .tabela td:nth-child(3) { min-width: 80px; } /* Tipo */
+#tabela-busca-resultado .tabela th:nth-child(4),
+#tabela-busca-resultado .tabela td:nth-child(4) { min-width: 80px; } /* Status */
+#tabela-busca-resultado .tabela th:nth-child(5),
+#tabela-busca-resultado .tabela td:nth-child(5) { min-width: 80px; } /* Ações */
+
+/* Larguras mínimas para colunas comuns das tabelas do dashboard funcionário */
+.tabela-wrapper .tabela th:nth-child(1),
+.tabela-wrapper .tabela td:nth-child(1) { min-width: 120px; } /* Aluno/Nome */
+.tabela-wrapper .tabela th:nth-child(2),
+.tabela-wrapper .tabela td:nth-child(2) { min-width: 100px; } /* Matrícula/Código */
+.tabela-wrapper .tabela th:nth-child(3),
+.tabela-wrapper .tabela td:nth-child(3) { min-width: 160px; } /* Disciplina/Tipo */
+.tabela-wrapper .tabela th:nth-child(4),
+.tabela-wrapper .tabela td:nth-child(4) { min-width: 100px; } /* Curso/Data */
+.tabela-wrapper .tabela th:nth-child(5),
+.tabela-wrapper .tabela td:nth-child(5) { min-width: 80px; } /* Período/Status */
+.tabela-wrapper .tabela th:nth-child(6),
+.tabela-wrapper .tabela td:nth-child(6) { min-width: 100px; } /* Solicitada em */
+.tabela-wrapper .tabela th:last-child,
+.tabela-wrapper .tabela td:last-child { min-width: 80px; } /* Ações */
+
+/* Garantia de largura adequada nas telas menores */
+@media (max-width: 1024px) {
+  .tabela-wrapper .tabela th,
+  .tabela-wrapper .tabela td {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .tabela-wrapper .tabela th,
+  .tabela-wrapper .tabela td {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.5rem;
+  }
+}
+
+/* Badge Funcionário */
 .sidebar__badge--func {
   background: rgba(249, 115, 22, 0.15);
-  color: var(--cor-primaria);
+  color: #1e3a8a;
   padding: 0.2rem 0.5rem;
-  border-radius: var(--raio-borda-sm);
+  border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 600;
   display: inline-block;
   margin-top: 0.2rem;
+}
+
+/* Badge Funcionário - modo escuro */
+[data-theme="dark"] .sidebar__badge--func {
+  background: rgba(249, 115, 22, 0.3);
+  color: #fbcfe8;
 }

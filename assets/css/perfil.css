@@ -124,6 +124,27 @@
   font-weight: 600;
 }
 
+/* Status da conta */
+/* Ativa: texto/verde - modo claro */
+.perfil-cabecalho__status--ativa {
+  color: var(--verde);
+}
+
+/* Inativa: texto/vermelho - modo claro */
+.perfil-cabecalho__status--inativa {
+  color: var(--vermelho);
+}
+
+/* Ativa: texto/branco - modo escuro */
+[data-theme="dark"] .perfil-cabecalho__status--ativa {
+  color: #FFFFFF;
+}
+
+/* Inativa: texto/branco - modo escuro */
+[data-theme="dark"] .perfil-cabecalho__status--inativa {
+  color: #FFFFFF;
+}
+
 .perfil-cabecalho__status::before {
   content: '';
   width: 6px;
