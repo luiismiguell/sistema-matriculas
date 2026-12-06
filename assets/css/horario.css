@@ -1,17 +1,5 @@
 /* ── horario.css ── Simple table-based grid */
 
-/* Garantia de largura contida e centralizada compatível com as demais telas */
-.layout .conteudo,
-.layout[data-maxwidth] .conteudo,
-.horario-page,
-.dashboard-main {
-  width: 100%;
-  max-width: 1440px;
-  margin-left: auto;
-  margin-right: auto;
-  min-width: 0;
-}
-
 .grade-wrapper {
   overflow: auto;
   position: relative;

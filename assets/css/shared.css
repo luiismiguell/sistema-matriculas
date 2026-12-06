@@ -313,13 +313,15 @@ textarea:focus-visible,
 }
 
 .sidebar__badge--funcionario {
-  background: rgba(249, 115, 22, .4);
-  color: #fbcfe8;
+  background: rgba(16, 185, 129, .25);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, .3);
 }
 
 [data-theme="dark"] .sidebar__badge--funcionario {
-  background: rgba(249, 115, 22, .3);
-  color: #fbcfe8;
+  background: rgba(16, 185, 129, .2);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, .25);
 }
 
 .sidebar__badge--super {

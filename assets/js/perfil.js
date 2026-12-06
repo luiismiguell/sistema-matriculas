@@ -350,16 +350,7 @@ function renderizarNavegacao(tipo) {
     { href: 'perfil.html', label: 'Meu Perfil', icon: SVG.perfil, ativo: true }
   ];
 
-  const linksFuncionario = [
-    { href: 'dashboard-funcionario.html', label: 'Início', icon: SVG.inicio },
-    { href: 'gestao-cursos.html', label: 'Gestão de Cursos', icon: SVG.gestao },
-    { href: 'gestao-disciplinas.html', label: 'Gestão de Disciplinas', icon: SVG.disciplinas },
-    { href: 'reporte-matricula.html', label: 'Relatórios BI', icon: SVG.relatorio },
-    { href: 'superusuario-observacoes.html', label: 'Observações', icon: SVG.obs },
-    { href: 'perfil.html', label: 'Meu Perfil', icon: SVG.perfil, ativo: true }
-  ];
-
-  const linksAdmin = [
+const linksAdmin = [
     { href: 'dashboard-admin.html', label: 'Painel', icon: SVG.inicio },
     { href: 'gestao-cursos.html', label: 'Cursos e Carreiras', icon: SVG.gestao },
     { href: 'gestao-disciplinas.html', label: 'Disciplinas', icon: SVG.disciplinas },
@@ -372,7 +363,12 @@ function renderizarNavegacao(tipo) {
     return;
   }
 
-  const links = tipo === 'funcionario' ? linksFuncionario : tipo === 'admin' ? linksAdmin : linksAluno;
+  if (tipo === 'funcionario') {
+    renderSidebarFuncionario('perfil.html');
+    return;
+  }
+
+  const links = tipo === 'admin' ? linksAdmin : linksAluno;
   nav.innerHTML = links.map(link => `
     <a href="${link.href}" class="sidebar__link ${link.ativo ? 'sidebar__link--ativo' : ''}" ${link.ativo ? 'aria-current="page"' : ''}>
       ${link.icon}${link.label}

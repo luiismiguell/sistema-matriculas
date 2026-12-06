@@ -350,12 +350,3 @@
   }
 }
 
-/* Garantia de largura do conteúdo - compatível com dashboard-aluno */
-.layout .conteudo,
-.layout[data-maxwidth] .conteudo {
-  max-width: 1440px;
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
-  min-width: 0;
-}

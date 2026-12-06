@@ -1,18 +1,5 @@
 /* ── perfil.css ── */
 
-/* Largura da página alinhada às demais telas */
-.layout .conteudo,
-.layout[data-maxwidth] .conteudo,
-.perfil-page,
-.dashboard-main {
-  width: 100%;
-  max-width: 1440px;
-  margin-left: auto;
-  margin-right: auto;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
 /* Sidebar avatar com foto (placeholder) */
 .perfil-cabecalho {
   display: flex;
