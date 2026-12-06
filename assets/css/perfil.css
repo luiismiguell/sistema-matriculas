@@ -1,5 +1,18 @@
 /* ── perfil.css ── */
 
+/* Largura da página alinhada às demais telas */
+.layout .conteudo,
+.layout[data-maxwidth] .conteudo,
+.perfil-page,
+.dashboard-main {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 /* Sidebar avatar com foto (placeholder) */
 .perfil-cabecalho {
   display: flex;
@@ -110,6 +123,24 @@
   align-items: center;
   gap: .75rem;
   font-size: .8rem;
+}
+
+/* Badge/tag de papel ("aluno", "professor", etc.) em branco no modo claro e escuro */
+.perfil-cabecalho__meta .badge,
+.perfil-cabecalho__meta [class*="badge"],
+.perfil-cabecalho__meta [class*="papel"],
+.perfil-cabecalho__meta [class*="cargo"],
+.perfil-cabecalho__meta span:not([class*="status"]):not([class*="cadastro"]) {
+  color: #ffffff !important;
+}
+
+/* Badge/tag de papel ("aluno", "professor", etc.) em branco no modo escuro */
+[data-theme="dark"] .perfil-cabecalho__meta .badge,
+[data-theme="dark"] .perfil-cabecalho__meta [class*="badge"],
+[data-theme="dark"] .perfil-cabecalho__meta [class*="papel"],
+[data-theme="dark"] .perfil-cabecalho__meta [class*="cargo"],
+[data-theme="dark"] .perfil-cabecalho__meta span:not([class*="status"]):not([class*="cadastro"]) {
+  color: #ffffff !important;
 }
 
 .perfil-cabecalho__status {

@@ -100,7 +100,7 @@ async function initDashboardFuncionario() {
     // Atualizar badge do papel
     const badge = document.getElementById('sidebar-badge');
     if (badge) {
-      badge.textContent = profile.role === 'superusuario' ? 'Super' : 'Func.';
+      badge.textContent = profile.role === 'superusuario' ? 'Superusuário' : 'Funcionário';
       badge.className = profile.role === 'superusuario' ? 'sidebar__badge sidebar__badge--super' : 'sidebar__badge sidebar__badge--funcionario';
     }
 

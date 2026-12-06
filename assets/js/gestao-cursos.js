@@ -468,13 +468,13 @@ async function initGestaoCursos() {
     if (sidebarEmail) sidebarEmail.textContent = profile.email || user.email;
     if (sidebarBadge) {
       if (profile.role === 'superusuario') {
-        sidebarBadge.textContent = 'Super';
+        sidebarBadge.textContent = 'Superusuário';
         sidebarBadge.className = 'sidebar__badge sidebar__badge--super';
       } else if (profile.role === 'admin') {
         sidebarBadge.textContent = 'Admin';
         sidebarBadge.className = 'sidebar__badge sidebar__badge--admin';
       } else {
-        sidebarBadge.textContent = 'Func.';
+        sidebarBadge.textContent = 'Funcionário';
         sidebarBadge.className = 'sidebar__badge sidebar__badge--funcionario';
       }
     }
@@ -512,8 +512,6 @@ async function initGestaoCursos() {
         <a href="${link.href}" class="sidebar__link ${link.active ? 'sidebar__link--ativo' : ''}" ${link.active ? 'aria-current="page"' : ''}>
           ${link.icon}
           ${link.label}
-          ${link.active ? '<span class="sidebar__badge sidebar__badge--admin">Você está aqui</span>' : ''}
-        </a>
       `).join('');
     }
 

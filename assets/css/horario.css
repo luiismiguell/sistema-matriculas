@@ -1,7 +1,22 @@
 /* ── horario.css ── Simple table-based grid */
+
+/* Garantia de largura contida e centralizada compatível com as demais telas */
+.layout .conteudo,
+.layout[data-maxwidth] .conteudo,
+.horario-page,
+.dashboard-main {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
+}
+
 .grade-wrapper {
   overflow: auto;
   position: relative;
+  margin-top: 1rem;
+  padding: .25rem 0;
 }
 
 .grade {
@@ -53,10 +68,6 @@
   background: var(--fundo-claro);
 }
 
-.grade tbody td:first-child {
-  /* time column handled by .grade__hora-celula */
-}
-
 /* Class blocks inside cells */
 .aula-bloco {
   border-radius: 6px;
@@ -103,22 +114,58 @@
 .aula--laranja{ background: var(--cor-aula-laranja-bg); color: var(--cor-aula-laranja-txt); }
 .aula--rosa   { background: var(--cor-aula-rosa-bg); color: var(--cor-aula-rosa-txt); }
 
-/* Controls */
+/* Contêiner e formatação interna de Grade de horários semanal */
+.grade-secao,
+.grade-card,
+.secao-grade {
+  padding: 1.25rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Respiro interno garantido no cartão/secção da grade de horários */
 .grade-controles {
-  margin-top: .5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Caso o título esteja imediatamente antes de .grade-controles dentro do mesmo cartão */
+.grade-controles:has(> h2, > h3, > .secao__titulo),
+section:has(.grade-controles),
+div:has(> .grade-controles) {
+  padding: 1.25rem 1.5rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Evita que o título fique colado no topo/esquerda */
+.grade-controles h2,
+.grade-controles h3,
+.grade-controles .secao__titulo,
+section:has(.grade-controles) > h2,
+section:has(.grade-controles) > h3,
+section:has(.grade-controles) > .secao__titulo {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .grade-controles,
+  section:has(.grade-controles),
+  div:has(> .grade-controles) {
+    padding: 1rem;
+  }
 }
 
 .grade-filtros {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1rem 1.25rem;
   align-items: flex-end;
 }
 
 .filtro-grupo {
   display: flex;
   flex-direction: column;
-  gap: .25rem;
+  gap: .35rem;
 }
 
 .filtro-grupo label {
@@ -129,7 +176,7 @@
 }
 
 .filtro-grupo select {
-  padding: .4rem .6rem;
+  padding: .45rem .65rem;
   font-size: .8rem;
   border: 1px solid var(--borda);
   border-radius: 6px;
@@ -141,17 +188,18 @@
   display: flex;
   gap: .5rem;
   flex-wrap: wrap;
+  align-items: center;
 }
 
 .dia-check {
   display: flex;
   align-items: center;
-  gap: .3rem;
+  gap: .35rem;
   font-size: .75rem;
   cursor: pointer;
-  padding: .2rem .5rem;
+  padding: .3rem .55rem;
   border: 1px solid var(--borda);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--branco);
   transition: all .2s;
 }
@@ -169,7 +217,22 @@
   color: var(--cor-modal-titulo);
 }
 
+/* Espaçamento de mensagens de aviso/estado dentro do card da grade */
+.grade-aviso,
+.grade-vazio,
+.grade-wrapper + p,
+.grade-controles + p,
+.grade-controles + div {
+  margin-top: 1rem;
+  padding: .5rem .25rem;
+}
+
 @media (max-width: 768px) {
+  .grade-secao,
+  .grade-card,
+  .secao-grade {
+    padding: 1rem;
+  }
   .grade-wrapper {
     overflow-x: auto;
   }
@@ -181,7 +244,7 @@
     align-items: stretch;
   }
   .dias-filtro .dias-checkboxes {
-    justify-content: space-between;
+    justify-content: flex-start;
   }
 }
 
@@ -190,6 +253,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1rem;
+  margin-top: .75rem;
 }
 
 .disc-card {

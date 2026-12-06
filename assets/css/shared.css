@@ -332,17 +332,13 @@ textarea:focus-visible,
   color: #fca5a5;
 }
 
-/* Badge "Aluno" - modo claro: fundo azul do header, texto branco */
 .sidebar__badge--aluno,
 .sidebar__badge:not(.sidebar__badge--admin):not(.sidebar__badge--funcionario):not(.sidebar__badge--super) {
-  background: var(--azul-medio);
-  color: #FFFFFF;
-}
-
-/* Badge "Aluno" - modo escuro: texto branco (fundo já definido) */
-[data-theme="dark"] .sidebar__badge--aluno,
-[data-theme="dark"] .sidebar__badge:not(.sidebar__badge--admin):not(.sidebar__badge--funcionario):not(.sidebar__badge--super) {
-  color: #FFFFFF;
+  background: rgba(255, 255, 255, .12);
+  color: rgba(255, 255, 255, .9);
+  border: 1px solid rgba(255, 255, 255, .2);
+  font-size: .65rem;
+  letter-spacing: .4px;
 }
 
 .sidebar__nav {
@@ -2464,6 +2460,7 @@ textarea:focus-visible,
   display: flex;
   gap: .5rem;
   margin: 1rem 0 1.5rem;
+  }
 }
 
 .aba-btn {

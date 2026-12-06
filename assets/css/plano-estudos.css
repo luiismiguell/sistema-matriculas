@@ -3,45 +3,54 @@
 /* Layout principal - compatível com dashboard-aluno */
 .dashboard-main {
   display: grid;
-  grid-template-columns: 3fr 1fr;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
   gap: 1.5rem;
   margin-top: .5rem;
   width: 100%;
+  min-width: 0;
+}
+
+.dashboard-main > * {
+  min-width: 0;
 }
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  min-width: 0;
 }
 
 @media (max-width: 768px) {
   .kpis {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .dashboard-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /* Resumo do curso */
 .resumo-curso {
   margin-bottom: 1.5rem;
+  width: 100%;
+  min-width: 0;
 }
 
+/* Azul alinhado ao azul do header */
 .resumo-curso__card {
   display: flex;
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-medio) 100%);
+  background: var(--azul-escuro, #0b1936);
   border-radius: var(--raio);
-  color: white;
+  color: #ffffff;
   margin-bottom: .75rem;
 }
 
 .resumo-curso__icone {
-  background: rgba(255,255,255,.2);
+  background: rgba(255, 255, 255, .16);
   border-radius: 50%;
   width: 56px;
   height: 56px;
@@ -60,12 +69,14 @@
   font-size: 1.1rem;
   font-weight: 700;
   margin: 0 0 .25rem;
+  color: #ffffff;
 }
 
 .resumo-curso__meta {
   font-size: .85rem;
   opacity: .9;
   margin: 0;
+  color: #ffffff;
 }
 
 .resumo-curso__progresso {
@@ -78,14 +89,14 @@
 .resumo-curso__barra-wrapper {
   width: 120px;
   height: 8px;
-  background: rgba(255,255,255,.3);
+  background: rgba(255, 255, 255, .25);
   border-radius: 4px;
   overflow: hidden;
 }
 
 .resumo-curso__barra {
   height: 100%;
-  background: white;
+  background: #ffffff;
   border-radius: 4px;
   transition: width .5s ease;
 }
@@ -95,6 +106,7 @@
   font-weight: 600;
   min-width: 45px;
   text-align: right;
+  color: #ffffff;
 }
 
 /* Legenda de status */
@@ -119,6 +131,26 @@
 .legenda-cor {
   font-size: .7rem;
   padding: .15rem .5rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Ajuste de contraste para "Em andamento" no modo claro */
+:root:not([data-theme="dark"]) .legenda-cor--andamento,
+:root:not([data-theme="dark"]) .badge--andamento,
+:root:not([data-theme="dark"]) .status--andamento,
+:root:not([data-theme="dark"]) [class*="andamento"].legenda-cor,
+:root:not([data-theme="dark"]) [class*="andamento"].badge,
+:root:not([data-theme="dark"]) [class*="andamento"].status {
+  background-color: #b45309 !important;
+  color: #ffffff !important;
+  border-color: #92400e !important;
+}
+
+:root:not([data-theme="dark"]) .legenda-item .legenda-cor--andamento,
+:root:not([data-theme="dark"]) .legenda-item [class*="andamento"] {
+  background-color: #d97706 !important;
+  color: #ffffff !important;
 }
 
 /* Estado vazio */
@@ -138,7 +170,22 @@
   font-size: .9rem;
 }
 
-/* Periodo cards */
+/* Grid e cards de períodos com o azul do header */
+.periodos-grid {
+  width: 100%;
+  min-width: 0;
+}
+/* ── FUNDO AZUL DO HEADER NO BADGE "📍 ATUAL" ── */
+.periodos-grid .periodo-card__titulo-wrap .badge,
+.periodos-grid .periodo-card__titulo-wrap .badge--pequeno,
+.periodos-grid .periodo-card__titulo-wrap [class*="badge"],
+.periodos-grid .periodo-card__titulo-wrap [class*="atual"],
+.periodos-grid .periodo-card__header [class*="atual"] {
+  background-color: var(--azul-escuro, #0b1936) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
 .periodo-card {
   background: var(--branco);
   border: 1px solid var(--borda);
@@ -146,19 +193,16 @@
   margin-bottom: 1rem;
   overflow: hidden;
   transition: box-shadow .2s, border-color .2s;
+  min-width: 0;
 }
 
 .periodo-card:hover {
-  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
 }
 
 .periodo-card.periodo-atual {
-  border-color: var(--azul-medio);
-  box-shadow: 0 0 0 2px var(--azul-claro);
-}
-
-.periodo-card.periodo-atual .periodo-card__header {
-  background: var(--azul-claro);
+  border-color: var(--azul-escuro, #0b1936);
+  box-shadow: 0 0 0 1px var(--azul-escuro, #0b1936);
 }
 
 .periodo-card__header {
@@ -166,20 +210,27 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.25rem;
-  background: var(--fundo);
-  border-bottom: 1px solid var(--borda);
+  background: var(--azul-escuro, #0b1936);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
   cursor: pointer;
   flex-wrap: wrap;
   gap: .75rem;
 }
 
 .periodo-card__header:hover {
-  background: #f1f5f9;
+  filter: brightness(1.08);
+}
+
+.periodo-card.periodo-atual .periodo-card__header {
+  background: var(--azul-escuro, #0b1936);
+  color: #ffffff;
 }
 
 .periodo-card.periodo-atual .periodo-card__header:hover {
-  background: var(--azul-medio);
-  color: white;
+  background: var(--azul-escuro, #0b1936);
+  filter: brightness(1.08);
+  color: #ffffff;
 }
 
 .periodo-card__titulo-wrap {
@@ -188,14 +239,11 @@
   gap: .5rem;
 }
 
-.periodo-card__titulo {
+.periodo-card__titulo,
+.periodo-card.periodo-atual .periodo-card__titulo {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--azul-escuro);
-}
-
-.periodo-card.periodo-atual .periodo-card__titulo {
-  color: var(--azul-escuro);
+  color: #ffffff;
 }
 
 .badge--pequeno {
@@ -208,6 +256,7 @@
   align-items: center;
   gap: .75rem;
   flex-wrap: wrap;
+  color: #ffffff;
 }
 
 .periodo-card__progresso {
@@ -220,14 +269,14 @@
 .periodo-card__barra-wrapper {
   width: 100px;
   height: 6px;
-  background: var(--cor-borda);
+  background: rgba(255, 255, 255, .25);
   border-radius: 3px;
   overflow: hidden;
 }
 
 .periodo-card__barra {
   height: 100%;
-  background: var(--azul-medio);
+  background: #ffffff;
   border-radius: 3px;
   transition: width .5s ease;
 }
@@ -235,13 +284,13 @@
 .periodo-card__pct {
   font-size: .7rem;
   font-weight: 600;
-  color: var(--texto-sec);
+  color: #ffffff;
   min-width: 30px;
   text-align: right;
 }
 
 .periodo-card__seta {
-  color: var(--texto-sec);
+  color: #ffffff;
   transition: transform .2s;
   flex-shrink: 0;
 }
@@ -266,7 +315,7 @@
 
 @media (max-width: 768px) {
   .kpis {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .periodo-card__header {
     padding: .85rem 1rem;
@@ -302,9 +351,11 @@
 }
 
 /* Garantia de largura do conteúdo - compatível com dashboard-aluno */
+.layout .conteudo,
 .layout[data-maxwidth] .conteudo {
   max-width: 1440px;
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
   width: 100%;
   min-width: 0;
 }
