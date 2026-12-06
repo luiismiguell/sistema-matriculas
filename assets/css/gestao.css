@@ -9,6 +9,32 @@
 }
 
 /* Tabela de gestão de cursos (usada em ambas as páginas) - largura mínima ~1150px */
+
+/* ── FORÇAR TEXTO BRANCO VISÍVEL NA COLUNA "CÓDIGO" (CLARO E ESCURO) ── */
+#tabela-cursos .tabela td:nth-child(1),
+#tabela-cursos .tabela td:nth-child(1) *,
+#tabela-cursos .tabela td:nth-child(1)::before,
+#tabela-cursos .tabela td:nth-child(1) *::before,
+#tabela-cursos .tabela td:nth-child(1)::after,
+#tabela-cursos .tabela td:nth-child(1) *::after,
+.tabela td:nth-child(1) .badge,
+.tabela td:nth-child(1) span,
+.tabela td:nth-child(1) a,
+.tabela td:nth-child(1) code {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Garante que o texto não fique colapsado ou da mesma cor do fundo */
+#tabela-cursos .tabela td:nth-child(1) span,
+#tabela-cursos .tabela td:nth-child(1) .badge,
+.tabela td:nth-child(1) .badge {
+  font-size: 0.75rem !important;
+  line-height: 1.2 !important;
+}
+
 #tabela-cursos .tabela-wrapper {
   width: 100%;
   min-width: 0;
@@ -173,7 +199,7 @@
   display: flex; gap: .75rem; justify-content: flex-end;
   position: sticky; bottom: 0;
   margin: .5rem -1.5rem 0;
-  padding: 1rem 1.5rem 1.25rem
+  padding: 1rem 1.5rem 1.25rem;
   background: var(--branco);
   border-top: 1px solid var(--borda);
   flex-shrink: 0

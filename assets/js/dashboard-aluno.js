@@ -415,9 +415,6 @@ async function carregarAlertasMatricula(user) {
     // Renderizar alertas no sidebar
     renderizarAlertasDashboard(pendentes, rejeitadas, rematriculas);
 
-    // Atualizar badge no card "Minhas Matrículas" se houver pendentes
-    atualizarBadgeMatricula(pendentes.length + rejeitadas.length + rematriculas.length);
-
   } catch (err) {
     console.error('Erro ao carregar alertas de matrícula:', err);
   }
@@ -478,34 +475,6 @@ function renderizarAlertasDashboard(pendentes, rejeitadas, rematriculas) {
   } else if (adminHtml) {
     // Manter apenas avisos administrativos
     container.innerHTML = adminHtml;
-  }
-}
-
-function atualizarBadgeMatricula(totalAlertas) {
-  // Adicionar badge no link "Minhas Disciplinas" do sidebar se houver alertas de matrícula
-  const linkDisciplinas = document.querySelector('.sidebar__link[href="disciplinas.html"]');
-  if (!linkDisciplinas) return;
-
-  // Remover badge existente
-  const existingBadge = linkDisciplinas.querySelector('.sidebar__badge-alerta');
-  if (existingBadge) existingBadge.remove();
-
-  if (totalAlertas > 0) {
-    const badge = document.createElement('span');
-    badge.className = 'sidebar__badge-alerta';
-    badge.style.cssText = `
-      background: var(--vermelho);
-      color: white;
-      font-size: .6rem;
-      font-weight: 700;
-      padding: .1rem .35rem;
-      border-radius: 10px;
-      margin-left: auto;
-      min-width: 18px;
-      text-align: center;
-    `;
-    badge.textContent = totalAlertas > 9 ? '9+' : totalAlertas;
-    linkDisciplinas.appendChild(badge);
   }
 }
 

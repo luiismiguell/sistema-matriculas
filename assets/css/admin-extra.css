@@ -2,3 +2,26 @@
 .filtros-admin{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1.5rem}.filtros-admin .campo__input{flex:1;min-width:240px}.filtros-admin .campo__select{min-width:190px}.relatorio-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.5rem 0}.relatorio-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem;margin-top:1.5rem}.grafico-barras{height:230px;display:flex;align-items:end;gap:1.5rem;padding:1.5rem 1rem .5rem;border-top:1px solid var(--borda)}.grafico-coluna{flex:1;text-align:center;font-size:.72rem;color:var(--texto-sec)}.grafico-coluna__barra{height:170px;display:flex;align-items:end;justify-content:center}.grafico-coluna__fill{width:48px;border-radius:6px 6px 0 0;background:var(--azul-medio);min-height:8px}.donut-legenda{display:flex;align-items:center;gap:2rem;min-height:230px}.donut{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--verde) 0 89%,var(--cor-borda) 89%);position:relative}.donut:after{content:'';position:absolute;inset:30px;background:var(--cor-superficie);border-radius:50%}.donut-legenda p{font-size:.85rem;color:var(--texto-sec);margin:.6rem 0}
 .barra-ocupacao{position:relative;width:60px;height:12px;background:var(--cor-borda);border-radius:6px;overflow:hidden}.barra-ocupacao::before{content:'';position:absolute;top:0;left:0;bottom:0;width:var(--pct);background:var(--cor);border-radius:6px}.barra-ocupacao span{font-size:0.65rem;color:var(--cor-texto-sec);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
 @media print{.sidebar,.topbar,.btn,.filtros-admin{display:none!important}.layout{margin-left:0}.conteudo{padding:1rem}.cartao{box-shadow:none}}
+/* ── TEXTO DOS CÓDIGOS NA TABELA POR TEMA ── */
+
+/* Tema claro (padrão): preto */
+:root:not([data-theme="dark"]) .tabela td:nth-child(1),
+:root:not([data-theme="dark"]) .tabela td:nth-child(1) *,
+:root:not([data-theme="dark"]) .tabela td[data-coluna*="codigo" i],
+:root:not([data-theme="dark"]) .tabela td[data-coluna*="codigo" i] * {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Tema escuro: branco */
+[data-theme="dark"] .tabela td:nth-child(1),
+[data-theme="dark"] .tabela td:nth-child(1) *,
+[data-theme="dark"] .tabela td[data-coluna*="codigo" i],
+[data-theme="dark"] .tabela td[data-coluna*="codigo" i] * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}

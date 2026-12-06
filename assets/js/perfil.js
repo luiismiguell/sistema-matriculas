@@ -60,7 +60,7 @@ async function carregarPerfil() {
         badge.textContent = 'Administrador';
         badge.className = 'badge badge--roxo';
       } else if (tipo === 'superusuario') {
-        badge.textContent = 'Superusuário';
+        badge.textContent = 'Super';
         badge.className = 'badge badge--vermelho';
       } else if (tipo === 'funcionario') {
         badge.textContent = 'Funcionário';
@@ -99,10 +99,10 @@ async function carregarPerfil() {
         sidebarBadge.textContent = 'Admin';
         sidebarBadge.className = 'sidebar__badge sidebar__badge--admin';
       } else if (tipo === 'superusuario') {
-        sidebarBadge.textContent = 'Super';
+        sidebarBadge.textContent = 'Superusuário';
         sidebarBadge.className = 'sidebar__badge sidebar__badge--super';
       } else if (tipo === 'funcionario') {
-        sidebarBadge.textContent = 'Func.';
+        sidebarBadge.textContent = 'Funcionário';
         sidebarBadge.className = 'sidebar__badge sidebar__badge--funcionario';
       } else {
         sidebarBadge.textContent = 'Aluno';
@@ -190,7 +190,7 @@ async function carregarPerfil() {
       hide('dado-turma');
       hide('dado-periodo');
     }
-
+    
     // Renderizar navegação e inicializar sidebar
     // Only render navigation on perfil.html; other pages handle their own nav
     const isPerfilPage = window.location.pathname.includes('perfil.html');
@@ -331,50 +331,51 @@ function renderizarNavegacao(tipo) {
   const nav = document.getElementById('sidebar-nav');
   if (!nav) return;
 
+  const SVG = {
+    inicio: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+    disciplinas: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    horario: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    cursos: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    perfil: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    gestao: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+    relatorio: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+    obs: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+  };
+
   const linksAluno = [
-    { href: 'dashboard-aluno.html', label: 'Início' },
-    { href: 'disciplinas.html', label: 'Minhas Disciplinas' },
-    { href: 'horario.html', label: 'Meu Horário' },
-    { href: 'visualizacao-cursos.html', label: 'Visualizar Cursos' },
-    { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
+    { href: 'dashboard-aluno.html', label: 'Início', icon: SVG.inicio },
+    { href: 'disciplinas.html', label: 'Minhas Disciplinas', icon: SVG.disciplinas },
+    { href: 'horario.html', label: 'Meu Horário', icon: SVG.horario },
+    { href: 'visualizacao-cursos.html', label: 'Visualizar Cursos', icon: SVG.cursos },
+    { href: 'perfil.html', label: 'Meu Perfil', icon: SVG.perfil, ativo: true }
   ];
 
-  const linksFuncionario = [
-    { href: 'dashboard-funcionario.html', label: 'Início' },
-    { href: 'gestao-cursos.html', label: 'Gestão de Cursos' },
-    { href: 'gestao-disciplinas.html', label: 'Gestão de Disciplinas' },
-    { href: 'reporte-matricula.html', label: 'Relatórios BI' },
-    { href: 'superusuario-observacoes.html', label: 'Observações' },
-    { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
+const linksAdmin = [
+    { href: 'dashboard-admin.html', label: 'Painel', icon: SVG.inicio },
+    { href: 'gestao-cursos.html', label: 'Cursos e Carreiras', icon: SVG.gestao },
+    { href: 'gestao-disciplinas.html', label: 'Disciplinas', icon: SVG.disciplinas },
+    { href: 'reporte-matricula.html', label: 'Relatórios', icon: SVG.relatorio },
+    { href: 'perfil.html', label: 'Meu Perfil', icon: SVG.perfil, ativo: true }
   ];
 
-  const linksAdmin = [
-    { href: 'dashboard-admin.html', label: 'Painel' },
-    { href: 'gestao-cursos.html', label: 'Cursos e Carreiras' },
-    { href: 'gestao-disciplinas.html', label: 'Disciplinas' },
-    { href: 'reporte-matricula.html', label: 'Relatórios' },
-    { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
-  ];
+  if (tipo === 'superusuario') {
+    renderSidebarSuperusuario('perfil.html');
+    return;
+  }
 
-  const linksSuper = [
-    { href: 'dashboard-superusuario.html', label: 'Painel Global' },
-    { href: 'gestao-cursos.html', label: 'Cursos e Vagas' },
-    { href: 'gestao-disciplinas.html', label: 'Gestão de Disciplinas' },
-    { href: 'reporte-matricula.html', label: 'BI e Relatórios' },
-    { href: 'superusuario-observacoes.html', label: 'Observações' },
-    { href: 'perfil.html', label: 'Meu Perfil', ativo: true }
-  ];
+  if (tipo === 'funcionario') {
+    renderSidebarFuncionario('perfil.html');
+    return;
+  }
 
-  const links = tipo === 'funcionario' ? linksFuncionario : tipo === 'admin' ? linksAdmin : tipo === 'superusuario' ? linksSuper : linksAluno;
+  const links = tipo === 'admin' ? linksAdmin : linksAluno;
   nav.innerHTML = links.map(link => `
     <a href="${link.href}" class="sidebar__link ${link.ativo ? 'sidebar__link--ativo' : ''}" ${link.ativo ? 'aria-current="page"' : ''}>
-      ${link.label}
+      ${link.icon}${link.label}
     </a>
   `).join('');
 
-  if (tipo === 'aluno') {
-    nav.innerHTML += '<span class="sidebar__sep">Ferramentas</span>';
-  }
+
 }
 
 async function carregarAvisos() {

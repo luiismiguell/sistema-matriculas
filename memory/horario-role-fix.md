@@ -20,7 +20,7 @@ const tipo = profile.role === 'admin' ? 'admin' : profile.role === 'superusuario
    const tipo = papelPerfil === 'admin' ? 'admin' : papelPerfil === 'superusuario' ? 'superusuario' : papelPerfil === 'funcionario' ? 'funcionario' : 'aluno';
    ```
 
-2. Adicionado caso para badge "Func." no sidebar
+2. Adicionado caso para badge "Funcionário" no sidebar
 
 3. Adicionado array `linksFuncionario` com navegação adequada para dashboard-funcionario.html
 
@@ -28,7 +28,7 @@ const tipo = profile.role === 'admin' ? 'admin' : profile.role === 'superusuario
 
 **Impacto:**
 - Quando um funcionário acessa a página de horário, ele agora vê a navegação correta
-- O badge do sidebar mostra "Func." com estilo apropriado
+- O badge do sidebar mostra "Funcionário" com estilo apropriado
 - Não há mais redirecionamento indevido ao dashboard-aluno
 
 [[perfil-role-fix]] - Correção principal em perfil.js

@@ -1,8 +1,55 @@
 /* ── dashboard-aluno.css ── */
+
+/* Garante que nada estoure a largura da tela */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Container centralizado sem empurrar o menu para longe da borda esquerda */
+.dashboard-container,
+.page-content,
+.conteudo-principal {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
+}
+
+/* Se o header tiver container interno, alinhe-o ao mesmo eixo */
+.header__container,
+.topbar__inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Menu lateral colado à esquerda (caso use sidebar/menu no layout) */
+.sidebar,
+.menu-lateral,
+aside[class*="sidebar"],
+aside[class*="menu"] {
+  margin-left: 0 !important;
+  left: 0;
+  flex-shrink: 0;
+}
+
+/* ── KPIs ── */
 .kpis--dashboard {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.kpis--dashboard > * {
+  min-width: 0;
 }
 
 .kpi--wide {
@@ -14,14 +61,19 @@
 .kpi--wide .kpi__icone {
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
 }
 
 .kpi--wide .kpi__dados {
   width: 100%;
+  min-width: 0;
 }
 
 .kpi--wide .kpi__valor {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .kpi--wide .kpi__barra-wrapper {
@@ -29,31 +81,43 @@
   margin-top: .25rem;
 }
 
-/* Dashboard principal - layout de 2 colunas */
+/* Dashboard principal */
 .dashboard-main {
-  display: grid;
-  grid-template-columns: 3fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
   margin-top: .5rem;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.dashboard-main > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .secao-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: .75rem;
   margin-bottom: .75rem;
+  min-width: 0;
 }
 
 .secao-header .secao__titulo {
   margin-bottom: 0;
+  min-width: 0;
 }
 
-/* Sidebar do dashboard */
+/* Sidebar interna do dashboard */
 .dashboard-sidebar {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
 }
 
 .proximas-aulas {
@@ -71,6 +135,7 @@
   border-radius: 8px;
   border: 1px solid var(--borda);
   transition: border-color .2s;
+  min-width: 0;
 }
 
 .aula-item:hover {
@@ -82,21 +147,25 @@
   color: var(--azul-medio);
   font-size: .85rem;
   min-width: 70px;
+  flex-shrink: 0;
 }
 
 .aula-item__info {
   flex: 1;
+  min-width: 0;
 }
 
 .aula-item__nome {
   font-weight: 600;
   font-size: .85rem;
   margin-bottom: .15rem;
+  overflow-wrap: anywhere;
 }
 
 .aula-item__local {
   font-size: .75rem;
   color: var(--texto-sec);
+  overflow-wrap: anywhere;
 }
 
 .avisos-lista {
@@ -112,6 +181,7 @@
   background: var(--fundo);
   border-radius: 8px;
   border: 1px solid var(--borda);
+  min-width: 0;
 }
 
 .aviso__icone {
@@ -146,166 +216,99 @@
 
 .acoes__grid--4 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .75rem;
-}
-
-/* Responsivo */
-@media (max-width: 1400px) {
-  .kpis--dashboard {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 1200px) {
-  .acoes__grid--4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 1024px) {
-  .dashboard-main {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-sidebar {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .dashboard-sidebar > section {
-    flex: 1;
-    min-width: 280px;
-  }
-}
-
-@media (max-width: 900px) {
-  .kpis--dashboard {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .kpis--dashboard {
-    grid-template-columns: 1fr;
-  }
-
-  .acoes__grid--4 {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-sidebar {
-    flex-direction: column;
-  }
+  min-width: 0;
 }
 
 /* ── TABELAS DO DASHBOARD DO ALUNO ── */
-/* Override das regras padrão de tabela para permitir largura natural das colunas */
-.tabela-wrapper .tabela {
-  table-layout: auto;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.tabela-wrapper .tabela th,
-.tabela-wrapper .tabela td {
-  overflow: visible;
-  text-overflow: clip;
-  white-space: nowrap;
-  min-width: max-content;
-  width: auto;
-}
-
-/* Wrapper para garantir rolagem horizontal quando necessário */
 .tabela-wrapper {
   width: 100%;
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: visible;
+  display: block;
 }
 
-/* Especificidades para a tabela "Minhas Matrículas" (terceira tabela) */
-#cursos-periodo .tabela th:nth-child(1),
-#cursos-periodo .tabela td:nth-child(1),
-#cursos-periodo .tabela th:nth-child(2),
-#cursos-periodo .tabela td:nth-child(2),
-#cursos-periodo .tabela th:nth-child(3),
-#cursos-periodo .tabela td:nth-child(3),
-#cursos-periodo .tabela th:nth-child(4),
-#cursos-periodo .tabela td:nth-child(4),
-#cursos-periodo .tabela th:nth-child(5),
-#cursos-periodo .tabela td:nth-child(5),
-#cursos-periodo .tabela th:nth-child(6),
-#cursos-periodo .tabela td:nth-child(6),
-#cursos-periodo .tabela th:nth-child(7),
-#cursos-periodo .tabela td:nth-child(7) {
-  min-width: auto !important;
-  width: auto !important;
-  overflow: visible !important;
-  white-space: nowrap !important;
-  text-overflow: clip !important;
+.tabela-wrapper .tabela {
+  table-layout: auto;
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
 }
 
-/* Especificidades para a tabela "Disciplinas do Curso" (primeira tabela) */
-#disciplinas-curso .tabela th:nth-child(1),
-#disciplinas-curso .tabela td:nth-child(1),
-#disciplinas-curso .tabela th:nth-child(2),
-#disciplinas-curso .tabela td:nth-child(2),
-#disciplinas-curso .tabela th:nth-child(3),
-#disciplinas-curso .tabela td:nth-child(3),
-#disciplinas-curso .tabela th:nth-child(4),
-#disciplinas-curso .tabela td:nth-child(4),
-#disciplinas-curso .tabela th:nth-child(5),
-#disciplinas-curso .tabela td:nth-child(5) {
-  min-width: auto !important;
-  width: auto !important;
-  overflow: visible !important;
-  white-space: nowrap !important;
-  text-overflow: clip !important;
+.tabela-wrapper .tabela th,
+.tabela-wrapper .tabela td {
+  white-space: nowrap;
+  vertical-align: middle;
 }
 
-/* Especificidades para a tabela "Disciplinas Disponíveis" (segunda tabela) */
-#disciplinas-disponiveis .tabela th:nth-child(1),
-#disciplinas-disponiveis .tabela td:nth-child(1),
-#disciplinas-disponiveis .tabela th:nth-child(2),
-#disciplinas-disponiveis .tabela td:nth-child(2),
-#disciplinas-disponiveis .tabela th:nth-child(3),
-#disciplinas-disponiveis .tabela td:nth-child(3),
-#disciplinas-disponiveis .tabela th:nth-child(4),
-#disciplinas-disponiveis .tabela td:nth-child(4),
-#disciplinas-disponiveis .tabela th:nth-child(5),
-#disciplinas-disponiveis .tabela td:nth-child(5),
-#disciplinas-disponiveis .tabela th:nth-child(6),
-#disciplinas-disponiveis .tabela td:nth-child(6),
-#disciplinas-disponiveis .tabela th:nth-child(7),
-#disciplinas-disponiveis .tabela td:nth-child(7) {
-  min-width: auto !important;
-  width: auto !important;
-  overflow: visible !important;
-  white-space: nowrap !important;
-  text-overflow: clip !important;
-}
-
-/* Larguras mínimas para colunas comuns das tabelas do dashboard */
+/* Larguras mínimas contidas para não estourar o card/header */
 .tabela-wrapper .tabela th:nth-child(1),
-.tabela-wrapper .tabela td:nth-child(1) { min-width: 60px; } /* Código/Status */
+.tabela-wrapper .tabela td:nth-child(1) { min-width: 60px; }
 .tabela-wrapper .tabela th:nth-child(2),
-.tabela-wrapper .tabela td:nth-child(2) { min-width: 160px; } /* Disciplina - flexível */
+.tabela-wrapper .tabela td:nth-child(2) { min-width: 140px; }
 .tabela-wrapper .tabela th:nth-child(3),
-.tabela-wrapper .tabela td:nth-child(3) { min-width: 120px; } /* Professor */
+.tabela-wrapper .tabela td:nth-child(3) { min-width: 110px; }
 .tabela-wrapper .tabela th:nth-child(4),
-.tabela-wrapper .tabela td:nth-child(4) { min-width: 160px; } /* Horário */
+.tabela-wrapper .tabela td:nth-child(4) { min-width: 140px; }
 .tabela-wrapper .tabela th:nth-child(5),
-.tabela-wrapper .tabela td:nth-child(5) { min-width: 80px; } /* Status */
+.tabela-wrapper .tabela td:nth-child(5) { min-width: 80px; }
 .tabela-wrapper .tabela th:nth-child(6),
-.tabela-wrapper .tabela td:nth-child(6) { min-width: 100px; } /* Período/Motivo/Vagas */
+.tabela-wrapper .tabela td:nth-child(6) { min-width: 90px; }
 .tabela-wrapper .tabela th:last-child,
-.tabela-wrapper .tabela td:last-child { min-width: 90px; } /* Ação */
+.tabela-wrapper .tabela td:last-child { min-width: 90px; }
+/* ── COR DO TEXTO DE STATUS POR TEMA ── */
 
-/* Garantia de largura adequada nas telas menores */
+/* Tema claro (padrão ou explícito): texto preto */
+:root .tabela-wrapper .tabela td:nth-child(5),
+:root .tabela-wrapper .tabela td:nth-child(5) *,
+:root .tabela-wrapper .tabela [class*="status"],
+:root .tabela-wrapper .tabela [class*="status"] *,
+:root .tabela-wrapper .tabela [class*="badge"],
+:root .tabela-wrapper .tabela [class*="badge"] *,
+:root .tabela-wrapper .tabela [class*="situacao"],
+:root .tabela-wrapper .tabela [class*="situacao"] * {
+  color: #000000 !important;
+}
+
+/* Tema escuro: texto branco */
+[data-theme="dark"] .tabela-wrapper .tabela td:nth-child(5),
+[data-theme="dark"] .tabela-wrapper .tabela td:nth-child(5) *,
+[data-theme="dark"] .tabela-wrapper .tabela [class*="status"],
+[data-theme="dark"] .tabela-wrapper .tabela [class*="status"] *,
+[data-theme="dark"] .tabela-wrapper .tabela [class*="badge"],
+[data-theme="dark"] .tabela-wrapper .tabela [class*="badge"] *,
+[data-theme="dark"] .tabela-wrapper .tabela [class*="situacao"],
+[data-theme="dark"] .tabela-wrapper .tabela [class*="situacao"] * {
+  color: #FFFFFF !important;
+}
+
+/* ── RESPONSIVO ── */
+@media (max-width: 1400px) {
+  .kpis--dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .acoes__grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1024px) {
+  .dashboard-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-sidebar > section {
+    flex: 1 1 280px;
+    min-width: 0;
+  }
+
   .tabela-wrapper .tabela th,
   .tabela-wrapper .tabela td {
     font-size: 0.75rem;
@@ -314,6 +317,18 @@
 }
 
 @media (max-width: 768px) {
+  .kpis--dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .acoes__grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-sidebar {
+    flex-direction: column;
+  }
+
   .tabela-wrapper .tabela th,
   .tabela-wrapper .tabela td {
     font-size: 0.7rem;

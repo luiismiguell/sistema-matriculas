@@ -29,7 +29,7 @@ Usuários não-funcionários eram redirecionados para `login.html` em vez de seu
 |---------|---------|
 | `assets/js/perfil.js` | Atualizada lógica de determinação de `tipo` para reconhecer `funcionario` |
 | `assets/js/perfil.js` | Adicionado badge "Funcionário" no cabeçalho do perfil |
-| `assets/js/perfil.js` | Atualizado sidebar badge para "Func." com classe `sidebar__badge--funcionario` |
+| `assets/js/perfil.js` | Atualizado sidebar badge para "Funcionário" com classe `sidebar__badge--funcionario` |
 | `assets/js/horario.js` | Atualizada lógica similar para reconhecer `funcionario` |
 | `assets/js/auth.js` | `profile.role` agora é a fonte única de autoridade (ignora `user_metadata.role`) |
 | `assets/js/dashboard-aluno.js` | Adicionada validação explícita de `profile.role === 'aluno'` |
@@ -60,7 +60,7 @@ Usuários não-funcionários eram redirecionados para `login.html` em vez de seu
 
 ### ✅ Funcionário continua sendo funcionário
 - `perfil.js` agora reconhece corretamente `profile.role === 'funcionario'`
-- Sidebar mostra badge "Func." com estilo apropriado
+- Sidebar mostra badge "Funcionário" com estilo apropriado
 - Navegação lateral renderiza links do dashboard-funcionario
 
 ### ✅ Acesso indevido ao dashboard-aluno bloqueado
@@ -90,7 +90,7 @@ Usuários não-funcionários eram redirecionados para `login.html` em vez de seu
 
 ## Testes Recomendados
 
-1. **Login como funcionário** → Acessar `perfil.html` → Verificar badge "Func." e sidebar com links de funcionário
+1. **Login como funcionário** → Acessar `perfil.html` → Verificar badge "Funcionário" e sidebar com links de funcionário
 2. **Atualizar página de perfil** → Verificar que papel persiste como funcionário
 3. **Navegar para outras páginas** → Retornar ao perfil → Verificar persistência
 4. **Tentar acessar dashboard-aluno.html** como funcionário → Deve ser bloqueado/redirecionado

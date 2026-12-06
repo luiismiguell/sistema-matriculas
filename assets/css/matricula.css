@@ -1,10 +1,31 @@
 /* ── matricula.css ── */
+
+/* Largura da página alinhada às demais telas */
+.layout .conteudo,
+.layout[data-maxwidth] .conteudo,
+.matricula-page,
+.dashboard-main {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 .matricula-layout {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 1.5rem;
   align-items: start;
+  width: 100%;
+  min-width: 0;
 }
+
+.matricula-layout > * {
+  min-width: 0;
+}
+
 .matricula-filtros { display: flex; gap: 1rem; flex-wrap: wrap; }
 
 .carrinho { position: sticky; top: 1rem; }
@@ -27,6 +48,16 @@
 .carrinho__linha { display: flex; justify-content: space-between; font-size: .83rem; color: var(--texto-sec); }
 
 .disc-check { width: 16px; height: 16px; cursor: pointer; accent-color: var(--azul-medio); }
+
+/* Cor azul escura (padrão do header) nos códigos da primeira coluna ("Código") */
+.tabela td:first-child .badge,
+.tabela td:first-child [class*="badge"],
+.tabela td:first-child [class*="codigo"],
+.tabela td[data-coluna*="codigo" i] .badge,
+.tabela td[data-coluna*="codigo" i] [class*="badge"] {
+  background-color: var(--azul-escuro, #0b1936) !important;
+  color: #ffffff !important;
+}
 
 /* ── ABAS ── */
 .abas-matricula {
@@ -245,7 +276,7 @@
 }
 
 @media (max-width: 900px) {
-  .matricula-layout { grid-template-columns: 1fr; }
+  .matricula-layout { grid-template-columns: minmax(0, 1fr); }
   .carrinho { position: static; }
   .alerta-card { flex-direction: column; }
   .alerta-card__acoes { flex-direction: row; }

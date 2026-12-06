@@ -4,10 +4,42 @@ let allDisciplinas = [];
 let allProfiles = [];
 let currentObsId = null;
 
-document.addEventListener('DOMContentLoaded', async () => {
+async function initObservacoes() {
+  if (typeof supabaseClient === 'undefined') {
+    console.error('supabaseClient não carregado.');
+    return;
+  }
+
+  const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+  if (authError || !user) { window.location.href = 'login.html'; return; }
+
+  const { data: profile } = await supabaseClient
+    .from('profiles')
+    .select('nome, email, role, url_foto')
+    .eq('id', user.id)
+    .single();
+
+  if (!profile || profile.role !== 'superusuario') {
+    alert('Acesso restrito a superusuários.');
+    window.location.href = 'login.html';
+    return;
+  }
+
+  const sidebarNome = document.getElementById('sidebar-nome');
+  if (sidebarNome) sidebarNome.textContent = profile.nome || 'Superusuário';
+  const sidebarEmail = document.getElementById('sidebar-email');
+  if (sidebarEmail) sidebarEmail.textContent = profile.email || user.email;
+  const sidebarBadge = document.getElementById('sidebar-badge');
+  if (sidebarBadge) { sidebarBadge.textContent = 'Superusuário'; sidebarBadge.className = 'sidebar__badge sidebar__badge--super'; }
+  atualizarSidebarAvatar(profile);
+  renderSidebarSuperusuario('superusuario-observacoes.html');
+  initSidebar();
+
   await carregarDadosIniciais();
   configurarFiltros();
-});
+}
+
+initObservacoes().catch(err => console.error('Erro ao inicializar observações:', err));
 
 async function carregarDadosIniciais() {
   try {
